@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using Godot;
 using Godot.Collections;
-using RPG.scripts;
+using MagicFarmer.scripts.ui;
 using RPG.scripts.globals;
 using RPG.scripts.spawners;
-using Player = MagicFarmer.scripts.Player;
+
+namespace MagicFarmer.scripts;
 
 public partial class Level : Node2D
 {
@@ -21,6 +21,8 @@ public partial class Level : Node2D
 	[Export]
 	public PlayerSpawner[] Spawners { get; set; }
 	[Export] public bool CanPlant { get; set; }
+	[Export] public UiLayer UiLayer { get; set; }
+	
 	private readonly List<Vector2I> _scales = [new(1280, 720),  new(1920, 1080), new(640, 360)]; 
 	private readonly List<float> _scaleFactors = [1f, 2f, 3f, 4f];
 
@@ -31,7 +33,7 @@ public partial class Level : Node2D
 	private Node2D _plotSelectorNode;
 	private bool _isPlanting;
 	private Vector2I _plotSelectorCoords;
-	public List<Vector2I> PlantedSlots = new();
+	public List<Vector2I> PlantedSlots = [];
 	
 	
 	private int _currentIndex;
@@ -54,6 +56,8 @@ public partial class Level : Node2D
 			_global.CurrentLevel = this;
 			_global.CurrentLevelUid = ResourceUid.IdToText(ResourceLoader.GetResourceUid(SceneFilePath));
 		}
+		
+		UiLayer?.RegisterArea(this, _plotSelectorNode);
 	}
 
 	public bool AddPlayer(Player player, string spawnerName)
@@ -173,7 +177,9 @@ public partial class Level : Node2D
 			Vector2 mouseLocal = GroundLayer.ToLocal(GetGlobalMousePosition());
 			_plotSelectorCoords = GroundLayer.LocalToMap(mouseLocal);
 			Vector2 snappedWorld = GroundLayer.ToGlobal(PlantLayer.MapToLocal(_plotSelectorCoords));
-			_plotSelectorNode.GlobalPosition = snappedWorld;
+			Vector2 screenPos = GetViewport().GetCanvasTransform() * snappedWorld;
+
+			_plotSelectorNode.GlobalPosition = screenPos;
 		}
 	}
 
@@ -264,6 +270,7 @@ public partial class Level : Node2D
 	
 		if (_plotSelectorNode != null && IsInstanceValid(_plotSelectorNode))
 		{
+			UiLayer?.UnregisterArea(this, _plotSelectorNode);
 			_plotSelectorNode.QueueFree();
 			_plotSelectorNode = null;
 		}

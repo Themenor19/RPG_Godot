@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c8dymloct4qpp" path="res://assets/sprites/ui/healthbars/floating1.png" id="2_fvvf0"]
 [ext_resource type="PackedScene" uid="uid://yqkg3yx1xlws" path="res://scenes/components/character_body_componenets/healthbar_damage_ui_shower.tscn" id="3_llity"]
 
-[node name="overhead_bar" type="Control" unique_id=1477912668]
+[node name="OverheadBar" type="Control" unique_id=1477912668]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15

@@ -10,4 +10,9 @@ public partial class Torch : Building
 	public override void HandleRotation()
 	{
 	}
+
+	public override void _Ready()
+	{
+		
+	}
 }

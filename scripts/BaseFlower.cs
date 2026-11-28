@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
@@ -7,7 +6,7 @@ using Godot.Collections;
 using RPG.custom_resources.inventory;
 using RPG.scripts.globals;
 
-namespace RPG.scripts;
+namespace MagicFarmer.scripts;
 
 public partial class BaseFlower : Node2D
 {
@@ -22,12 +21,12 @@ public partial class BaseFlower : Node2D
 	private const string IsGrowingKey = "IsGrowing";
 	
 	[Export] public PackedScene SpellObject;
-	private scenes.projectiles.spells.BaseSpellItem _spellItem;
+	private RPG.scenes.projectiles.spells.BaseSpellItem _spellItem;
 	[Export] public float SpellItemFloatingSpeed = 100;
 	[Export] public InventoryItemSlot Item;
 	[Export] public int NumGrowPhases;
 	[Export] public int NumGrowMinutes;
-
+	[Export] public GpuParticles2D SpellParticle;
 	private Level _parentLevel;
 	private Vector2I _plantedCoordinates;
 
@@ -120,6 +119,7 @@ public partial class BaseFlower : Node2D
 		if (!_isGrowing)
 		{
 			_interactionArea.CanInteract = true;
+			SetProcess(false);
 		}
 	}
 
@@ -174,14 +174,20 @@ public partial class BaseFlower : Node2D
 		GetPicked();
 	}
 
-	public void GetPicked()
+	public async void GetPicked()
 	{
-		_spellItem = SpellObject.Instantiate<scenes.projectiles.spells.BaseSpellItem>();
+		_interactionArea.CanInteract = false;
+		_interactionArea.UnregisterArea();
+		SpellParticle?.Emitting = true;
+		_sprite.Visible = false;
+		/*_spellItem = SpellObject.Instantiate<RPG.scenes.projectiles.spells.BaseSpellItem>();
 		_spellItem.SpellSpeed = SpellItemFloatingSpeed;
 		_spellItem.Velocity = Vector2.Up;
+		_spellItem.Visible = false;
 		GetParent().AddChild(_spellItem);
 		_spellItem.GlobalPosition = GlobalPosition;
-		_spellItem.MakeFade(canInteract: false);
+		_spellItem.Visible = true;
+		_spellItem.MakeFade(canInteract: false);*/
 		_global.AddItemToPlayer(Item, InventoryToAdd.Inventory);
 		try
 		{
@@ -192,6 +198,11 @@ public partial class BaseFlower : Node2D
 			GD.PrintErr("Plant couldn't be picked: " + e.Message);
 		}
 
+		if (SpellParticle != null)
+		{
+			await ToSignal(SpellParticle, GpuParticles2D.SignalName.Finished);
+		}
+		
 		QueueFree();
 	}
 

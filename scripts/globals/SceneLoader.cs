@@ -1,6 +1,8 @@
+using System;
 using System.Linq;
 using Godot;
-using Godot.Collections;
+using MagicFarmer.scripts.ui;
+using Array = Godot.Collections.Array;
 
 namespace RPG.scripts.globals;
 
@@ -48,17 +50,25 @@ public partial class SceneLoader : Node2D
 
 		if (transition)
 		{
+			GD.Print("Transitioning to scene");
 			_currentLoadingScreen = LoadingScreen.Instantiate<LoadingScreen>();
 			AddChild(_currentLoadingScreen);
 
-			ProgressChanged += _currentLoadingScreen.OnProgressChanged;
 			_currentLoadingScreen.LoadingScreenReady += StartLoad;
 		}
 		else
 		{
+			GD.Print("Loading scene without transition");
 			if (IsInstanceValid(_currentLoadingScreen) && !_currentLoadingScreen.IsQueuedForDeletion())
 			{
-				_currentLoadingScreen.QueueFree();
+				try
+				{
+					_currentLoadingScreen.CallDeferred("queue_free");
+				}
+				catch (Exception e)
+				{
+					GD.Print(e.ToString());
+				}
 			}
 			_currentLoadingScreen = null;
 			StartLoad();
@@ -67,10 +77,26 @@ public partial class SceneLoader : Node2D
 
 	public void StartLoad()
 	{
-		var state = ResourceLoader.LoadThreadedRequest(ScenePath, "", UseSubThreads);
-		if (state == Error.Ok)
+		try
 		{
-			SetProcess(true);
+			GC.Collect();
+			GC.WaitForPendingFinalizers();
+			_currentLoadingScreen?.LoadingScreenReady -= StartLoad;
+			GD.Print("Loading scene started");
+			var state = ResourceLoader.LoadThreadedRequest(ScenePath, "", UseSubThreads);
+			if (state == Error.Ok)
+			{
+				GD.Print("State is ok");
+				SetProcess(true);
+			}
+			else
+			{
+				GD.Print(state.ToString());
+			}
+		}
+		catch (Exception e)
+		{
+			GD.Print(e.ToString());
 		}
 	}
 
@@ -85,30 +111,34 @@ public partial class SceneLoader : Node2D
 		{
 			case ResourceLoader.ThreadLoadStatus.InvalidResource:
 			case ResourceLoader.ThreadLoadStatus.Failed:
+				GD.Print("Loading scene failed");
 				SetProcess(false);
 				_currentLoadingScreen.QueueFree(); // Clean up if failed
 				break;
 
 			case ResourceLoader.ThreadLoadStatus.Loaded:
+				GD.Print("Scene loaded");
 				SetProcess(false);
 				LoadedResource = ResourceLoader.LoadThreadedGet(ScenePath) as PackedScene;
+				GD.Print(LoadedResource);
 
 				if (LoadedResource != null)
 				{
+					GD.Print("Resource is not null");
 					var levelChildren = LevelContainer.GetChildren();
 					var newSceneInstance = LoadedResource.Instantiate();
 
 					
 					LevelContainer.AddChild(newSceneInstance);
 					
-					if (newSceneInstance is Level newLevel)
+					if (newSceneInstance is MagicFarmer.scripts.Level newLevel)
 					{
 						_global.LoadLevelSave(newLevel);
 					}
 					
 					foreach (var child in levelChildren)
 					{
-						if (child is Level level)
+						if (child is MagicFarmer.scripts.Level level)
 						{
 							_global.SaveLevel(level);
 						}
@@ -125,6 +155,7 @@ public partial class SceneLoader : Node2D
 					_isCurrentlyLoading = false;
 
 					Vector2 spawnLocation = _spawnLocation ?? default;
+					GD.Print("Scene Setup ready");
 					EmitSignal(SignalName.LoadFinished, newSceneInstance, spawnLocation);
 				}
 

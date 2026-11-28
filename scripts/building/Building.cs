@@ -72,7 +72,7 @@ public abstract partial class Building : StaticBody2D
 		while (node != null && node.GetParent() != null)
 		{
 			var parent = node.GetParent();
-			if (parent is not Level level)
+			if (parent is not MagicFarmer.scripts.Level level)
 			{
 				node = parent as Node2D;
 				continue;

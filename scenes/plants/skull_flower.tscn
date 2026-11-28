@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://doj8kqytnjh2w" path="res://scenes/projectiles/spells/necro.tscn" id="4_3h5o5"]
 [ext_resource type="Script" uid="uid://cr3kcl2xvcxa1" path="res://custom_resources/inventory/InventoryItemSlot.cs" id="4_gxmm5"]
 [ext_resource type="Texture2D" uid="uid://b7g1v7qwguri8" path="res://scenes/plants/flower_light_gradient.tres" id="5_tn2wq"]
+[ext_resource type="Texture2D" uid="uid://closnpu4nrivv" path="res://assets/sprites/plants/skull_flower/skull_spell.png" id="8_axpvi"]
 
 [sub_resource type="Resource" id="Resource_gxmm5"]
 script = ExtResource("4_gxmm5")
@@ -59,11 +60,19 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_3h5o5"]
 radius = 15.033297
 
-[node name="Node2D" unique_id=248918963 instance=ExtResource("1_senxm")]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mkbeq"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+direction = Vector3(-1, 1, 0)
+gravity = Vector3(0, -98, 0)
+
+[node name="Node2D" unique_id=248918963 node_paths=PackedStringArray("SpellParticle") instance=ExtResource("1_senxm")]
 SpellObject = ExtResource("4_3h5o5")
 Item = SubResource("Resource_gxmm5")
 NumGrowPhases = 5
 NumGrowMinutes = 25
+SpellParticle = NodePath("GPUParticles2D")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=2019136255]
 sprite_frames = SubResource("SpriteFrames_vbxyf")
@@ -79,3 +88,10 @@ shape = SubResource("CircleShape2D_3h5o5")
 color = Color(0.76862746, 0.94509804, 0.16078432, 1)
 energy = 6.0
 texture = ExtResource("5_tn2wq")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="4" unique_id=344344840]
+emitting = false
+amount = 1
+texture = ExtResource("8_axpvi")
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_mkbeq")

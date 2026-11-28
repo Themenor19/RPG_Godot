@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cr3kcl2xvcxa1" path="res://custom_resources/inventory/InventoryItemSlot.cs" id="4_lk5ck"]
 [ext_resource type="PackedScene" uid="uid://d3wwda07bew70" path="res://scenes/projectiles/spells/fire.tscn" id="4_orw4g"]
 [ext_resource type="Texture2D" uid="uid://b7g1v7qwguri8" path="res://scenes/plants/flower_light_gradient.tres" id="5_n578f"]
+[ext_resource type="Texture2D" uid="uid://d3y0jwoea6k70" path="res://assets/sprites/items/fire.png" id="8_1wh7v"]
 
 [sub_resource type="Resource" id="Resource_1wh7v"]
 script = ExtResource("4_lk5ck")
@@ -328,12 +329,20 @@ _data = {
 &"stage4": SubResource("Animation_m7a40")
 }
 
-[node name="Node2D" unique_id=248918963 instance=ExtResource("1_6u17k")]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fntx3"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+direction = Vector3(-1, 1, 0)
+gravity = Vector3(0, -98, 0)
+
+[node name="Node2D" unique_id=248918963 node_paths=PackedStringArray("SpellParticle") instance=ExtResource("1_6u17k")]
 z_index = -1
 SpellObject = ExtResource("4_orw4g")
 Item = SubResource("Resource_1wh7v")
 NumGrowPhases = 5
 NumGrowMinutes = 25
+SpellParticle = NodePath("GPUParticles2D")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=2019136255]
 sprite_frames = SubResource("SpriteFrames_uia44")
@@ -353,3 +362,10 @@ texture = ExtResource("5_n578f")
 
 [node name="AnimationPlayer" parent="." index="3" unique_id=106085676]
 libraries/ = SubResource("AnimationLibrary_wfeqi")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="4" unique_id=285619373]
+emitting = false
+amount = 1
+texture = ExtResource("8_1wh7v")
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_fntx3")

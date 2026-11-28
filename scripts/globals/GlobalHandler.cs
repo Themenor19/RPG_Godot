@@ -36,7 +36,7 @@ public partial class GlobalHandler : Node2D
 
 	private static readonly Vector2 BaseSize = new(640f, 320.0f);
 
-	public Level CurrentLevel { get; set; }
+	public MagicFarmer.scripts.Level CurrentLevel { get; set; }
 	public string CurrentLevelUid = "";
 	public string PreviousLevelUid = "";
 	public TileMapLayer PlantingLayer;
@@ -81,6 +81,9 @@ public partial class GlobalHandler : Node2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		/*GC.Collect();
+		GC.WaitForPendingFinalizers();*/
+		
 		_playerNodeReference = GD.Load<PackedScene>("uid://3t2b0fs1ct22");
 		ItemDatabase.LoadItems();
 		InventorySlotScene = GD.Load<PackedScene>("res://scenes/ui/inventory/inventory_slot.tscn");
@@ -92,6 +95,7 @@ public partial class GlobalHandler : Node2D
 		GetTree().GetRoot().SizeChanged += UpdateSize;
 		BinaryLoadSave();
 		PlayerNode ??= _playerNodeReference.Instantiate<Player>();
+		if (PlayerNode.GetParent() == null) AddChild(PlayerNode);
 		ProcessMode = ProcessModeEnum.Always;
 		ReloadHotbar();
 		EmitSignalPlayerInventoryUpdated(HotbarInventory, PlayerInventory);
@@ -104,7 +108,8 @@ public partial class GlobalHandler : Node2D
 
 		DayNightCycle.Paused = true;
 		_playerSpawnLocation = spawnLocation;
-		PlayerNode?.Reparent(this);
+		PlayerNode?.Visible = false;
+		PlayerNode?.CallDeferred("reparent", this);
 		SceneLoader.LoadFinished += SceneLoaded;
 		SceneLoader.LoadScene(sceneUid, transition, position);
 	}
@@ -168,7 +173,7 @@ public partial class GlobalHandler : Node2D
 
 	public void SceneLoaded(Node newScene, Vector2 position)
 	{
-		GD.Print("SceneLoaded");
+		GD.Print("Scene Loaded global");
 		if (newScene is Level level)
 		{
 			PlayerNode ??= _playerNodeReference.Instantiate<Player>();
@@ -192,11 +197,11 @@ public partial class GlobalHandler : Node2D
 		{
 			if (PlayerNode?.GetParent() == null)
 			{
-				AddChild(PlayerNode);
+				CallDeferred("add_child", PlayerNode);
 			}
 			else
 			{ 
-				PlayerNode.Reparent(this);
+				PlayerNode.CallDeferred("reparent", this);
 			}
 			PlayerNode?.IsControllable = false;
 			PlayerNode?.Camera.Enabled = false;
@@ -246,7 +251,7 @@ public partial class GlobalHandler : Node2D
 		return saveSaveData.Save(PlayerSavePath) && levelSave.Save(LevelsSavePath);
 	}
 
-	public void SaveLevel(Level level)
+	public void SaveLevel(MagicFarmer.scripts.Level level)
 	{
 		var saveData = level.Save();
 		var levelSave = new Dictionary
@@ -321,7 +326,7 @@ public partial class GlobalHandler : Node2D
 		}
 	}
 
-	public Error LoadLevelSave(Level level)
+	public Error LoadLevelSave(MagicFarmer.scripts.Level level)
 	{
 		try
 		{

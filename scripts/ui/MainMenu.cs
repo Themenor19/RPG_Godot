@@ -25,6 +25,7 @@ public partial class MainMenu : Control
 
 	private void _on_start_pressed()
 	{
+		GD.Print("Start pressed");
 		_global.PlayerMoveScenes(string.IsNullOrEmpty(_global.CurrentLevelUid) ? StarterScene : _global.CurrentLevelUid, position: _global.SavedPlayerPosition);
 	}
 

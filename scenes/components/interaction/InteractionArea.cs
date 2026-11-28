@@ -48,7 +48,7 @@ public partial class InteractionArea : Area2D
 	{
 		if (CanInteract)
 		{
-			InteractionManager.Instance.RegisterArea(this);
+			RegisterArea();
 		}
 	}
 
@@ -56,7 +56,17 @@ public partial class InteractionArea : Area2D
 	{
 		if (CanInteract)
 		{
-			InteractionManager.Instance.UnregisterArea(this);
+			UnregisterArea();
 		}
+	}
+
+	public void RegisterArea()
+	{
+		InteractionManager.Instance.RegisterArea(this);
+	}
+
+	public void UnregisterArea()
+	{
+		InteractionManager.Instance.UnregisterArea(this);
 	}
 }
