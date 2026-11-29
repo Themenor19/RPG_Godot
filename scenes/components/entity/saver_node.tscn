@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://byjvj17kesj2g"]
+
+[ext_resource type="Script" uid="uid://c4l2l42kpnbbv" path="res://scripts/components/entity/SaverNode.cs" id="1_ekqdo"]
+
+[node name="SaverNode" type="Node2D" unique_id=1850074695]
+script = ExtResource("1_ekqdo")

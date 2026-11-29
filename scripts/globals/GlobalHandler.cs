@@ -251,7 +251,7 @@ public partial class GlobalHandler : Node2D
 		return saveSaveData.Save(PlayerSavePath) && levelSave.Save(LevelsSavePath);
 	}
 
-	public void SaveLevel(MagicFarmer.scripts.Level level)
+	public void SaveLevel(Level level)
 	{
 		var saveData = level.Save();
 		var levelSave = new Dictionary

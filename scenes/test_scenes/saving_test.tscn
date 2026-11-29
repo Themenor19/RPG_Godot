@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://lavmejru2t5v"]
+
+[ext_resource type="Script" uid="uid://dbile1ucmfb20" path="res://scripts/Player.cs" id="1_e7h20"]
+[ext_resource type="PackedScene" uid="uid://byjvj17kesj2g" path="res://scenes/components/entity/saver_node.tscn" id="2_vlxh5"]
+
+[node name="SavingTest" type="Node2D" unique_id=927573973]
+script = ExtResource("1_e7h20")
+
+[node name="SaverNode" parent="." unique_id=1850074695 instance=ExtResource("2_vlxh5")]
+PropertiesToSave = Array[String]([""])
