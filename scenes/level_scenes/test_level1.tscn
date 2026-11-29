@@ -47,13 +47,14 @@ script = ExtResource("17_jcg11")
 Enemy = ExtResource("16_gp1qe")
 metadata/_custom_type_script = "uid://ssf570i4bhtn"
 
-[node name="TestLevel1" type="Node2D" unique_id=1884903459 node_paths=PackedStringArray("PlantLayer", "GroundLayer", "Spawners")]
+[node name="TestLevel1" type="Node2D" unique_id=1884903459 node_paths=PackedStringArray("PlantLayer", "GroundLayer", "Spawners", "UiLayer")]
 y_sort_enabled = true
 script = ExtResource("1_dqh88")
 PlantLayer = NodePath("Layers/Plants")
 GroundLayer = NodePath("Layers/Grass")
 Spawners = [NodePath("SpawnLocations/EastSpawn"), NodePath("SpawnLocations/MainSpawn"), NodePath("SpawnLocations/WestSpawn"), NodePath("SpawnLocations/DungeonSpawn")]
 CanPlant = true
+UiLayer = NodePath("UiLayer")
 
 [node name="DayNightCycleOverlay" type="Control" parent="." unique_id=2102327992 node_paths=PackedStringArray("_overlay")]
 z_index = 99
