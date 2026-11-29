@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cbu3arstc3qo3" path="res://scenes/npcs/DefaultNpc.cs" id="1_25uyo"]
 [ext_resource type="PackedScene" uid="uid://bogtdw1m13ag" path="res://scenes/components/entity/health_pool.tscn" id="2_bawg3"]
+[ext_resource type="PackedScene" uid="uid://c5nah0gt5bj3i" path="res://scenes/ui/health_bars/overhead_bar.tscn" id="2_d58u1"]
 [ext_resource type="Texture2D" uid="uid://c85a30hy7gitx" path="res://assets/sprites/player/wizard_concept-Sheet.png" id="2_qxtpg"]
 [ext_resource type="Shader" uid="uid://p45vbelrer2o" path="res://assets/shaders/wizard_player_shader.gdshader" id="2_s7oi2"]
 [ext_resource type="PackedScene" uid="uid://8f511j783if7" path="res://scenes/components/character_body_componenets/death_handler.tscn" id="3_d58u1"]
@@ -253,13 +254,20 @@ glow_enabled = true
 collision_layer = 8
 collision_mask = 17
 script = ExtResource("1_25uyo")
-HealthPool = NodePath("Health_Bar")
+HealthPool = NodePath("HealthPool")
 
-[node name="Health_Bar" parent="." unique_id=160560244 instance=ExtResource("2_bawg3")]
+[node name="OverheadBar" parent="." unique_id=1477912668 node_paths=PackedStringArray("HealthPool") instance=ExtResource("2_d58u1")]
+offset_left = -15.0
+offset_top = -30.0
+offset_right = -15.0
+offset_bottom = -30.0
+HealthPool = NodePath("../HealthPool")
+
+[node name="HealthPool" parent="." unique_id=160560244 instance=ExtResource("2_bawg3")]
 
 [node name="DeathHandler" parent="." unique_id=82168847 node_paths=PackedStringArray("HealthPool", "Parent") instance=ExtResource("3_d58u1")]
 visible = false
-HealthPool = NodePath("../Health_Bar")
+HealthPool = NodePath("../HealthPool")
 Parent = NodePath("..")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1756003390]
@@ -296,7 +304,7 @@ autostart = true
 [node name="HitBox" parent="." unique_id=1456594904 node_paths=PackedStringArray("HealthPool") groups=["npc"] instance=ExtResource("4_qxtpg")]
 visible = false
 collision_layer = 12
-HealthPool = NodePath("../Health_Bar")
+HealthPool = NodePath("../HealthPool")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=885361541]
 position = Vector2(1, 2)

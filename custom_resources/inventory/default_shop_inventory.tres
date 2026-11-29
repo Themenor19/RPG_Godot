@@ -1,44 +1,58 @@
-[gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://xmhhsvbd64op"]
+[gd_resource type="Resource" script_class="ShopInventory" format=3 uid="uid://crw06g6v3ju1a"]
 
-[ext_resource type="Script" uid="uid://cr3kcl2xvcxa1" path="res://custom_resources/inventory/InventoryItemSlot.cs" id="1_xvafb"]
+[ext_resource type="Script" uid="uid://r2hxnvatyb4o" path="res://custom_resources/inventory/ShopInventoryItemSlot.cs" id="2_cc6cq"]
 [ext_resource type="Resource" uid="uid://c65n5pw72ggbo" path="res://custom_resources/items/health_potion.tres" id="2_ymjh2"]
 [ext_resource type="Resource" uid="uid://cc0a42irl2xct" path="res://custom_resources/items/mana_potions.tres" id="3_cc6cq"]
 [ext_resource type="Resource" uid="uid://q8l4v6ctkhjw" path="res://custom_resources/items/seeds/fire_flower_seed.tres" id="4_pats1"]
 [ext_resource type="Resource" uid="uid://cqtxypqhwwtfi" path="res://custom_resources/items/seeds/skull_flower_seed.tres" id="5_stifh"]
 [ext_resource type="Resource" uid="uid://b8jf50fmg01g1" path="res://custom_resources/items/carrot.tres" id="6_jjxjp"]
-[ext_resource type="Script" uid="uid://byi75th8efccp" path="res://custom_resources/inventory/Inventory.cs" id="7_134j2"]
+[ext_resource type="Resource" uid="uid://ymtbi4ru42d1" path="res://custom_resources/items/fire_spell.tres" id="7_pats1"]
+[ext_resource type="Resource" uid="uid://d26y0td11n4a0" path="res://custom_resources/items/basic_hoe.tres" id="7_ymjh2"]
+[ext_resource type="Script" uid="uid://dejl4s6bdfyxo" path="res://custom_resources/inventory/ShopInventory.cs" id="9_stifh"]
 
-[sub_resource type="Resource" id="Resource_kuctk"]
-script = ExtResource("1_xvafb")
+[sub_resource type="Resource" id="Resource_sxlej"]
+script = ExtResource("2_cc6cq")
 Item = ExtResource("2_ymjh2")
-Quantity = 10
-metadata/_custom_type_script = "uid://cr3kcl2xvcxa1"
+Price = 5
+metadata/_custom_type_script = "uid://r2hxnvatyb4o"
 
-[sub_resource type="Resource" id="Resource_xjimt"]
-script = ExtResource("1_xvafb")
+[sub_resource type="Resource" id="Resource_7pw6a"]
+script = ExtResource("2_cc6cq")
 Item = ExtResource("3_cc6cq")
-Quantity = 10
-metadata/_custom_type_script = "uid://cr3kcl2xvcxa1"
+Price = 2
+metadata/_custom_type_script = "uid://r2hxnvatyb4o"
 
-[sub_resource type="Resource" id="Resource_2iawa"]
-script = ExtResource("1_xvafb")
+[sub_resource type="Resource" id="Resource_2hvgc"]
+script = ExtResource("2_cc6cq")
 Item = ExtResource("4_pats1")
-Quantity = 10
-metadata/_custom_type_script = "uid://cr3kcl2xvcxa1"
+Price = 1
+metadata/_custom_type_script = "uid://r2hxnvatyb4o"
 
-[sub_resource type="Resource" id="Resource_qv4fk"]
-script = ExtResource("1_xvafb")
+[sub_resource type="Resource" id="Resource_1yu6i"]
+script = ExtResource("2_cc6cq")
 Item = ExtResource("5_stifh")
-Quantity = 10
-metadata/_custom_type_script = "uid://cr3kcl2xvcxa1"
+Price = 1
+metadata/_custom_type_script = "uid://r2hxnvatyb4o"
 
-[sub_resource type="Resource" id="Resource_ed034"]
-script = ExtResource("1_xvafb")
+[sub_resource type="Resource" id="Resource_dncql"]
+script = ExtResource("2_cc6cq")
 Item = ExtResource("6_jjxjp")
-Quantity = 10
-metadata/_custom_type_script = "uid://cr3kcl2xvcxa1"
+Price = 2
+metadata/_custom_type_script = "uid://r2hxnvatyb4o"
+
+[sub_resource type="Resource" id="Resource_mduwb"]
+script = ExtResource("2_cc6cq")
+Item = ExtResource("7_pats1")
+Price = 20
+metadata/_custom_type_script = "uid://r2hxnvatyb4o"
+
+[sub_resource type="Resource" id="Resource_pats1"]
+script = ExtResource("2_cc6cq")
+Item = ExtResource("7_ymjh2")
+Price = 20
+metadata/_custom_type_script = "uid://r2hxnvatyb4o"
 
 [resource]
-script = ExtResource("7_134j2")
-Items = Array[ExtResource("1_xvafb")]([SubResource("Resource_kuctk"), SubResource("Resource_xjimt"), SubResource("Resource_2iawa"), SubResource("Resource_qv4fk"), SubResource("Resource_ed034")])
-metadata/_custom_type_script = "uid://byi75th8efccp"
+script = ExtResource("9_stifh")
+Items = Array[Object]([SubResource("Resource_sxlej"), SubResource("Resource_7pw6a"), SubResource("Resource_2hvgc"), SubResource("Resource_1yu6i"), SubResource("Resource_dncql"), SubResource("Resource_mduwb"), SubResource("Resource_pats1")])
+metadata/_custom_type_script = "uid://dejl4s6bdfyxo"

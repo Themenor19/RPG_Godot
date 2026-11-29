@@ -33,7 +33,7 @@ public partial class Level : Node2D
 	private Node2D _plotSelectorNode;
 	private bool _isPlanting;
 	private Vector2I _plotSelectorCoords;
-	public List<Vector2I> PlantedSlots = [];
+	public readonly List<Vector2I> PlantedSlots = [];
 	
 	
 	private int _currentIndex;
@@ -167,6 +167,20 @@ public partial class Level : Node2D
 		PlantLayer.AddChild(skullFlowerObject);
 		PlantedSlots.Add(tileCoords);
 		return true;
+	}
+
+	public bool HoeGround()
+	{
+		if (!CanPlant)
+		{
+			GD.Print("Level: Can't plant, so can't hoe");
+			return false;
+		}
+		
+		var tileCoords = _plotSelectorCoords;
+		Array<Vector2I> cellsToErase = [tileCoords];
+		GroundLayer.SetCellsTerrainConnect(cellsToErase, 0, -1);
+		return false;
 	}
 	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

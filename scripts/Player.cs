@@ -32,16 +32,20 @@ public partial class Player : CharacterBody2D
 	[Export] public float SpellSpeed = 100f;
 	[Export] public int StartingHealth = 100;
 	[Export] public int BaseHealth = 100;
-	[Export] public AnimatedSprite2D Hoe;
+	[Export] public Sprite2D ToolSprite;
+	[Export] public AnimationPlayer ToolAnimations;
 	[Export] public CanvasLayer Hud;
 
 	public const float Speed = 120.0f;
 	public AnimatedSprite2D Sprite;
 	public LookDirection Direction = LookDirection.South;
+	public bool ToolFlipped = false;
 	public bool IsControllable = true;
 
 	private bool _isPlanting;
+	private bool _toolEquipped;
 	private InventoryItem _lastSelectedItem;
+	private Vector2 _originalToolPosition;
 
 
 	public override void _Ready()
@@ -51,6 +55,7 @@ public partial class Player : CharacterBody2D
 		_global.PlayerNode = this;
 		_inventory.Visible = false;
 		HealthPool.SetHealthBar(StartingHealth, BaseHealth);
+		_originalToolPosition = ToolSprite.Position;
 	}
 	
 	public override void _PhysicsProcess(double delta)
@@ -70,8 +75,9 @@ public partial class Player : CharacterBody2D
 				bool goingRight = direction.X > 0;
 				Sprite.Play(goingRight? "walk_right" : "walk_left");
 				Direction = goingRight ? LookDirection.East:  LookDirection.West;
-				Hoe.FlipH = !goingRight;
-				Hoe.Position = !goingRight ? new Vector2(-15, -20) : new Vector2(15, -20);
+				ToolSprite.FlipH = !goingRight;
+				ToolSprite.Position = !goingRight ? _originalToolPosition * new Vector2(-1, 1) : _originalToolPosition;
+				ToolFlipped = !goingRight;
 			}
 			else
 			{
@@ -139,25 +145,27 @@ public partial class Player : CharacterBody2D
 		{
 			_inventoryHotbar.CheckHotbarSelected(hotbarSlotNum);
 			var item = _global.PlayerInventory.Items[hotbarSlotNum]?.Item;
-			if (item is {Type: ItemTypes.Seed} && _global.CurrentLevel is {CanPlant: true})
+			if (item == null) return;
+			
+			var isPlanting = false;
+			var equippingTool = false;
+			switch (item.Type)
 			{
-				if (_isPlanting && item == _lastSelectedItem)
-				{
-					_isPlanting = false;
-				}
-				else
-				{
-					_isPlanting = true;
-				}
-				
-				EmitSignal(SignalName.IsPlanting, _isPlanting);
+				case ItemTypes.Seed:
+					if (_global.CurrentLevel is { CanPlant: true })
+					{
+						if (!_isPlanting || item != _lastSelectedItem) isPlanting = true;
+					}
+					break;
+				case ItemTypes.Tool:
+					if (!_toolEquipped || item != _lastSelectedItem) equippingTool = true;
+					break;
 			}
-			else
-			{
-				_isPlanting = false;
-				EmitSignal(SignalName.IsPlanting, _isPlanting);
-			}
-
+			
+			_isPlanting = isPlanting;
+			EmitSignal(SignalName.IsPlanting, _isPlanting);
+			EquipTool(equippingTool ? item : null);
+			_toolEquipped = equippingTool;
 			_lastSelectedItem = item;
 		}
 
@@ -253,6 +261,16 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
+	private void EquipTool(InventoryItem item)
+	{
+		if (item == null)
+		{
+			ToolSprite.Texture = null;
+			return;
+		}
+		ToolSprite.Texture = item.Icon;
+	}
+
 	private void _on_color_changed(Color color)
 	{
 		// Luminance of the current day/night color
@@ -278,14 +296,12 @@ public partial class Player : CharacterBody2D
 		if (item == null) return false;
 		switch (item.Type)
 		{
-			case ItemTypes.Consumable:
-				return ApplyItemEffect(item);
 			case ItemTypes.Spell:
 				return _spellCaster.CastSpell(item, SpellSpeed, target, GetParent(), GlobalPosition, _hitBox);
 			case ItemTypes.Seed:
 				return _global.CurrentLevel.Plant(item);
 			default:
-				return false;
+				return ApplyItemEffect(item);
 		}
 	}
 
@@ -301,6 +317,10 @@ public partial class Player : CharacterBody2D
 			case ItemEffects.Damage:
 				Damage(item.Damage);
 				return true;
+			case ItemEffects.Hoes:
+				ToolAnimations.Play(ToolFlipped ? "hoe_reversed" : "hoe");
+				_global.CurrentLevel.HoeGround();
+				return false;
 			default:
 				return false;
 		}

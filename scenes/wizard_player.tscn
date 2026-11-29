@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://cqj7jbdrw4d2h" path="res://scenes/ui/game_info_panel.tscn" id="4_ej3l0"]
 [ext_resource type="PackedScene" uid="uid://c4feso74uoy4p" path="res://scenes/ui/inventory/inventory_ui.tscn" id="4_hxf2a"]
 [ext_resource type="PackedScene" uid="uid://c57k812elkyg1" path="res://scenes/components/character_body_componenets/hit_box.tscn" id="4_xe33o"]
-[ext_resource type="PackedScene" uid="uid://wn3fxeiir8n5" path="res://scenes/tool_sprites/basic_hoe.tscn" id="5_8lsys"]
 [ext_resource type="PackedScene" uid="uid://bogtdw1m13ag" path="res://scenes/components/entity/health_pool.tscn" id="5_b1nyj"]
 [ext_resource type="PackedScene" uid="uid://dhub4gv1j4wwv" path="res://scenes/ui/inventory/inventory_hotbar.tscn" id="7_b1nyj"]
 [ext_resource type="PackedScene" uid="uid://c5nah0gt5bj3i" path="res://scenes/ui/health_bars/overhead_bar.tscn" id="7_jyyqi"]
@@ -239,7 +238,63 @@ glow_enabled = true
 radius = 6.0
 height = 24.0
 
-[node name="Player" type="CharacterBody2D" unique_id=916255334 node_paths=PackedStringArray("_spellCaster", "_inventory", "_inventoryHotbar", "_hitBox", "HealthPool", "Camera", "Hoe", "Hud") groups=["player"]]
+[sub_resource type="Animation" id="Animation_1qepb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tool:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_iutsb"]
+resource_name = "new_animation"
+length = 0.4
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tool:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.3490658503988659, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_jyyqi"]
+resource_name = "hoe_reversed"
+length = 0.40002000596076254
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tool:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.3490658503988659, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_25rls"]
+_data = {
+&"RESET": SubResource("Animation_1qepb"),
+&"hoe": SubResource("Animation_iutsb"),
+&"hoe_reversed": SubResource("Animation_jyyqi")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=916255334 node_paths=PackedStringArray("_spellCaster", "_inventory", "_inventoryHotbar", "_hitBox", "HealthPool", "Camera", "ToolSprite", "ToolAnimations", "Hud") groups=["player"]]
 process_mode = 3
 y_sort_enabled = true
 collision_mask = 63
@@ -252,7 +307,8 @@ HealthPool = NodePath("CharacterComponents/HealthPool")
 Camera = NodePath("Camera")
 SpellSpeed = 300.0
 StartingHealth = 10
-Hoe = NodePath("Basic_Hoe")
+ToolSprite = NodePath("Tool")
+ToolAnimations = NodePath("ToolAnimations")
 Hud = NodePath("Hud")
 
 [node name="Hud" type="CanvasLayer" parent="." unique_id=641315090]
@@ -297,14 +353,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -29.0
-offset_top = -49.0
-offset_right = -29.0
-offset_bottom = -49.0
+offset_left = -31.0
+offset_top = -47.0
+offset_right = -31.0
+offset_bottom = -47.0
 HealthPool = NodePath("../../CharacterComponents/HealthPool")
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1582739463]
+visible = false
 position = Vector2(0, -4.000002)
 shape = SubResource("CircleShape2D_8lsys")
 
@@ -312,6 +369,7 @@ shape = SubResource("CircleShape2D_8lsys")
 environment = SubResource("Environment_ktt25")
 
 [node name="HitBox" parent="." unique_id=1456594904 node_paths=PackedStringArray("HealthPool") instance=ExtResource("4_xe33o")]
+visible = false
 position = Vector2(0, -9.000002)
 collision_layer = 1
 HealthPool = NodePath("../CharacterComponents/HealthPool")
@@ -319,10 +377,6 @@ HealthPool = NodePath("../CharacterComponents/HealthPool")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2046389522]
 position = Vector2(0, -5)
 shape = SubResource("CapsuleShape2D_fiqhq")
-
-[node name="Basic_Hoe" parent="." unique_id=630936990 instance=ExtResource("5_8lsys")]
-visible = false
-position = Vector2(16, -24)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=54343626]
 position = Vector2(0, -9.000002)
@@ -346,3 +400,9 @@ TypeDeath = 0
 offset_top = 11.0
 offset_bottom = 11.0
 metadata/_edit_use_anchors_ = true
+
+[node name="Tool" type="Sprite2D" parent="." unique_id=1591115631]
+position = Vector2(10, -10)
+
+[node name="ToolAnimations" type="AnimationPlayer" parent="." unique_id=1415302616]
+libraries/ = SubResource("AnimationLibrary_25rls")

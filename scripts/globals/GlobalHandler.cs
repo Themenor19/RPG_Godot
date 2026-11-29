@@ -36,7 +36,7 @@ public partial class GlobalHandler : Node2D
 
 	private static readonly Vector2 BaseSize = new(640f, 320.0f);
 
-	public MagicFarmer.scripts.Level CurrentLevel { get; set; }
+	public Level CurrentLevel { get; set; }
 	public string CurrentLevelUid = "";
 	public string PreviousLevelUid = "";
 	public TileMapLayer PlantingLayer;
