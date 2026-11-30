@@ -8,7 +8,7 @@ radius = 16.0
 
 [node name="World_Inventory_Item" type="Node2D" unique_id=1807672007 node_paths=PackedStringArray("Sprite", "QuantityLabel") groups=["items"]]
 z_index = -1
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.75, 0.75)
 script = ExtResource("1_ry7ur")
 Sprite = NodePath("Sprite2D")
 QuantityLabel = NodePath("QuantityLabel")
@@ -31,6 +31,6 @@ offset_bottom = -9.0
 text = "0"
 
 [node name="SaverNode" parent="." unique_id=1850074695 instance=ExtResource("2_ry7ur")]
-PropertiesToSave = Array[String](["global_position", "ItemUid"])
+PropertiesToSave = Array[String](["global_position", "ItemUid", "ItemResourceQuantity"])
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

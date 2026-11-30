@@ -19,11 +19,15 @@ public partial class Level : Node2D
 	public TileMapLayer PlantLayer { get; set; }
 	[Export]
 	public TileMapLayer GroundLayer { get; set; }
+	[Export] 
+	public TileMapLayer ObstacleLayer { get; set; }
 	[Export]
 	public PlayerSpawner[] Spawners { get; set; }
 	[Export] public bool CanPlant { get; set; }
 	[Export] public UiLayer UiLayer { get; set; }
+	
 	[Export] public Map Map { get; set; }
+	[Export] public Node2D EntityContainer { get; set; }
 	
 	private readonly List<Vector2I> _scales = [new(1280, 720),  new(1920, 1080), new(640, 360)]; 
 	private readonly List<float> _scaleFactors = [1f, 2f, 3f, 4f];
@@ -52,8 +56,6 @@ public partial class Level : Node2D
 		_plotSelectorNode = _plotSelector.Instantiate<Node2D>();
 		_plotSelectorNode.Visible = false;
 		AddChild(_plotSelectorNode);
-
-		
 		
 		UiLayer?.RegisterArea(this, _plotSelectorNode);
 	}
@@ -238,6 +240,11 @@ public partial class Level : Node2D
 			var nodesToDelete = Map?.SaverNodes.ToList();
 			bool deleteNodes = Map?.LoadMapData() ?? false;
 
+			if (!deleteNodes)
+			{
+				LoadObjectsFromTileMapLayer(ObstacleLayer);
+			}
+
 			if (deleteNodes && nodesToDelete != null)
 			{
 				foreach (var node in nodesToDelete)
@@ -284,6 +291,54 @@ public partial class Level : Node2D
 		}
 	}
 
+	private void LoadObjectsFromTileMapLayer(TileMapLayer tileMapLayer)
+	{
+		List<String> uidsToLoad = [];
+		List<TilemapObject> objects = [];
+		var usedTiles = tileMapLayer.GetUsedCells();
+		foreach (var usedTile in usedTiles)
+		{
+			var tile = tileMapLayer.GetCellTileData(usedTile);
+			if (tile != null)
+			{
+				try
+				{
+					string uid = tile.GetCustomData("uid").AsString();
+					if (!uidsToLoad.Contains(uid) && uid != "")
+					{
+						uidsToLoad.Add(uid);
+					}
+
+					var newTileMapObject = new TilemapObject()
+					{
+						Uid = uid,
+						Position = usedTile
+					};
+					objects.Add(newTileMapObject);
+				}
+				catch
+				{
+					GD.PrintErr("Couldn't load tile " + tile);
+				}
+			}
+		}
+
+		foreach (var uid in uidsToLoad)
+		{
+			var scene = GD.Load<PackedScene>(uid);
+			var objectWithUid = objects.Where(o => o.Uid == uid).ToList();
+			if (objectWithUid.Count == 0) continue;
+			foreach (var obj in objectWithUid)
+			{
+				var temp = scene.Instantiate<Node2D>();
+				if (EntityContainer == null) AddChild(temp);
+				else EntityContainer.AddChild(temp);
+				var localCoords = ObstacleLayer.MapToLocal(obj.Position);
+				temp.GlobalPosition = ObstacleLayer.ToGlobal(localCoords);
+			}
+		}
+	}
+
 	public override void _EnterTree()
 	{
 		base._EnterTree();
@@ -311,4 +366,10 @@ public partial class Level : Node2D
 			_plotSelectorNode = null;
 		}
 	}
+}
+
+public class TilemapObject
+{
+	public string Uid { get; set; }
+	public Vector2I Position { get; set; }
 }

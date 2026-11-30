@@ -1,7 +1,7 @@
 [gd_resource type="GradientTexture2D" format=3 uid="uid://b7g1v7qwguri8"]
 
 [sub_resource type="Gradient" id="Gradient_orw4g"]
-offsets = PackedFloat32Array(0, 0.17226891, 0.4789916, 0.87815124, 1)
+offsets = PackedFloat32Array(0, 0.036144577, 0.084337346, 0.38554215, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.5555556, 0.5555556, 0.5555556, 1, 0.27777776, 0.27777776, 0.27777776, 1, 0, 0, 0, 1, 0, 0, 0, 1)
 
 [resource]

@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Godot;
 using Godot.Collections;
 using RPG.custom_resources.inventory;
+using RPG.scenes.plants;
 using RPG.scripts.globals;
 
 namespace MagicFarmer.scripts;
@@ -27,6 +28,7 @@ public partial class BaseFlower : Node2D
 	[Export] public int NumGrowPhases;
 	[Export] public int NumGrowMinutes;
 	[Export] public GpuParticles2D SpellParticle;
+	[Export] public FlowerLight Light;
 	private Level _parentLevel;
 	private Vector2I _plantedCoordinates;
 
@@ -85,6 +87,7 @@ public partial class BaseFlower : Node2D
 
 	public override void _Ready()
 	{
+		Light.Visible = false;
 		_global = GetTree().GetRoot().GetChildren().OfType<GlobalHandler>().FirstOrDefault();
 		_growStageDuration = NumGrowMinutes / NumGrowPhases;
 
@@ -148,6 +151,7 @@ public partial class BaseFlower : Node2D
 			if (_currentStage >= NumGrowPhases)
 			{
 				_isGrowing = false;
+				Light.Visible = true;
 			}
 
 			if (_currentStage > 1)
@@ -180,6 +184,7 @@ public partial class BaseFlower : Node2D
 		_interactionArea.UnregisterArea();
 		SpellParticle?.Emitting = true;
 		_sprite.Visible = false;
+		Light.Visible = false;
 		/*_spellItem = SpellObject.Instantiate<RPG.scenes.projectiles.spells.BaseSpellItem>();
 		_spellItem.SpellSpeed = SpellItemFloatingSpeed;
 		_spellItem.Velocity = Vector2.Up;

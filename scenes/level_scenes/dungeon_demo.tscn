@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://dbt6oma84javn" path="res://assets/sprites/terrain/dungeon/dungeon_tileset_v3.png" id="2_36qnw"]
 [ext_resource type="TileSet" uid="uid://y1jyd02a3obu" path="res://custom_resources/tilesets/dungeon_tileset.tres" id="3_5by84"]
 [ext_resource type="PackedScene" uid="uid://n2iwxysgscd8" path="res://scenes/spawners/player_spawner.tscn" id="4_xtn6j"]
-[ext_resource type="PackedScene" uid="uid://emxqihu8355r" path="res://scenes/building/obstacles/wooden_barrel.tscn" id="5_0p2ew"]
 [ext_resource type="PackedScene" uid="uid://1bngq83jtjr" path="res://scenes/level_scenes/level_helpers/level_transition.tscn" id="5_w2kln"]
 [ext_resource type="PackedScene" uid="uid://cqio6anhs0lyd" path="res://scenes/building/doors/wooden_door.tscn" id="6_w2kln"]
 [ext_resource type="PackedScene" uid="uid://cnnw5w6jhttc2" path="res://scenes/spawners/enemy_spawner.tscn" id="7_8mifq"]
@@ -279,19 +278,21 @@ sources/0 = SubResource("TileSetAtlasSource_24hdq")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_24hdq"]
 size = Vector2(32, 23)
 
-[sub_resource type="Resource" id="Resource_22elb"]
+[sub_resource type="Resource" id="Resource_0p2ew"]
 resource_local_to_scene = true
 script = ExtResource("9_0p2ew")
 Enemy = ExtResource("8_cvbgf")
 NumberOfEnemies = 4
 metadata/_custom_type_script = "uid://ssf570i4bhtn"
 
-[node name="DungeonDemo" type="Node2D" unique_id=1733401812 node_paths=PackedStringArray("GroundLayer", "Spawners", "Map")]
+[node name="DungeonDemo" type="Node2D" unique_id=1733401812 node_paths=PackedStringArray("GroundLayer", "ObstacleLayer", "Spawners", "Map", "EntityContainer")]
 y_sort_enabled = true
 script = ExtResource("1_3lsno")
 GroundLayer = NodePath("Layers/Floor")
+ObstacleLayer = NodePath("Layers/Obstacles")
 Spawners = [NodePath("Spawners/MainSpawn")]
 Map = NodePath("Map")
+EntityContainer = NodePath("Entities/Obstacles")
 
 [node name="Layers" type="Node2D" parent="." unique_id=360559865]
 y_sort_enabled = true
@@ -313,6 +314,11 @@ y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAFAPv/AQABAAMAAAAEAPv/AQABAAMAAAADAPv/AQABAAMAAAACAPv/AQABAAMAAAABAPv/AQAEAAMAAAD+//v/AQABAAMAAAD9//v/AQAEAAMAAAD6/wYAAQADAAEAAAD6/wUAAQADAAEAAAD6/wQAAQADAAEAAAD6/wMAAQADAAEAAAD///v/AQAHAAMAAAAGAAYAAQADAAEAAAAGAAUAAQADAAEAAAAGAAQAAQADAAEAAAAGAAMAAQADAAEAAAAGAAIAAQAEAAAAAAAGAAAAAQAEAAMAAAAGAP//AQADAAEAAAAGAP7/AQADAAEAAAAGAP3/AQADAAEAAAAGAPz/AQADAAEAAAAGAPv/AQAHAAAAAAD6/wcAAQAEAAMAAAD7/wcAAQABAAMAAAD8/wcAAQABAAMAAAD9/wcAAQABAAMAAAD+/wcAAQABAAMAAAD//wcAAQABAAMAAAAAAAcAAQABAAMAAAABAAcAAQABAAMAAAACAAcAAQABAAMAAAADAAcAAQAIAAAAAAAFAAcAAQAEAAAAAAAGAAcAAQAHAAMAAAD6/wIAAQAHAAAAAAD5/wIAAQABAAMAAAD4/wIAAQABAAMAAAD4/wAAAQABAAMAAAD3/wIAAQABAAMAAAD3/wAAAQABAAMAAAD2/wIAAQABAAMAAAD2/wAAAQABAAMAAAD1/wIAAQABAAMAAAD1/wAAAQABAAMAAAD0/wIAAQABAAMAAAD0/wAAAQABAAMAAADz/wIAAQABAAMAAADz/wAAAQABAAMAAADy/wIAAQABAAMAAADy/wAAAQABAAMAAADx/wIAAQABAAMAAADx/wAAAQABAAMAAADw/wIAAQABAAMAAADw/wAAAQABAAMAAADv/wIAAQABAAMAAADv/wAAAQABAAMAAAD9//r/AQADAAEAAAD9//n/AQADAAEAAAD9//j/AQADAAEAAAD9//f/AQADAAEAAAD9//b/AQADAAEAAAD7//r/AQADAAEAAAD7//n/AQADAAEAAAD7//j/AQADAAEAAAD7//f/AQADAAEAAAD7//b/AQADAAEAAADt//r/AQADAAEAAADt//n/AQADAAEAAADt//j/AQAHAAAAAAD9//X/AQADAAEAAAD9//T/AQADAAEAAAD9//P/AQADAAEAAAD7//X/AQADAAEAAAD7//T/AQADAAEAAAD7//P/AQADAAEAAADu/wIAAQABAAMAAADu/wAAAQABAAMAAADt/wcAAQAHAAMAAADt/wYAAQADAAEAAADt/wUAAQADAAEAAADt/wQAAQADAAEAAADt/wMAAQADAAEAAADt/wIAAQAEAAAAAADt/wAAAQAEAAMAAADt////AQADAAEAAADt//7/AQADAAEAAADt//3/AQADAAEAAADt//z/AQADAAEAAADt//v/AQADAAEAAAAFAA0AAQAHAAMAAAAFAAwAAQADAAEAAAAFAAsAAQADAAEAAAAFAAoAAQADAAEAAAAFAAgAAQADAAEAAAADAA0AAQAEAAMAAAADAAwAAQADAAEAAAADAAsAAQADAAEAAAADAAoAAQADAAEAAAADAAkAAQADAAEAAAADAAgAAQADAAEAAAASAAIAAQAHAAMAAAASAAEAAQADAAEAAAASAAAAAQAHAAAAAAARAAIAAQABAAMAAAARAAAAAQABAAMAAAAQAAIAAQABAAMAAAAQAAAAAQABAAMAAAAPAAIAAQABAAMAAAAPAAAAAQABAAMAAAAOAAIAAQABAAMAAAAOAAAAAQABAAMAAAANAAIAAQABAAMAAAANAAAAAQABAAMAAAAMAAIAAQABAAMAAAAMAAAAAQABAAMAAAALAAIAAQABAAMAAAALAAAAAQABAAMAAAAKAAIAAQABAAMAAAAKAAAAAQABAAMAAAAJAAIAAQABAAMAAAAJAAAAAQABAAMAAAAIAAIAAQABAAMAAAAIAAAAAQABAAMAAAAHAAIAAQABAAMAAAAHAAAAAQABAAMAAAD5/wAAAQABAAMAAAAEAA0AAQABAAMAAAAFAAkAAQADAAEAAADs/wcAAQABAAMAAADs//j/AQABAAMAAADr/wcAAQABAAMAAADr//j/AQABAAMAAADq/wcAAQABAAMAAADq//j/AQABAAMAAADp/wcAAQABAAMAAADp//j/AQABAAMAAADo/wcAAQABAAMAAADo//j/AQABAAMAAADn/wcAAQABAAMAAADn//j/AQABAAMAAADm/wcAAQABAAMAAADm//j/AQABAAMAAADl/wcAAQABAAMAAADl//j/AQABAAMAAADk/wcAAQABAAMAAADk//j/AQABAAMAAADj/wcAAQABAAMAAADj//j/AQABAAMAAADi/wcAAQABAAMAAADi//j/AQABAAMAAADh/wcAAQABAAMAAADh//j/AQABAAMAAADg/wcAAQABAAMAAADg//j/AQABAAMAAADf//j/AQABAAMAAADe//j/AQABAAMAAADd//j/AQABAAMAAADc//j/AQABAAMAAADb//j/AQABAAMAAADa/wcAAQABAAMAAADa//j/AQABAAMAAADZ/wcAAQABAAMAAADZ//j/AQABAAMAAADY/wcAAQAEAAMAAADY/wYAAQADAAEAAADY/wUAAQADAAEAAADY/wQAAQADAAEAAADY/wMAAQADAAEAAADY/wIAAQADAAEAAADY/wEAAQADAAEAAADY/wAAAQADAAEAAADY////AQADAAEAAADY//7/AQADAAEAAADY//3/AQADAAEAAADY//z/AQADAAEAAADY//v/AQADAAEAAADY//r/AQADAAEAAADY//n/AQADAAEAAADY//j/AQAEAAAAAAABAPr/AQAHAAAAAAAAAPr/AQABAAMAAAD///r/AQAEAAAAAAD6/wAAAQAHAAMAAAD6////AQADAAEAAAD6//7/AQADAAEAAAD6//3/AQADAAEAAAD6//z/AQADAAEAAAD6//v/AQAEAAAAAAD7//v/AQAHAAMAAADf/wcAAQABAAMAAADe/wcAAQABAAMAAADd/wcAAQABAAMAAADc/wcAAQABAAMAAADb/wcAAQABAAMAAAD2//L/AQAEAAMAAAD3//L/AQABAAMAAAD4//L/AQABAAMAAAD5//L/AQABAAMAAAD6//L/AQABAAMAAAD7//L/AQAHAAAAAAD9//L/AQAEAAAAAAD+//L/AQABAAMAAAD///L/AQABAAMAAAAAAPL/AQABAAMAAAABAPL/AQABAAMAAAACAPL/AQAHAAMAAAACAPH/AQADAAEAAAACAPD/AQADAAEAAAACAO//AQADAAEAAAACAO7/AQADAAEAAAACAO3/AQADAAEAAAACAOz/AQADAAEAAAACAOv/AQADAAEAAAACAOr/AQADAAEAAAACAOn/AQADAAEAAAACAOj/AQAHAAAAAAABAOj/AQABAAMAAAAAAOj/AQABAAMAAAD//+j/AQABAAMAAAD+/+j/AQABAAMAAAD9/+j/AQABAAMAAAD8/+j/AQABAAMAAAD7/+j/AQABAAMAAAD6/+j/AQABAAMAAAD5/+j/AQABAAMAAAD4/+j/AQABAAMAAAD3/+j/AQABAAMAAAD2//H/AQADAAEAAAD2//D/AQADAAEAAAD2/+//AQADAAEAAAD2/+7/AQADAAEAAAD2/+3/AQADAAEAAAD2/+z/AQADAAEAAAD2/+v/AQADAAEAAAD2/+r/AQADAAEAAAD2/+j/AQAEAAAAAAD2/+n/AQADAAEAAAA=")
 tile_set = ExtResource("3_5by84")
 use_kinematic_bodies = true
+
+[node name="Obstacles" type="TileMapLayer" parent="Layers" unique_id=1763052950]
+visible = false
+tile_map_data = PackedByteArray("AAACAPz/AAABAAAAAAADAPz/AAABAAAAAAAEAPz/AAABAAAAAAAFAPz/AAABAAAAAAADAP3/AAABAAAAAAAEAP3/AAABAAAAAAAFAP3/AAABAAAAAAAEAP7/AAABAAAAAAAFAP7/AAABAAAAAAAFAP//AAABAAAAAADp//n/AAABAAAAAADq//n/AAABAAAAAADr//n/AAABAAAAAADs//n/AAABAAAAAADq//r/AAABAAAAAADr//r/AAABAAAAAADs//r/AAABAAAAAADr//v/AAABAAAAAADs//v/AAABAAAAAADs//z/AAABAAAAAADZ//n/AAABAAAAAADa//n/AAABAAAAAADb//n/AAABAAAAAADc//n/AAABAAAAAADZ//r/AAABAAAAAADa//r/AAABAAAAAADb//r/AAABAAAAAADa//v/AAABAAAAAADZ//v/AAABAAAAAADZ//z/AAABAAAAAADZ/wMAAAABAAAAAADZ/wQAAAABAAAAAADZ/wUAAAABAAAAAADZ/wYAAAABAAAAAADa/wQAAAABAAAAAADa/wUAAAABAAAAAADa/wYAAAABAAAAAADb/wUAAAABAAAAAADb/wYAAAABAAAAAADc/wYAAAABAAAAAADp/wYAAAABAAAAAADq/wYAAAABAAAAAADr/wYAAAABAAAAAADs/wYAAAABAAAAAADq/wUAAAABAAAAAADr/wUAAAABAAAAAADs/wUAAAABAAAAAADs/wQAAAABAAAAAADr/wQAAAABAAAAAADs/wMAAAABAAAAAAA=")
+tile_set = ExtResource("3_5by84")
 
 [node name="Entities" type="Node2D" parent="." unique_id=1878332734]
 y_sort_enabled = true
@@ -350,206 +356,6 @@ y_sort_enabled = true
 [node name="Obstacles" type="Node2D" parent="Entities" unique_id=1187289140]
 y_sort_enabled = true
 
-[node name="WoodenBarrel" parent="Entities/Obstacles" unique_id=850318591 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(112, -112)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel2" parent="Entities/Obstacles" unique_id=1569394991 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(112, -80)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel3" parent="Entities/Obstacles" unique_id=4757374 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(144, -80)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel4" parent="Entities/Obstacles" unique_id=1193218165 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(176, -112)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel5" parent="Entities/Obstacles" unique_id=1137476537 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(80, -112)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel6" parent="Entities/Obstacles" unique_id=847801935 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(176, -16)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel8" parent="Entities/Obstacles" unique_id=1315459835 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(176, -48)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel9" parent="Entities/Obstacles" unique_id=1806342941 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(144, -48)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel10" parent="Entities/Obstacles" unique_id=1332797736 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(176, -80)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel7" parent="Entities/Obstacles" unique_id=791858277 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(144, -112)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel11" parent="Entities/Obstacles" unique_id=2017474975 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-688, -208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel12" parent="Entities/Obstacles" unique_id=865648985 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-688, -176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel13" parent="Entities/Obstacles" unique_id=1652134420 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-656, -176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel14" parent="Entities/Obstacles" unique_id=549479340 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-624, -208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel15" parent="Entities/Obstacles" unique_id=278678143 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-720, -208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel16" parent="Entities/Obstacles" unique_id=2086267066 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-624, -112)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel17" parent="Entities/Obstacles" unique_id=2131950768 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-624, -144)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel18" parent="Entities/Obstacles" unique_id=451591677 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-656, -144)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel19" parent="Entities/Obstacles" unique_id=810778783 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-624, -176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel20" parent="Entities/Obstacles" unique_id=738015013 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-656, -208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel21" parent="Entities/Obstacles" unique_id=1677649208 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-688, 208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel22" parent="Entities/Obstacles" unique_id=41754974 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-720, 208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel23" parent="Entities/Obstacles" unique_id=440120135 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-656, 144)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel24" parent="Entities/Obstacles" unique_id=134991669 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-624, 112)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel25" parent="Entities/Obstacles" unique_id=1004757140 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-688, 176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel26" parent="Entities/Obstacles" unique_id=777099516 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-624, 208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel27" parent="Entities/Obstacles" unique_id=1574473248 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-624, 176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel28" parent="Entities/Obstacles" unique_id=1358426863 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-656, 176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel29" parent="Entities/Obstacles" unique_id=40144093 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-624, 144)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel30" parent="Entities/Obstacles" unique_id=579746137 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-656, 208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel31" parent="Entities/Obstacles" unique_id=642728241 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1200, -208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel32" parent="Entities/Obstacles" unique_id=819865186 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1200, -176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel33" parent="Entities/Obstacles" unique_id=185921823 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1168, -176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel34" parent="Entities/Obstacles" unique_id=150081245 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1136, -208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel35" parent="Entities/Obstacles" unique_id=849104491 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1232, -208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel36" parent="Entities/Obstacles" unique_id=2069762075 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1232, -176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel37" parent="Entities/Obstacles" unique_id=312562462 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1232, -144)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel38" parent="Entities/Obstacles" unique_id=1827419775 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1200, -144)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel39" parent="Entities/Obstacles" unique_id=1804758833 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1232, -112)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel40" parent="Entities/Obstacles" unique_id=1754273656 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1168, -208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel41" parent="Entities/Obstacles" unique_id=268245660 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1168, 176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel42" parent="Entities/Obstacles" unique_id=133604500 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1200, 144)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel43" parent="Entities/Obstacles" unique_id=1256537475 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1232, 176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel44" parent="Entities/Obstacles" unique_id=998775349 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1232, 208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel45" parent="Entities/Obstacles" unique_id=2093312352 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1232, 112)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel46" parent="Entities/Obstacles" unique_id=364679759 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1136, 208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel47" parent="Entities/Obstacles" unique_id=141276197 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1200, 208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel48" parent="Entities/Obstacles" unique_id=1344170334 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1200, 176)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel49" parent="Entities/Obstacles" unique_id=88935942 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1168, 208)
-GridLayer = NodePath("../../../Layers/Floor")
-
-[node name="WoodenBarrel50" parent="Entities/Obstacles" unique_id=326952457 node_paths=PackedStringArray("GridLayer") instance=ExtResource("5_0p2ew")]
-position = Vector2(-1232, 144)
-GridLayer = NodePath("../../../Layers/Floor")
-
 [node name="Spawners" type="Node2D" parent="." unique_id=484896276]
 visible = false
 y_sort_enabled = true
@@ -570,7 +376,7 @@ shape = SubResource("RectangleShape2D_24hdq")
 
 [node name="EnemySpawner" parent="." unique_id=2082593738 node_paths=PackedStringArray("Container") instance=ExtResource("7_8mifq")]
 position = Vector2(-960, 0)
-Preset = SubResource("Resource_22elb")
+Preset = SubResource("Resource_0p2ew")
 Container = NodePath("../Entities/Enemies")
 
 [node name="Map" type="Node2D" parent="." unique_id=564287102]

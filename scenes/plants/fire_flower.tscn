@@ -96,7 +96,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-6, 7)]
+"values": [Vector2(-5, -3)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -148,7 +148,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-6, 7)]
+"values": [Vector2(-5, -3)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -201,7 +201,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-6, 7)]
+"values": [Vector2(-5, -3)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -253,7 +253,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 5)]
+"values": [Vector2(-5, -3)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -305,7 +305,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-6, 8)]
+"values": [Vector2(-5, -3)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -336,18 +336,21 @@ angle_max = 1.0728835e-05
 direction = Vector3(-1, 1, 0)
 gravity = Vector3(0, -98, 0)
 
-[node name="Node2D" unique_id=248918963 node_paths=PackedStringArray("SpellParticle") instance=ExtResource("1_6u17k")]
-z_index = -1
+[node name="FireFlower" unique_id=248918963 node_paths=PackedStringArray("SpellParticle", "Light") instance=ExtResource("1_6u17k")]
+y_sort_enabled = true
 SpellObject = ExtResource("4_orw4g")
 Item = SubResource("Resource_1wh7v")
 NumGrowPhases = 5
 NumGrowMinutes = 25
 SpellParticle = NodePath("GPUParticles2D")
+Light = NodePath("FlowerLight")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=2019136255]
+y_sort_enabled = true
 sprite_frames = SubResource("SpriteFrames_uia44")
 
 [node name="InteractionArea" parent="." index="1" unique_id=1979363367 instance=ExtResource("3_4rjpk")]
+visible = false
 ActionName = "PICK"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" index="0" unique_id=2039241321]
@@ -355,10 +358,13 @@ position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_orw4g")
 
 [node name="FlowerLight" parent="." index="2" unique_id=219406413]
-position = Vector2(-6, 7)
+z_index = -1
+y_sort_enabled = true
+position = Vector2(-5, -3)
 color = Color(0.9882353, 0.5176471, 0.1764706, 1)
 energy = 7.0
 texture = ExtResource("5_n578f")
+texture_scale = 0.25
 
 [node name="AnimationPlayer" parent="." index="3" unique_id=106085676]
 libraries/ = SubResource("AnimationLibrary_wfeqi")

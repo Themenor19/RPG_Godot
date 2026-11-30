@@ -86,11 +86,12 @@ Drops = ExtResource("5_7arxj")
 NodeToBreak = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Breakable" unique_id=1667706849]
-position = Vector2(0, -2)
+visible = false
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_pakj4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=996200164]
-position = Vector2(0, -1)
+position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_51rog")
 
 [node name="SaverNode" parent="." unique_id=1850074695 instance=ExtResource("6_786hd")]

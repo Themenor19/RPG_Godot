@@ -326,7 +326,7 @@ public partial class GlobalHandler : Node2D
 		}
 	}
 
-	public Error LoadLevelSave(MagicFarmer.scripts.Level level)
+	public Error LoadLevelSave(Level level)
 	{
 		try
 		{

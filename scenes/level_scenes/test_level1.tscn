@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://i8tejqhb2w2u" path="res://scenes/enemies/slime.tscn" id="16_gp1qe"]
 [ext_resource type="Script" uid="uid://ssf570i4bhtn" path="res://custom_resources/enemy_spawner_presets/BaseEnemySpawnerPreset.cs" id="17_jcg11"]
 [ext_resource type="PackedScene" uid="uid://dkjis8vkkmeck" path="res://scenes/shopfronts/basic_shopfront_chibi.tscn" id="18_8iq3y"]
-[ext_resource type="PackedScene" uid="uid://5buf58eb0td3" path="res://scenes/building/chests/wooden_chest.tscn" id="18_gp1qe"]
 [ext_resource type="PackedScene" uid="uid://cn846difcuamw" path="res://scenes/ui/ui_layer.tscn" id="19_jcg11"]
 [ext_resource type="Script" uid="uid://ck5vpyx645ykw" path="res://scripts/globals/Map.cs" id="20_8iq3y"]
 
@@ -42,21 +41,23 @@ sources/1 = SubResource("TileSetAtlasSource_gxmqm")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pakj4"]
 size = Vector2(32, 20)
 
-[sub_resource type="Resource" id="Resource_8iq3y"]
+[sub_resource type="Resource" id="Resource_jcg11"]
 resource_local_to_scene = true
 script = ExtResource("17_jcg11")
 Enemy = ExtResource("16_gp1qe")
 metadata/_custom_type_script = "uid://ssf570i4bhtn"
 
-[node name="TestLevel1" type="Node2D" unique_id=1884903459 node_paths=PackedStringArray("PlantLayer", "GroundLayer", "Spawners", "UiLayer", "Map")]
+[node name="TestLevel1" type="Node2D" unique_id=1884903459 node_paths=PackedStringArray("PlantLayer", "GroundLayer", "ObstacleLayer", "Spawners", "UiLayer", "Map", "EntityContainer")]
 y_sort_enabled = true
 script = ExtResource("1_dqh88")
 PlantLayer = NodePath("Layers/Plants")
 GroundLayer = NodePath("Layers/Grass")
+ObstacleLayer = NodePath("Layers/Obstacles")
 Spawners = [NodePath("SpawnLocations/EastSpawn"), NodePath("SpawnLocations/MainSpawn"), NodePath("SpawnLocations/WestSpawn"), NodePath("SpawnLocations/DungeonSpawn")]
 CanPlant = true
 UiLayer = NodePath("UiLayer")
 Map = NodePath("Map")
+EntityContainer = NodePath("Entities")
 
 [node name="DayNightCycleOverlay" type="Control" parent="." unique_id=2102327992 node_paths=PackedStringArray("_overlay")]
 z_index = 99
@@ -104,9 +105,14 @@ visible = false
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAADAAMAAQAAAAAAAAADAAkAAQAAAAAAAAAMAAEAAQAAAAAAAAAQAAAAAQAAAAAAAAAQAAoAAQAAAAAAAAASAAMAAQAAAAAAAAATAAEAAQAAAAAAAAATAAkAAQAAAAAAAAAJAAcAAQAAAAAAAAAJAAgAAQAAAAAAAAAJAAkAAQAAAAAAAAAJAAoAAQAAAAAAAAAKAAcAAQAAAAAAAAAKAAgAAQAAAAAAAAAKAAkAAQAAAAAAAAAKAAoAAQAAAAAAAAALAAcAAQAAAAAAAAALAAgAAQAAAAAAAAALAAkAAQAAAAAAAAALAAoAAQAAAAAAAAAMAAcAAQAAAAAAAAAMAAgAAQAAAAAAAAAMAAkAAQAAAAAAAAAMAAoAAQAAAAAAAAANAAcAAQAAAAAAAAANAAgAAQAAAAAAAAANAAkAAQAAAAAAAAANAAoAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_arp2o")
 
-[node name="Obstacles" type="TileMapLayer" parent="Layers" unique_id=628477508 groups=["walls"]]
+[node name="TerrainBuildings" type="TileMapLayer" parent="Layers" unique_id=628477508 groups=["walls"]]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAIAAAAAQAEAAEAAAAIAP//AQAAAAEAAAAJAP//AQABAAEAAAAKAP//AQACAAEAAAAKAAAAAQAHAAEAAAAJAAAAAQABAAIAAAD+/wsAAQADAAEAAAD+/woAAQADAAEAAAD+/wkAAQADAAEAAAD+/wgAAQADAAEAAAD+/wcAAQADAAEAAAD+/wYAAQAEAAQAAAD+/wUAAQADAAEAAAD+/wQAAQADAAEAAAD+/wMAAQAEAAQAAAD+/wIAAQADAAEAAAD+/wEAAQADAAEAAAD+/wAAAQADAAEAAAD+////AQADAAEAAAD+//7/AQAEAAAAAAAUAP7/AQAHAAAAAAATAP7/AQABAAMAAAASAP7/AQABAAMAAAARAP7/AQABAAMAAAAQAP7/AQABAAMAAAAPAP7/AQABAAMAAAAOAP7/AQABAAMAAAANAP7/AQABAAMAAAAMAP7/AQABAAMAAAALAP7/AQABAAMAAAAKAP7/AQAFAAAAAAAJAP7/AQABAAAAAAAIAP7/AQAGAAAAAAAHAP7/AQABAAMAAAAGAP7/AQABAAMAAAAFAP7/AQABAAMAAAAEAP7/AQABAAMAAAADAP7/AQABAAMAAAACAP7/AQABAAMAAAABAP7/AQABAAMAAAAAAP7/AQABAAMAAAD///7/AQABAAMAAAAUAAwAAQAHAAMAAAAUAAsAAQADAAEAAAAUAAoAAQADAAEAAAAUAAkAAQADAAEAAAAUAAgAAQADAAEAAAAUAAcAAQADAAEAAAAUAAYAAQAHAAQAAAAUAAUAAQADAAEAAAAUAAQAAQADAAEAAAAUAAMAAQAHAAQAAAAUAAIAAQADAAEAAAAUAAEAAQADAAEAAAAUAAAAAQADAAEAAAAUAP//AQADAAEAAAATAAwAAQABAAMAAAASAAwAAQABAAMAAAARAAwAAQABAAMAAAAQAAwAAQABAAMAAAAPAAwAAQABAAMAAAAOAAwAAQABAAMAAAANAAwAAQABAAMAAAAMAAwAAQABAAMAAAALAAwAAQABAAMAAAAKAAwAAQABAAMAAAAJAAwAAQABAAMAAAAIAAwAAQABAAMAAAAHAAwAAQABAAMAAAAGAAwAAQABAAMAAAAFAAwAAQABAAMAAAAEAAwAAQABAAMAAAADAAwAAQABAAMAAAACAAwAAQABAAMAAAABAAwAAQABAAMAAAAAAAwAAQABAAMAAAD//wwAAQABAAMAAAD+/wwAAQAEAAMAAAD//wMAAQACAAMAAAD//wYAAQACAAMAAAATAAYAAQAAAAMAAAATAAMAAQAAAAMAAAAIAAEAAQADAAIAAAAKAAEAAQADAAIAAAA=")
+tile_map_data = PackedByteArray("AAAIAAAAAQAEAAEAAAAIAP//AQAAAAEAAAAJAP//AQABAAEAAAAKAP//AQACAAEAAAAKAAAAAQAHAAEAAAAJAAAAAQABAAIAAAD+/wsAAQADAAEAAAD+/woAAQADAAEAAAD+/wkAAQADAAEAAAD+/wgAAQADAAEAAAD+/wcAAQADAAEAAAD+/wYAAQAEAAQAAAD+/wUAAQADAAEAAAD+/wQAAQADAAEAAAD+/wMAAQAEAAQAAAD+/wIAAQADAAEAAAD+/wEAAQADAAEAAAD+/wAAAQADAAEAAAD+////AQADAAEAAAD+//7/AQAEAAAAAAAUAP7/AQAHAAAAAAATAP7/AQABAAMAAAASAP7/AQABAAMAAAARAP7/AQABAAMAAAAQAP7/AQABAAMAAAAPAP7/AQABAAMAAAAOAP7/AQABAAMAAAANAP7/AQABAAMAAAALAP7/AQABAAMAAAAKAP7/AQAFAAAAAAAJAP7/AQABAAAAAAAIAP7/AQAGAAAAAAAHAP7/AQABAAMAAAAGAP7/AQABAAMAAAAFAP7/AQABAAMAAAAEAP7/AQABAAMAAAADAP7/AQABAAMAAAACAP7/AQABAAMAAAABAP7/AQABAAMAAAAAAP7/AQABAAMAAAD///7/AQABAAMAAAAUAAwAAQAHAAMAAAAUAAsAAQADAAEAAAAUAAoAAQADAAEAAAAUAAkAAQADAAEAAAAUAAgAAQADAAEAAAAUAAcAAQADAAEAAAAUAAYAAQAHAAQAAAAUAAUAAQADAAEAAAAUAAQAAQADAAEAAAAUAAMAAQAHAAQAAAAUAAIAAQADAAEAAAAUAAEAAQADAAEAAAAUAAAAAQADAAEAAAAUAP//AQADAAEAAAATAAwAAQABAAMAAAASAAwAAQABAAMAAAARAAwAAQABAAMAAAAQAAwAAQABAAMAAAAPAAwAAQABAAMAAAAOAAwAAQABAAMAAAANAAwAAQABAAMAAAAMAAwAAQABAAMAAAALAAwAAQABAAMAAAAKAAwAAQABAAMAAAAJAAwAAQABAAMAAAAIAAwAAQABAAMAAAAHAAwAAQABAAMAAAAGAAwAAQABAAMAAAAFAAwAAQABAAMAAAAEAAwAAQABAAMAAAADAAwAAQABAAMAAAACAAwAAQABAAMAAAABAAwAAQABAAMAAAAAAAwAAQABAAMAAAD//wwAAQABAAMAAAD+/wwAAQAEAAMAAAD//wMAAQACAAMAAAD//wYAAQACAAMAAAATAAYAAQAAAAMAAAATAAMAAQAAAAMAAAAIAAEAAQADAAIAAAAKAAEAAQADAAIAAAAMAP7/AQABAAMAAAA=")
+tile_set = ExtResource("7_dqh88")
+
+[node name="Obstacles" type="TileMapLayer" parent="Layers" unique_id=503752254]
+visible = false
+tile_map_data = PackedByteArray("AAAJAAUAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAUAAAAAAAAAAAA=")
 tile_set = ExtResource("7_dqh88")
 
 [node name="Borders" type="Node2D" parent="." unique_id=1329997084]
@@ -116,28 +122,8 @@ position = Vector2(-548, 246)
 y_sort_enabled = true
 
 [node name="Torch" parent="EnvironmentalObjects" unique_id=133620566 node_paths=PackedStringArray("GridLayer") instance=ExtResource("8_gp1qe")]
-position = Vector2(272, 112)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest21" parent="EnvironmentalObjects" unique_id=168845969 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(272, 176)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest22" parent="EnvironmentalObjects" unique_id=2059728708 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(368, 144)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest23" parent="EnvironmentalObjects" unique_id=55066807 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(336, 176)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest24" parent="EnvironmentalObjects" unique_id=1812378345 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(400, 176)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest25" parent="EnvironmentalObjects" unique_id=1747628778 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(304, 144)
-GridLayer = NodePath("../../Layers/Obstacles")
+position = Vector2(272, 144)
+GridLayer = NodePath("../../Layers/TerrainBuildings")
 
 [node name="Item_Spawner" parent="." unique_id=1236935876 node_paths=PackedStringArray("_spawningLocationLayer") instance=ExtResource("10_8llt1")]
 _spawningLocationLayer = NodePath("../Layers/ItemSpawnAreas")
@@ -182,7 +168,7 @@ position = Vector2(625, 145)
 LevelUid = "uid://cf5tw61suqq7t"
 ConnectingSpawnerName = "WestSpawn"
 
-[node name="Enemies" type="Node2D" parent="." unique_id=980959208]
+[node name="Entities" type="Node2D" parent="." unique_id=980959208]
 y_sort_enabled = true
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1328590114]
@@ -194,8 +180,8 @@ Speed = 30.0
 
 [node name="EnemySpawner" parent="." unique_id=2082593738 node_paths=PackedStringArray("Container") instance=ExtResource("16_diyl3")]
 position = Vector2(49, 279)
-Preset = SubResource("Resource_8iq3y")
-Container = NodePath("../Enemies")
+Preset = SubResource("Resource_jcg11")
+Container = NodePath("../Entities")
 
 [node name="ShopfrontChibi" parent="." unique_id=1259142508 instance=ExtResource("18_8iq3y")]
 position = Vector2(465, 23)

@@ -67,12 +67,13 @@ angle_max = 1.0728835e-05
 direction = Vector3(-1, 1, 0)
 gravity = Vector3(0, -98, 0)
 
-[node name="Node2D" unique_id=248918963 node_paths=PackedStringArray("SpellParticle") instance=ExtResource("1_senxm")]
+[node name="SkullFlower" unique_id=248918963 node_paths=PackedStringArray("SpellParticle", "Light") instance=ExtResource("1_senxm")]
 SpellObject = ExtResource("4_3h5o5")
 Item = SubResource("Resource_gxmm5")
 NumGrowPhases = 5
 NumGrowMinutes = 25
 SpellParticle = NodePath("GPUParticles2D")
+Light = NodePath("FlowerLight")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=2019136255]
 sprite_frames = SubResource("SpriteFrames_vbxyf")
