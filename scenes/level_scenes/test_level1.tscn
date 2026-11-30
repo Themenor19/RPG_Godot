@@ -119,100 +119,24 @@ y_sort_enabled = true
 position = Vector2(272, 112)
 GridLayer = NodePath("../../Layers/Obstacles")
 
-[node name="WoodenChest2" parent="EnvironmentalObjects" unique_id=1366725707 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(400, 176)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest3" parent="EnvironmentalObjects" unique_id=1862225564 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(400, 144)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest4" parent="EnvironmentalObjects" unique_id=686833795 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(336, 176)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest5" parent="EnvironmentalObjects" unique_id=1487656646 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(304, 144)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest6" parent="EnvironmentalObjects" unique_id=1330771281 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
+[node name="WoodenChest21" parent="EnvironmentalObjects" unique_id=168845969 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
 position = Vector2(272, 176)
 GridLayer = NodePath("../../Layers/Obstacles")
 
-[node name="WoodenChest7" parent="EnvironmentalObjects" unique_id=1478333668 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(304, 176)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest8" parent="EnvironmentalObjects" unique_id=1541452466 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(272, 144)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest9" parent="EnvironmentalObjects" unique_id=34080547 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(240, 144)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest10" parent="EnvironmentalObjects" unique_id=723690539 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(240, 176)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest11" parent="EnvironmentalObjects" unique_id=259371408 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(304, 208)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest12" parent="EnvironmentalObjects" unique_id=1924602171 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(272, 208)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest13" parent="EnvironmentalObjects" unique_id=564776179 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(240, 208)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest14" parent="EnvironmentalObjects" unique_id=328503342 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(272, 240)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest15" parent="EnvironmentalObjects" unique_id=471949429 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(304, 240)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest16" parent="EnvironmentalObjects" unique_id=152487546 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(240, 240)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest17" parent="EnvironmentalObjects" unique_id=48067878 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(368, 208)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest18" parent="EnvironmentalObjects" unique_id=1209487687 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(336, 208)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest19" parent="EnvironmentalObjects" unique_id=1517736565 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
+[node name="WoodenChest22" parent="EnvironmentalObjects" unique_id=2059728708 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
 position = Vector2(368, 144)
 GridLayer = NodePath("../../Layers/Obstacles")
 
-[node name="WoodenChest20" parent="EnvironmentalObjects" unique_id=470354817 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(336, 144)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest21" parent="EnvironmentalObjects" unique_id=168845969 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(368, 176)
-GridLayer = NodePath("../../Layers/Obstacles")
-
-[node name="WoodenChest22" parent="EnvironmentalObjects" unique_id=2059728708 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(400, 208)
-GridLayer = NodePath("../../Layers/Obstacles")
-
 [node name="WoodenChest23" parent="EnvironmentalObjects" unique_id=55066807 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(368, 240)
+position = Vector2(336, 176)
 GridLayer = NodePath("../../Layers/Obstacles")
 
 [node name="WoodenChest24" parent="EnvironmentalObjects" unique_id=1812378345 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(400, 240)
+position = Vector2(400, 176)
 GridLayer = NodePath("../../Layers/Obstacles")
 
 [node name="WoodenChest25" parent="EnvironmentalObjects" unique_id=1747628778 node_paths=PackedStringArray("GridLayer") instance=ExtResource("18_gp1qe")]
-position = Vector2(336, 240)
+position = Vector2(304, 144)
 GridLayer = NodePath("../../Layers/Obstacles")
 
 [node name="Item_Spawner" parent="." unique_id=1236935876 node_paths=PackedStringArray("_spawningLocationLayer") instance=ExtResource("10_8llt1")]
