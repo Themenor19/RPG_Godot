@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://cccs5kxi6ye7y"]
 
 [ext_resource type="Script" uid="uid://drhd11ahhp1bm" path="res://scripts/ui/WorldInventoryItem.cs" id="1_ry7ur"]
+[ext_resource type="PackedScene" uid="uid://byjvj17kesj2g" path="res://scenes/components/entity/saver_node.tscn" id="2_ry7ur"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oesyj"]
 radius = 16.0
 
-[node name="World_Inventory_Item" type="Node2D" unique_id=1807672007 groups=["items"]]
+[node name="World_Inventory_Item" type="Node2D" unique_id=1807672007 node_paths=PackedStringArray("Sprite", "QuantityLabel") groups=["items"]]
 z_index = -1
-scale = Vector2(0.75, 0.75)
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_ry7ur")
+Sprite = NodePath("Sprite2D")
+QuantityLabel = NodePath("QuantityLabel")
 _scale = 0.75
 
 [node name="Area2D" type="Area2D" parent="." unique_id=226804563]
@@ -26,5 +29,8 @@ offset_top = -24.0
 offset_right = -10.0
 offset_bottom = -9.0
 text = "0"
+
+[node name="SaverNode" parent="." unique_id=1850074695 instance=ExtResource("2_ry7ur")]
+PropertiesToSave = Array[String](["global_position", "ItemUid"])
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

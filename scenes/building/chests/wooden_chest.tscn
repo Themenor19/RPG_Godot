@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://7wipemex8p07" path="res://scripts/ChestImage.cs" id="3_7arxj"]
 [ext_resource type="PackedScene" uid="uid://bsbomwgp5riur" path="res://scenes/components/building/breakable.tscn" id="4_51rog"]
 [ext_resource type="Resource" uid="uid://dc48dki05aton" path="res://custom_resources/inventory/default_chest_drops.tres" id="5_7arxj"]
+[ext_resource type="PackedScene" uid="uid://byjvj17kesj2g" path="res://scenes/components/entity/saver_node.tscn" id="6_786hd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bp1or"]
 atlas = ExtResource("2_51rog")
@@ -91,3 +92,6 @@ shape = SubResource("RectangleShape2D_pakj4")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=996200164]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_51rog")
+
+[node name="SaverNode" parent="." unique_id=1850074695 instance=ExtResource("6_786hd")]
+PropertiesToSave = Array[String](["global_position"])

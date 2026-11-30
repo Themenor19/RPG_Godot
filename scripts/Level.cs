@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Godot.Collections;
+using MagicFarmer.scripts.globals;
 using MagicFarmer.scripts.ui;
 using RPG.scripts.globals;
 using RPG.scripts.spawners;
@@ -22,6 +23,7 @@ public partial class Level : Node2D
 	public PlayerSpawner[] Spawners { get; set; }
 	[Export] public bool CanPlant { get; set; }
 	[Export] public UiLayer UiLayer { get; set; }
+	[Export] public Map Map { get; set; }
 	
 	private readonly List<Vector2I> _scales = [new(1280, 720),  new(1920, 1080), new(640, 360)]; 
 	private readonly List<float> _scaleFactors = [1f, 2f, 3f, 4f];
@@ -44,18 +46,14 @@ public partial class Level : Node2D
 		{
 			GD.PrintErr("Level: CheckSpawners failed");
 		}
-		_global = GetTree().GetRoot().GetChildren().OfType<GlobalHandler>().FirstOrDefault();
+		
 
 		_plotSelector = GD.Load<PackedScene>("res://scenes/plants/plot_selector.tscn");
 		_plotSelectorNode = _plotSelector.Instantiate<Node2D>();
 		_plotSelectorNode.Visible = false;
 		AddChild(_plotSelectorNode);
 
-		if (_global != null)
-		{
-			_global.CurrentLevel = this;
-			_global.CurrentLevelUid = ResourceUid.IdToText(ResourceLoader.GetResourceUid(SceneFilePath));
-		}
+		
 		
 		UiLayer?.RegisterArea(this, _plotSelectorNode);
 	}
@@ -212,6 +210,7 @@ public partial class Level : Node2D
 
 	public Dictionary Save()
 	{
+		Map?.SaveMapData();
 		Array<Dictionary> plantsData = new Array<Dictionary>();
 		var plants = PlantLayer?.GetChildren() ?? [];
 		foreach (var plant in plants)
@@ -236,6 +235,17 @@ public partial class Level : Node2D
 	{
 		try
 		{
+			var nodesToDelete = Map?.SaverNodes.ToList();
+			bool deleteNodes = Map?.LoadMapData() ?? false;
+
+			if (deleteNodes && nodesToDelete != null)
+			{
+				foreach (var node in nodesToDelete)
+				{
+					node.GetParent()?.QueueFree();
+				}
+			}
+			
 			var plantsData = (Array<Dictionary>)saveData[PlantsKey];
 			var children = PlantLayer?.GetChildren() ?? [];
 			foreach (var plant in children)
@@ -271,6 +281,18 @@ public partial class Level : Node2D
 		catch
 		{
 			return Error.ParseError;
+		}
+	}
+
+	public override void _EnterTree()
+	{
+		base._EnterTree();
+		_global = GetTree().GetRoot().GetChildren().OfType<GlobalHandler>().FirstOrDefault();
+		
+		if (_global != null)
+		{
+			_global.CurrentLevel = this;
+			_global.CurrentLevelUid = ResourceUid.IdToText(ResourceLoader.GetResourceUid(SceneFilePath));
 		}
 	}
 

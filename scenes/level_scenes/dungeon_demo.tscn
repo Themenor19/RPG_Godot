@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cnnw5w6jhttc2" path="res://scenes/spawners/enemy_spawner.tscn" id="7_8mifq"]
 [ext_resource type="PackedScene" uid="uid://i8tejqhb2w2u" path="res://scenes/enemies/slime.tscn" id="8_cvbgf"]
 [ext_resource type="Script" uid="uid://ssf570i4bhtn" path="res://custom_resources/enemy_spawner_presets/BaseEnemySpawnerPreset.cs" id="9_0p2ew"]
+[ext_resource type="Script" uid="uid://ck5vpyx645ykw" path="res://scripts/globals/Map.cs" id="11_22elb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xtn6j"]
 texture = ExtResource("2_36qnw")
@@ -278,18 +279,19 @@ sources/0 = SubResource("TileSetAtlasSource_24hdq")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_24hdq"]
 size = Vector2(32, 23)
 
-[sub_resource type="Resource" id="Resource_0p2ew"]
+[sub_resource type="Resource" id="Resource_22elb"]
 resource_local_to_scene = true
 script = ExtResource("9_0p2ew")
 Enemy = ExtResource("8_cvbgf")
 NumberOfEnemies = 4
 metadata/_custom_type_script = "uid://ssf570i4bhtn"
 
-[node name="DungeonDemo" type="Node2D" unique_id=1733401812 node_paths=PackedStringArray("GroundLayer", "Spawners")]
+[node name="DungeonDemo" type="Node2D" unique_id=1733401812 node_paths=PackedStringArray("GroundLayer", "Spawners", "Map")]
 y_sort_enabled = true
 script = ExtResource("1_3lsno")
 GroundLayer = NodePath("Layers/Floor")
 Spawners = [NodePath("Spawners/MainSpawn")]
+Map = NodePath("Map")
 
 [node name="Layers" type="Node2D" parent="." unique_id=360559865]
 y_sort_enabled = true
@@ -568,5 +570,10 @@ shape = SubResource("RectangleShape2D_24hdq")
 
 [node name="EnemySpawner" parent="." unique_id=2082593738 node_paths=PackedStringArray("Container") instance=ExtResource("7_8mifq")]
 position = Vector2(-960, 0)
-Preset = SubResource("Resource_0p2ew")
+Preset = SubResource("Resource_22elb")
 Container = NodePath("../Entities/Enemies")
+
+[node name="Map" type="Node2D" parent="." unique_id=564287102]
+script = ExtResource("11_22elb")
+MapId = 4
+metadata/_custom_type_script = "uid://ck5vpyx645ykw"

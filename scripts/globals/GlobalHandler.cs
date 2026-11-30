@@ -570,8 +570,8 @@ public partial class GlobalHandler : Node2D
 	public void DropItem(InventoryItemSlot itemData, int slotIndex, Vector2 dropPosition, int dropAmount)
 	{
 		var itemInstance = WorldInventoryItemScene.Instantiate<WorldInventoryItem>();
-		itemInstance.ItemResource = (InventoryItemSlot)itemData.Duplicate();
-		itemInstance.ItemResource.Quantity = dropAmount;
+		itemInstance.ItemResource = (InventoryItem)itemData.Item.Duplicate();
+		itemInstance.ItemResourceQuantity = dropAmount;
 		// Pass world position directly, don't add PlayerNode.GlobalPosition after adjusting
 		var worldDropPosition = dropPosition + PlayerNode.GlobalPosition;
 		itemInstance.GlobalPosition = AdjustDropPosition(worldDropPosition);

@@ -31,7 +31,9 @@ public partial class ItemSpawner : Node2D
 			var slotToSpawn = _drops.Items[randIndex];
 			if (slotToSpawn != null)
 			{
-				worldObject.ItemResource = (InventoryItemSlot)slotToSpawn.Duplicate();
+				worldObject.ItemUid = ResourceUid.IdToText(ResourceLoader.GetResourceUid(slotToSpawn.Item.ResourcePath));
+				worldObject.ItemResource = (InventoryItem)slotToSpawn.Item.Duplicate();
+				worldObject.ItemResourceQuantity = 1;
 			}
 			AddChild(worldObject);
 			worldObject.GlobalPosition = position;

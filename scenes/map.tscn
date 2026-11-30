@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ch3n7ui8k57aq"]
+
+[ext_resource type="Script" uid="uid://ck5vpyx645ykw" path="res://scripts/globals/Map.cs" id="1_4xfga"]
+
+[node name="Map" type="Node2D" unique_id=1020421341]
+script = ExtResource("1_4xfga")

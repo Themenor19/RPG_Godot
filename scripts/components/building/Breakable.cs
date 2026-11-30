@@ -35,7 +35,7 @@ public partial class Breakable: Area2D
 			for (int i = 0; i < numItemsToSpawn; i++)
 			{
 				var tempObject = _worldObject.Instantiate<WorldInventoryItem>();
-				tempObject.ItemResource = drop;
+				tempObject.ItemResource = drop.Item;
 				GetTree().GetRoot().CallDeferred("add_child", tempObject);
 				tempObject.Position = GlobalPosition + new Vector2(GD.RandRange(-5, 5) * 2, GD.RandRange(-5, 5) * 2);
 			}

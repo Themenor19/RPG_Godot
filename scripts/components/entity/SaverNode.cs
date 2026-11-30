@@ -3,6 +3,7 @@ using System;
 using System.Linq;
 using Godot.Collections;
 using Microsoft.VisualBasic;
+using RPG.scripts.globals;
 
 
 [Tool]
@@ -13,6 +14,8 @@ public partial class SaverNode : Node2D
 	[Export] public Array<string> PropertiesToSave = [];
 	private Array<string> _suggestedProperties = [];
 
+	private GlobalHandler _global;
+
 	public override void _Ready()
 	{
 		AddToGroup(SaverNodeGroup);
@@ -20,6 +23,8 @@ public partial class SaverNode : Node2D
 		{
 			UpdatePropertyList();
 		}
+		_global = GetTree().GetRoot().GetChildren().OfType<GlobalHandler>().FirstOrDefault();
+		_global?.CurrentLevel?.Map?.RegisterSaverNode(this);
 	}
 
 	private void UpdatePropertyList()
@@ -68,6 +73,7 @@ public partial class SaverNode : Node2D
 			nodeData[prop] = value;
 		}
 		
+		
 		return nodeData;
 	}
 
@@ -76,7 +82,7 @@ public partial class SaverNode : Node2D
 		var parent = GetParent();
 		foreach (var prop in saveDict)
 		{
-			var value = parent.Get(prop.Key.AsString());
+			var value = prop.Value;
 			if (value.VariantType == Variant.Type.Nil)
 			{
 				GD.Print("Nil property: " + prop);
@@ -84,5 +90,11 @@ public partial class SaverNode : Node2D
 			}
 			parent.Set(prop.Key.AsString(), value);
 		}
+	}
+	
+
+	public override void _ExitTree()
+	{
+		_global?.CurrentLevel?.Map?.UnregisterSaverNode(this);
 	}
 }
