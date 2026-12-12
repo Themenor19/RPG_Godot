@@ -151,7 +151,7 @@ public partial class BaseFlower : Node2D
 			if (_currentStage >= NumGrowPhases)
 			{
 				_isGrowing = false;
-				Light.Visible = true;
+				/*Light.Visible = true;*/
 			}
 
 			if (_currentStage > 1)

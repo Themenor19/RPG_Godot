@@ -6,13 +6,23 @@
 [ext_resource type="Resource" uid="uid://ymtbi4ru42d1" path="res://custom_resources/items/fire_spell.tres" id="3_uia44"]
 [ext_resource type="Script" uid="uid://cr3kcl2xvcxa1" path="res://custom_resources/inventory/InventoryItemSlot.cs" id="4_lk5ck"]
 [ext_resource type="PackedScene" uid="uid://d3wwda07bew70" path="res://scenes/projectiles/spells/fire.tscn" id="4_orw4g"]
+[ext_resource type="Shader" uid="uid://khrhve7eehx6" path="res://assets/shaders/flower.gdshader" id="5_g7mw6"]
 [ext_resource type="Texture2D" uid="uid://b7g1v7qwguri8" path="res://scenes/plants/flower_light_gradient.tres" id="5_n578f"]
 [ext_resource type="Texture2D" uid="uid://d3y0jwoea6k70" path="res://assets/sprites/items/fire.png" id="8_1wh7v"]
+[ext_resource type="Texture2D" uid="uid://ou0wxtxwammi" path="res://assets/sprites/spells_and_plants_glow_map.png" id="10_wfeqi"]
+[ext_resource type="PackedScene" uid="uid://d2rfojy5pyj6h" path="res://scenes/components/entity/glow_emission_map_controller.tscn" id="11_io03a"]
 
 [sub_resource type="Resource" id="Resource_1wh7v"]
 script = ExtResource("4_lk5ck")
 Item = ExtResource("3_uia44")
 metadata/_custom_type_script = "uid://cr3kcl2xvcxa1"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gk73x"]
+resource_local_to_scene = true
+shader = ExtResource("5_g7mw6")
+shader_parameter/use_overlay = false
+shader_parameter/glow_strength = 8.0
+shader_parameter/white_threshold = 0.95
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lk5ck"]
 atlas = ExtResource("2_tmda7")
@@ -35,6 +45,7 @@ atlas = ExtResource("2_tmda7")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_uia44"]
+resource_local_to_scene = true
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -336,6 +347,68 @@ angle_max = 1.0728835e-05
 direction = Vector3(-1, 1, 0)
 gravity = Vector3(0, -98, 0)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hxjf2"]
+resource_local_to_scene = true
+shader = ExtResource("5_g7mw6")
+shader_parameter/use_overlay = true
+shader_parameter/glow_strength = 2.50000007125
+shader_parameter/white_threshold = 0.95
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbnxh"]
+atlas = ExtResource("10_wfeqi")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtphq"]
+atlas = ExtResource("10_wfeqi")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6efc"]
+atlas = ExtResource("10_wfeqi")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gehua"]
+atlas = ExtResource("10_wfeqi")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5dgg"]
+atlas = ExtResource("10_wfeqi")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0kvfm"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbnxh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtphq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6efc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gehua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5dgg")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="Environment" id="Environment_pakj4"]
+background_mode = 3
+background_energy_multiplier = 2.0
+glow_enabled = true
+glow_levels/2 = 0.0
+glow_normalized = true
+glow_strength = 1.2
+glow_bloom = 0.5
+glow_blend_mode = 4
+glow_hdr_threshold = 1.05
+
 [node name="FireFlower" unique_id=248918963 node_paths=PackedStringArray("SpellParticle", "Light") instance=ExtResource("1_6u17k")]
 y_sort_enabled = true
 SpellObject = ExtResource("4_orw4g")
@@ -347,6 +420,7 @@ Light = NodePath("FlowerLight")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=2019136255]
 y_sort_enabled = true
+material = SubResource("ShaderMaterial_gk73x")
 sprite_frames = SubResource("SpriteFrames_uia44")
 
 [node name="InteractionArea" parent="." index="1" unique_id=1979363367 instance=ExtResource("3_4rjpk")]
@@ -375,3 +449,16 @@ amount = 1
 texture = ExtResource("8_1wh7v")
 one_shot = true
 process_material = SubResource("ParticleProcessMaterial_fntx3")
+
+[node name="GlowSprite" type="AnimatedSprite2D" parent="." index="5" unique_id=820770987]
+visible = false
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_hxjf2")
+sprite_frames = SubResource("SpriteFrames_0kvfm")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="6" unique_id=1605790911]
+environment = SubResource("Environment_pakj4")
+
+[node name="GlowEmissionMapController" parent="." index="7" unique_id=1938665584 node_paths=PackedStringArray("Sprite", "GlowSprite") instance=ExtResource("11_io03a")]
+Sprite = NodePath("../AnimatedSprite2D")
+GlowSprite = NodePath("../GlowSprite")
