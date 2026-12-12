@@ -1,8 +1,9 @@
 using Godot;
+using MagicFarmer.scripts;
 
 namespace RPG.scripts.level_scripts;
 
-public partial class TestLevel1 : MagicFarmer.scripts.Level
+public partial class TestLevel1 : Level
 {
 	public override void _Ready()
 	{
@@ -13,7 +14,7 @@ public partial class TestLevel1 : MagicFarmer.scripts.Level
 		for (int i = 0; i < 2; i++)
 		{
 			var plantPosition = new Vector2I(4, 3 + i);
-			var skullFlowerObject = skullFlower.Instantiate<MagicFarmer.scripts.BaseFlower>();
+			var skullFlowerObject = skullFlower.Instantiate<BaseFlower>();
 			skullFlowerObject.GlobalPosition = PlantLayer.MapToLocal(plantPosition);
 			PlantedSlots.Add(plantPosition);
 			skullFlowerObject.Init(this, plantPosition);
@@ -23,7 +24,7 @@ public partial class TestLevel1 : MagicFarmer.scripts.Level
 		for (int i = 0; i < 2; i++)
 		{
 			var plantPosition = new Vector2I(4, 5 + i);
-			var fireFlowerObject =  fireFlower.Instantiate<MagicFarmer.scripts.BaseFlower>();
+			var fireFlowerObject =  fireFlower.Instantiate<BaseFlower>();
 			fireFlowerObject.GlobalPosition = PlantLayer.MapToLocal(plantPosition);
 			PlantedSlots.Add(plantPosition);
 			fireFlowerObject.Init(this, plantPosition);

@@ -58,6 +58,7 @@ public partial class Level : Node2D
 		AddChild(_plotSelectorNode);
 		
 		UiLayer?.RegisterArea(this, _plotSelectorNode);
+		ObstacleLayer?.Visible = false;
 	}
 
 	public bool AddPlayer(Player player, string spawnerName)
@@ -179,7 +180,7 @@ public partial class Level : Node2D
 		
 		var tileCoords = _plotSelectorCoords;
 		Array<Vector2I> cellsToErase = [tileCoords];
-		GroundLayer.SetCellsTerrainConnect(cellsToErase, 0, -1);
+		_global.TileMapEditor?.SetTileRecord(cellsToErase, 0, -1, GroundLayer, _global.GetSceneUid(SceneFilePath), _global.GetSceneUid(GroundLayer.SceneFilePath));
 		return false;
 	}
 	
@@ -252,6 +253,12 @@ public partial class Level : Node2D
 					node.GetParent()?.QueueFree();
 				}
 			}
+
+			var recordError = _global.TileMapEditor?.ApplyRecord(_global.GetSceneUid(SceneFilePath), GroundLayer, _global.GetSceneUid(GroundLayer.SceneFilePath));
+			if (recordError != Error.Ok)
+			{
+				GD.PrintErr($"Error in applying record in level {Name}: {recordError}");
+			}
 			
 			var plantsData = (Array<Dictionary>)saveData[PlantsKey];
 			var children = PlantLayer?.GetChildren() ?? [];
@@ -289,6 +296,11 @@ public partial class Level : Node2D
 		{
 			return Error.ParseError;
 		}
+	}
+
+	public void Init()
+	{
+		LoadObjectsFromTileMapLayer(ObstacleLayer);
 	}
 
 	private void LoadObjectsFromTileMapLayer(TileMapLayer tileMapLayer)
@@ -347,7 +359,7 @@ public partial class Level : Node2D
 		if (_global != null)
 		{
 			_global.CurrentLevel = this;
-			_global.CurrentLevelUid = ResourceUid.IdToText(ResourceLoader.GetResourceUid(SceneFilePath));
+			_global.CurrentLevelUid = _global.GetSceneUid(SceneFilePath);
 		}
 	}
 

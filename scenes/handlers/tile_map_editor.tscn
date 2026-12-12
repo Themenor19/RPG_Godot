@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cmphwb72ieqqd"]
+
+[ext_resource type="Script" uid="uid://dog4h6itncs4y" path="res://scripts/globals/TileMapEditor.cs" id="1_mqvei"]
+
+[node name="TileMapEditor" type="Node2D" unique_id=1850109723]
+script = ExtResource("1_mqvei")

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text.Json;
 using Godot.Collections;
 using MagicFarmer.scripts;
+using MagicFarmer.scripts.globals;
 using RPG.custom_resources.inventory;
 using RPG.scripts.helper_classes;
 using RPG.scripts.helper_classes.save_data;
@@ -33,6 +34,7 @@ public partial class GlobalHandler : Node2D
 	[Export] public SceneLoader SceneLoader;
 	[Export] public DayNightCycle DayNightCycle;
 	[Export] public string StartingScene;
+	[Export] public TileMapEditor TileMapEditor;
 
 	private static readonly Vector2 BaseSize = new(640f, 320.0f);
 
@@ -726,6 +728,12 @@ public partial class GlobalHandler : Node2D
 			SavedPlayerPosition = Vector2.Zero;
 			SaveLoaded = false;
 		}
+		
+	}
+	
+	public string GetSceneUid(string sceneFilePath)
+	{
+		return ResourceUid.IdToText(ResourceLoader.GetResourceUid(sceneFilePath));
 	}
 
 	public override void _ExitTree()
