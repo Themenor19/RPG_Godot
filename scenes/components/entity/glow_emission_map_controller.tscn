@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d2rfojy5pyj6h"]
+
+[ext_resource type="Script" uid="uid://b54yelcmo34ey" path="res://scripts/components/entity/GlowEmissionMapController.cs" id="1_3kypp"]
+
+[node name="GlowEmissionMapController" type="Node2D" unique_id=1938665584]
+script = ExtResource("1_3kypp")
