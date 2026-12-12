@@ -151,7 +151,7 @@ ParentLevel = NodePath("../..")
 [node name="LevelTransitions" type="Node2D" parent="." unique_id=440927540]
 
 [node name="DungeonTransition" parent="LevelTransitions" unique_id=1418421839 instance=ExtResource("13_1fdhx")]
-LevelReference = "uid://v8jhcmdhymvw"
+LevelReference = "uid://dwikx6i1vhn5n"
 SpawnerName = "MainSpawn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransitions/DungeonTransition" unique_id=235820615]

@@ -16,6 +16,7 @@ public partial class Map : Node2D
 		TestLevel2 = 2,
 		TestLevel3 = 3,
 		DungeonTest1 = 4,
+		DungeonMain1 = 5
 	}
 	
 	[Export] public MapIds MapId = MapIds.None;
