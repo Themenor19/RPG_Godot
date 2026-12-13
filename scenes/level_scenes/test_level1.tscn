@@ -47,13 +47,14 @@ script = ExtResource("17_jcg11")
 Enemy = ExtResource("16_gp1qe")
 metadata/_custom_type_script = "uid://ssf570i4bhtn"
 
-[node name="TestLevel1" type="Node2D" unique_id=1884903459 node_paths=PackedStringArray("PlantLayer", "GroundLayer", "ObstacleLayer", "Spawners", "UiLayer", "Map", "EntityContainer")]
+[node name="TestLevel1" type="Node2D" unique_id=1884903459 node_paths=PackedStringArray("PlantLayer", "GroundLayer", "ObstacleLayer", "PlayerSpawners", "EnemySpawners", "UiLayer", "Map", "EntityContainer")]
 y_sort_enabled = true
 script = ExtResource("1_dqh88")
 PlantLayer = NodePath("Layers/Plants")
 GroundLayer = NodePath("Layers/Grass")
 ObstacleLayer = NodePath("Layers/Obstacles")
-Spawners = [NodePath("SpawnLocations/EastSpawn"), NodePath("SpawnLocations/MainSpawn"), NodePath("SpawnLocations/WestSpawn"), NodePath("SpawnLocations/DungeonSpawn")]
+PlayerSpawners = [NodePath("SpawnLocations/EastSpawn"), NodePath("SpawnLocations/MainSpawn"), NodePath("SpawnLocations/WestSpawn"), NodePath("SpawnLocations/DungeonSpawn")]
+EnemySpawners = []
 CanPlant = true
 UiLayer = NodePath("UiLayer")
 Map = NodePath("Map")

@@ -13,7 +13,7 @@ public partial class Shop : Control
 	[Export] public Label CurrentCoinsAmount;
 	[Export] public Button NextButton;
 	[Export] public Button BackButton;
-	[Export] public BaseButton ExitButton;
+	[Export] public ButtonBase Exit;
 
 	private GlobalHandler _global;
 
@@ -61,7 +61,7 @@ public partial class Shop : Control
 		ShopMenu.Prev();
 	}
 
-	private void _on_exit_button_pressed()
+	private void OnExitPressed()
 	{
 		_global.PopLevelAndMove();
 	}
@@ -74,7 +74,7 @@ public partial class Shop : Control
 		_global?.PlayerInventoryUpdated += _on_inventory_updated;
 		NextButton.Pressed += _on_next_button_pressed;
 		BackButton.Pressed += _on_back_button_pressed;
-		ExitButton.Pressed += _on_exit_button_pressed; 
+		Exit.Pressed += OnExitPressed; 
 	}
 
 	public override void _ExitTree()
@@ -84,6 +84,6 @@ public partial class Shop : Control
 		_global?.PlayerInventoryUpdated -= _on_inventory_updated;
 		NextButton.Pressed -= _on_next_button_pressed;
 		BackButton.Pressed -= _on_back_button_pressed;
-		ExitButton.Pressed -= _on_exit_button_pressed;
+		Exit.Pressed -= OnExitPressed;
 	}
 }

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bibtx3p5das13"]
 
 [ext_resource type="Script" uid="uid://drbqfvnrw0p40" path="res://scripts/ui/MainMenu.cs" id="1_fe2o3"]
-[ext_resource type="PackedScene" uid="uid://dnyoc6x7uu3dq" path="res://scenes/ui/menu_button.tscn" id="2_fe2o3"]
+[ext_resource type="PackedScene" uid="uid://dnyoc6x7uu3dq" path="res://scenes/ui/buttons/menu_button.tscn" id="2_fe2o3"]
 [ext_resource type="Gradient" uid="uid://cjm44tbscksea" path="res://assets/sky-gradient.tres" id="3_1g8jr"]
-[ext_resource type="PackedScene" uid="uid://3rvteyg57h8s" path="res://scenes/ui/base_button.tscn" id="4_uhagc"]
+[ext_resource type="PackedScene" uid="uid://3rvteyg57h8s" path="res://scenes/ui/buttons/button_base.tscn" id="4_uhagc"]
 [ext_resource type="Texture2D" uid="uid://b1ax20r7m3qd3" path="res://assets/sprites/buttons/button1.png" id="5_btxxm"]
 [ext_resource type="Texture2D" uid="uid://ciexd8thhbnpa" path="res://assets/sprites/buttons/button1_pressed.png" id="6_wb0q5"]
 
@@ -20,7 +20,13 @@ texture = ExtResource("5_btxxm")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btxxm"]
 texture = ExtResource("6_wb0q5")
 
-[node name="MainMenu" type="Control" unique_id=950287627 node_paths=PackedStringArray("StartButton", "ExitButton", "ControlButton")]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wb0q5"]
+texture = ExtResource("5_btxxm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q85j6"]
+texture = ExtResource("6_wb0q5")
+
+[node name="MainMenu" type="Control" unique_id=950287627 node_paths=PackedStringArray("ExitButton")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -29,9 +35,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fe2o3")
-StartButton = NodePath("ButtonManager/VBoxContainer/Start")
 ExitButton = NodePath("ButtonManager/VBoxContainer/Exit")
-ControlButton = NodePath("ButtonManager/VBoxContainer/Controls")
 ControlButtonScene = "uid://cf1juhnwuwx54"
 StarterScene = "uid://cpn8qmhr8lpur"
 MainMenuScene = "uid://bibtx3p5das13"
@@ -69,17 +73,38 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 10
 
-[node name="Start" parent="ButtonManager/VBoxContainer" unique_id=1947754797 instance=ExtResource("2_fe2o3")]
-custom_minimum_size = Vector2(64, 32)
+[node name="HBoxContainer" type="HBoxContainer" parent="ButtonManager/VBoxContainer" unique_id=1155127123]
 layout_mode = 2
 
-[node name="Controls" parent="ButtonManager/VBoxContainer" unique_id=2090887263 instance=ExtResource("4_uhagc")]
+[node name="New" parent="ButtonManager/VBoxContainer/HBoxContainer" unique_id=1947754797 instance=ExtResource("2_fe2o3")]
 custom_minimum_size = Vector2(64, 32)
 layout_mode = 2
+size_flags_horizontal = 4
+text = "New"
+
+[node name="Load" parent="ButtonManager/VBoxContainer/HBoxContainer" unique_id=2090887263 instance=ExtResource("4_uhagc")]
+custom_minimum_size = Vector2(64, 32)
+custom_maximum_size = Vector2(63, 32)
+layout_mode = 2
+size_flags_horizontal = 4
 theme_override_styles/normal = SubResource("StyleBoxTexture_uhagc")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_uhagc")
 theme_override_styles/hover = SubResource("StyleBoxTexture_btxxm")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_uhagc")
+text = "Load
+"
+ButtonTexture = ExtResource("5_btxxm")
+ButtonPressedTexture = ExtResource("6_wb0q5")
+
+[node name="Controls" parent="ButtonManager/VBoxContainer" unique_id=346014883 instance=ExtResource("4_uhagc")]
+custom_minimum_size = Vector2(64, 32)
+custom_maximum_size = Vector2(63, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_wb0q5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wb0q5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q85j6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_wb0q5")
 text = "Control
 "
 ButtonTexture = ExtResource("5_btxxm")
@@ -87,8 +112,10 @@ ButtonPressedTexture = ExtResource("6_wb0q5")
 
 [node name="Exit" parent="ButtonManager/VBoxContainer" unique_id=1420057549 instance=ExtResource("2_fe2o3")]
 custom_minimum_size = Vector2(64, 32)
+custom_maximum_size = Vector2(64, 32)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Exit"
 
-[connection signal="pressed" from="ButtonManager/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="ButtonManager/VBoxContainer/HBoxContainer/New" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="ButtonManager/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

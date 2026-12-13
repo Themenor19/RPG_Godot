@@ -4,7 +4,7 @@ namespace RPG.scripts.ui;
 
 [Tool]
 [GlobalClass]
-public partial class BaseButton : Button
+public partial class ButtonBase : Button
 {
 	private Texture2D _buttonTexture;
 	private Texture2D _buttonPressedTexture;

@@ -22,7 +22,9 @@ public partial class Level : Node2D
 	[Export] 
 	public TileMapLayer ObstacleLayer { get; set; }
 	[Export]
-	public PlayerSpawner[] Spawners { get; set; }
+	public PlayerSpawner[] PlayerSpawners { get; set; }
+
+	[Export] public EnemySpawner[] EnemySpawners;
 	[Export] public bool CanPlant { get; set; }
 	[Export] public UiLayer UiLayer { get; set; }
 	
@@ -57,7 +59,7 @@ public partial class Level : Node2D
 		_plotSelectorNode.Visible = false;
 		AddChild(_plotSelectorNode);
 		
-		UiLayer?.RegisterArea(this, _plotSelectorNode);
+
 		ObstacleLayer?.Visible = false;
 	}
 
@@ -66,7 +68,7 @@ public partial class Level : Node2D
 		try
 		{
 			_global = GetTree().GetRoot().GetChildren().OfType<GlobalHandler>().FirstOrDefault();
-			var spawner = Spawners.FirstOrDefault(s => s.Name == spawnerName);
+			var spawner = PlayerSpawners.FirstOrDefault(s => s.Name == spawnerName);
 			if (spawner == null)
 			{
 				var added = AddPlayer(player, Position);
@@ -130,6 +132,15 @@ public partial class Level : Node2D
 		
 	}
 
+	private void SpawnEnemiesFromSpawners()
+	{
+		if (EnemySpawners.Length <= 0) return;
+		foreach (var spawner in EnemySpawners)
+		{
+			spawner.SpawnPreset();
+		}
+	}
+
 	public bool Plant(InventoryItem item)
 	{
 		if (!CanPlant)  
@@ -189,18 +200,17 @@ public partial class Level : Node2D
 	{
 		if (_plotSelectorNode != null && PlantLayer != null)
 		{
+			
 			Vector2 mouseLocal = GroundLayer.ToLocal(GetGlobalMousePosition());
 			_plotSelectorCoords = GroundLayer.LocalToMap(mouseLocal);
 			Vector2 snappedWorld = GroundLayer.ToGlobal(PlantLayer.MapToLocal(_plotSelectorCoords));
-			Vector2 screenPos = GetViewport().GetCanvasTransform() * snappedWorld;
-
-			_plotSelectorNode.GlobalPosition = screenPos;
+			_plotSelectorNode.GlobalPosition = snappedWorld;
 		}
 	}
 
 	private bool CheckSpawners()
 	{
-		foreach (var item in Spawners)
+		foreach (var item in PlayerSpawners)
 		{
 			if (item is null)
 			{
@@ -301,6 +311,7 @@ public partial class Level : Node2D
 	public void Init()
 	{
 		LoadObjectsFromTileMapLayer(ObstacleLayer);
+		SpawnEnemiesFromSpawners();
 	}
 
 	private void LoadObjectsFromTileMapLayer(TileMapLayer tileMapLayer)
@@ -372,8 +383,7 @@ public partial class Level : Node2D
 		}
 	
 		if (_plotSelectorNode != null && IsInstanceValid(_plotSelectorNode))
-		{
-			UiLayer?.UnregisterArea(this, _plotSelectorNode);
+		{ ;
 			_plotSelectorNode.QueueFree();
 			_plotSelectorNode = null;
 		}

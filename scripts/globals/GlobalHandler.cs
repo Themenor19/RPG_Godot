@@ -272,7 +272,7 @@ public partial class GlobalHandler : Node2D
 	}
 
 	//Loads the Player Data using Godot's Binary system instead of JSON
-	public bool BinaryLoadSave()
+	public bool BinaryLoadSave(string savePath = null)
 	{
 		try
 		{
@@ -280,7 +280,7 @@ public partial class GlobalHandler : Node2D
 
 			PlayerSaveData playerSave = new();
 
-			bool saveLoaded = playerSave.Load(PlayerSavePath);
+			bool saveLoaded = playerSave.Load(savePath ?? PlayerSavePath);
 			if (!saveLoaded) throw new Exception("Failed to Load save");
 
 			SavedPlayerPosition = playerSave.PlayerPosition;

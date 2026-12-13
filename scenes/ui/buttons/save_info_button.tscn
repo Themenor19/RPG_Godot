@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dwwao3og5u8w3"]
+
+[ext_resource type="Script" uid="uid://b15cja2baqmnv" path="res://scripts/ui/buttons/SaveInfoButton.cs" id="1_2dfkc"]
+
+[node name="SaveInfoButton" type="Button" unique_id=1776723695]
+script = ExtResource("1_2dfkc")

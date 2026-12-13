@@ -6,9 +6,10 @@ namespace RPG.scripts.ui;
 
 public partial class MainMenu : Control
 {
-	[Export] public Button StartButton;
+	[Export] public Button NewButton;
+	[Export] public ButtonBase Load;
 	[Export] public Button ExitButton;
-	[Export] public BaseButton ControlButton;
+	[Export] public ButtonBase Control;
 	[Export] public string ControlButtonScene;
 	[Export] public string StarterScene;
 	[Export] public string MainMenuScene;
@@ -34,7 +35,7 @@ public partial class MainMenu : Control
 		GetTree().Quit();
 	}
 
-	private void _on_control_button_pressed()
+	private void OnControlPressed()
 	{
 		_global.QueueLevelAndMove(ControlButtonScene, levelSceneOverride: MainMenuScene, transition:false);
 	}
@@ -42,12 +43,12 @@ public partial class MainMenu : Control
 	public override void _EnterTree()
 	{
 		base._EnterTree();
-		ControlButton.Pressed += _on_control_button_pressed;
+		Control.Pressed += OnControlPressed;
 	}
 
 	public override void _ExitTree()
 	{
 		base._ExitTree();
-		ControlButton.Pressed -= _on_control_button_pressed;
+		Control.Pressed -= OnControlPressed;
 	}
 }
