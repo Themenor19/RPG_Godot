@@ -26,7 +26,7 @@ texture = ExtResource("5_btxxm")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q85j6"]
 texture = ExtResource("6_wb0q5")
 
-[node name="MainMenu" type="Control" unique_id=950287627 node_paths=PackedStringArray("ExitButton")]
+[node name="MainMenu" type="Control" unique_id=950287627 node_paths=PackedStringArray("NewButton", "Load", "ExitButton", "Control")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -35,7 +35,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fe2o3")
+NewButton = NodePath("ButtonManager/VBoxContainer/HBoxContainer/New")
+Load = NodePath("ButtonManager/VBoxContainer/HBoxContainer/Load")
 ExitButton = NodePath("ButtonManager/VBoxContainer/Exit")
+Control = NodePath("ButtonManager/VBoxContainer/Controls")
 ControlButtonScene = "uid://cf1juhnwuwx54"
 StarterScene = "uid://cpn8qmhr8lpur"
 MainMenuScene = "uid://bibtx3p5das13"

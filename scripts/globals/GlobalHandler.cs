@@ -23,28 +23,22 @@ public enum InventoryToAdd
 
 public partial class GlobalHandler : Node2D
 {
-	private const string PlayerSavePath = "user://saves/save1/playerData.save";
-	private const string LevelsSavePath = "user://saves/save1/levelsData.save";
-
-	public const string LevelNameKey = "LevelName";
-	private const string LevelKey = "Level";
-	public Array<Dictionary> SavedLevels = [];
 
 	[Export] public EnemyDetectionManager EnemyDetectionManager;
 	[Export] public SceneLoader SceneLoader;
 	[Export] public DayNightCycle DayNightCycle;
 	[Export] public string StartingScene;
 	[Export] public TileMapEditor TileMapEditor;
+	[Export] public SaveManager SaveManager;
 
 	private static readonly Vector2 BaseSize = new(640f, 320.0f);
+
+	
+	public TileMapLayer PlantingLayer;
 
 	public Level CurrentLevel { get; set; }
 	public string CurrentLevelUid = "";
 	public string PreviousLevelUid = "";
-	public TileMapLayer PlantingLayer;
-
-	public bool SaveLoaded;
-	public Vector2 SavedPlayerPosition;
 
 	//Scene and node references
 	public PackedScene InventorySlotScene;
@@ -52,16 +46,25 @@ public partial class GlobalHandler : Node2D
 	public PackedScene WorldInventoryItemScene;
 
 
-	public MagicFarmer.scripts.Player PlayerNode { get; set; }
-	private PackedScene _playerNodeReference;
+	public Player PlayerNode { get; set; }
+	public PackedScene _playerNodeReference;
 
 	public Inventory PlayerInventory;
 
+	private int _coinAmount;
+
+	public int CoinAmount
+	{
+		get => _coinAmount;
+		set
+		{
+			_coinAmount = value;
+			EmitSignal(SignalName.CoinAmountChanged, _coinAmount);
+		}
+	}
+
 	//Hotbar Items
 	public Inventory HotbarInventory;
-
-	public int CoinAmount { get; set; }
-	public float StartingTime = -1f;
 
 	private string _playerSpawnLocation = "";
 	private LevelQueue _levelQueue = new();
@@ -95,7 +98,10 @@ public partial class GlobalHandler : Node2D
 		WorldInventoryItemScene = GD.Load<PackedScene>("res://scenes/ui/inventory/world_inventory_item.tscn");
 		UpdateSize();
 		GetTree().GetRoot().SizeChanged += UpdateSize;
-		BinaryLoadSave();
+		SaveManager.GetSaves();
+		/*
+		SaveManager.BinaryLoadSave();
+		*/
 		PlayerNode ??= _playerNodeReference.Instantiate<Player>();
 		if (PlayerNode.GetParent() == null) AddChild(PlayerNode);
 		ProcessMode = ProcessModeEnum.Always;
@@ -103,6 +109,7 @@ public partial class GlobalHandler : Node2D
 		EmitSignalPlayerInventoryUpdated(HotbarInventory, PlayerInventory);
 		PlayerNode?.Visible = false;
 		PlayerMoveScenes(StartingScene, transition: false);
+		DayNightCycle.TimeTick += _on_time_tick;
 	}
 
 	public void PlayerMoveScenes(string sceneUid, string spawnLocation = "MainSpawn", bool transition = true, Vector2 position = default)
@@ -142,7 +149,7 @@ public partial class GlobalHandler : Node2D
 			SceneLoader.LoadScene(levelNode.LevelUid, transition, levelNode.Position);
 		}
 	}
-
+	
 	public void PlayerDead()
 	{
 		if (_playerDying) return;
@@ -158,7 +165,7 @@ public partial class GlobalHandler : Node2D
 			if (PlayerNode == null) return;
 			SceneLoader.LoadFinished -= FinishKillingPlayer;
 			GetTree().Paused = true;
-			BinaryLoadSave();
+			SaveManager.BinaryLoadSave();
 			ReloadHotbar();
 			EmitSignalPlayerInventoryUpdated(HotbarInventory, PlayerInventory);
 			GetTree().Paused = false;
@@ -222,126 +229,8 @@ public partial class GlobalHandler : Node2D
 		GetWindow().ContentScaleFactor = ratio;*/
 	}
 
-	//Saves the Player Data using Godot's Binary system instead of JSON
-	public bool BinarySave(Vector2 position)
-	{
-		PlayerSaveData saveSaveData = new()
-		{
-			PlayerPosition = position,
-			CurrentGold = CoinAmount,
-			Inventory = PlayerInventory.Items
-				.Where(i => i != null)
-				.Select(i => new InventoryItemSaveData
-				{
-					ItemId = i.Item.Id,
-					Quantity = i.Quantity,
-				})
-				.ToList(),
-			CurrentHealth = PlayerNode.HealthPool.GetCurrentHealth(),
-			MaxHealth = PlayerNode.HealthPool.GetBaseHealth(),
-			StartingTime = DayNightCycle.GetCurrentTime(),
-		};
-
-		SaveLevel(CurrentLevel);
-
-		LevelSaveData levelSave = new()
-		{
-			Levels = SavedLevels,
-			CurrentLvl = CurrentLevelUid ?? ""
-		};
-
-		return saveSaveData.Save(PlayerSavePath) && levelSave.Save(LevelsSavePath);
-	}
-
-	public void SaveLevel(Level level)
-	{
-		var saveData = level.Save();
-		var levelSave = new Dictionary
-		{
-			{ LevelNameKey, level.Name },
-			{ LevelKey, saveData }
-		};
-		if (SavedLevels.Count > 0 &&
-			SavedLevels.Any(s => s[LevelNameKey].AsString() == levelSave[LevelNameKey].AsString()))
-		{
-			SavedLevels.Remove(SavedLevels.First(s =>
-				s[LevelNameKey].AsString() == levelSave[LevelNameKey].AsString()));
-		}
-
-		SavedLevels.Add(levelSave);
-	}
-
-	//Loads the Player Data using Godot's Binary system instead of JSON
-	public bool BinaryLoadSave(string savePath = null)
-	{
-		try
-		{
-
-
-			PlayerSaveData playerSave = new();
-
-			bool saveLoaded = playerSave.Load(savePath ?? PlayerSavePath);
-			if (!saveLoaded) throw new Exception("Failed to Load save");
-
-			SavedPlayerPosition = playerSave.PlayerPosition;
-			CoinAmount = playerSave.CurrentGold;
-			EmitSignalCoinAmountChanged(CoinAmount);
-			PlayerNode ??= _playerNodeReference.Instantiate<Player>();
-			if (PlayerNode.GetParent() != this)
-			{
-				PlayerNode.GetParent()?.RemoveChild(PlayerNode);
-				AddChild(PlayerNode);
-			}
-			PlayerNode.Visible = false;
-			PlayerNode.HealthPool.SetHealthBar(playerSave.CurrentHealth, playerSave.MaxHealth);
-			//clear inventory
-			for (int i = 0; i < PlayerInventory.Items.Count; i++)
-			{
-				PlayerInventory.Items[i] = null;
-			}
-
-			RebuildInventory(playerSave.Inventory);
-
-			StartingTime = Math.Abs(playerSave.StartingTime - (-1f)) < .001 ? -1 : playerSave.StartingTime;
-
-
-			LevelSaveData levelSave = new();
-			saveLoaded = levelSave.Load(LevelsSavePath);
-
-			if (!saveLoaded) throw new Exception("Failed to Load save");
-
-			SavedLevels = levelSave.Levels;
-			CurrentLevelUid = levelSave.CurrentLvl;
-
-			DayNightCycle.Init();
-
-
-			SaveLoaded = true;
-			return true;
-		}
-		catch (Exception e)
-		{
-			GD.PrintErr(e.Message);
-
-			SaveLoaded = false;
-			return false;
-		}
-	}
-
-	public Error LoadLevelSave(Level level)
-	{
-		try
-		{
-			if (SavedLevels.Count <= 0) return Error.DoesNotExist;
-			var save = SavedLevels.First(s => s[LevelNameKey].AsString() == level.Name);
-			var error = level.LoadFromSave((Dictionary)save[LevelKey]);
-			return error;
-		}
-		catch
-		{
-			return Error.DoesNotExist;
-		}
-	}
+	
+	
 
 	public void RebuildInventory(List<InventoryItemSaveData> inventory)
 	{
@@ -375,6 +264,7 @@ public partial class GlobalHandler : Node2D
 		}
 
 		ReloadHotbar();
+		CallDeferred(nameof(EmitInventoryUpdated));
 	}
 
 	public void _on_time_tick(int day, int hour, int minute, float secondsPerIngameMinute)
@@ -632,7 +522,7 @@ public partial class GlobalHandler : Node2D
 	}
 
 
-	//Deprecated Functions
+	/*//Deprecated Functions
 	public void Save(Vector2 pos)
 	{
 		JsonSaveData saveData = new()
@@ -729,7 +619,7 @@ public partial class GlobalHandler : Node2D
 			SaveLoaded = false;
 		}
 		
-	}
+	}*/
 	
 	public string GetSceneUid(string sceneFilePath)
 	{

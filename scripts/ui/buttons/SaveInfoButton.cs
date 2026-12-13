@@ -27,7 +27,7 @@ public partial class SaveInfoButton : ButtonBase
 
 	private void OnButtonPressed()
 	{
-		_global?.BinaryLoadSave(SavePath);
+		_global?.SaveManager.BinaryLoadSave(SavePath);
 	}
 	
 	public override void _EnterTree()

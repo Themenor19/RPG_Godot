@@ -26,8 +26,17 @@ public partial class MainMenu : Control
 
 	private void _on_start_pressed()
 	{
-		GD.Print("Start pressed");
-		_global.PlayerMoveScenes(string.IsNullOrEmpty(_global.CurrentLevelUid) ? StarterScene : _global.CurrentLevelUid, position: _global.SavedPlayerPosition);
+		_global.SaveManager.SaveName = "save1";
+		_global.SaveManager.BinaryLoadSave();
+		_global.PlayerMoveScenes(string.IsNullOrEmpty(_global.CurrentLevelUid) ? StarterScene : _global.CurrentLevelUid, position: _global.SaveManager.SavedPlayerPosition);
+	}
+
+	private void _on_load_pressed()
+	{
+		GD.Print("Load pressed");
+		_global.SaveManager.SaveName = "save 2";
+		_global.SaveManager.BinaryLoadSave();
+		_global.PlayerMoveScenes(string.IsNullOrEmpty(_global.CurrentLevelUid) ? StarterScene : _global.CurrentLevelUid, position: _global.SaveManager.SavedPlayerPosition);
 	}
 
 	private void _on_exit_pressed()
@@ -35,7 +44,7 @@ public partial class MainMenu : Control
 		GetTree().Quit();
 	}
 
-	private void OnControlPressed()
+	private void _on_control_pressed()
 	{
 		_global.QueueLevelAndMove(ControlButtonScene, levelSceneOverride: MainMenuScene, transition:false);
 	}
@@ -43,12 +52,14 @@ public partial class MainMenu : Control
 	public override void _EnterTree()
 	{
 		base._EnterTree();
-		Control.Pressed += OnControlPressed;
+		Control.Pressed += _on_control_pressed;
+		Load.Pressed += _on_load_pressed;
 	}
 
 	public override void _ExitTree()
 	{
 		base._ExitTree();
-		Control.Pressed -= OnControlPressed;
+		Control.Pressed -= _on_control_pressed;
+		Load.Pressed -= _on_load_pressed;
 	}
 }

@@ -135,43 +135,38 @@ public partial class BaseFlower : Node2D
 			_minuteStart = minute;
 		}
 
-		if (_isGrowing)
+		if (!_isGrowing) return;
+
+		int difference = TotalTime(day, hour, minute, _dayStart, _hourStart, _minuteStart);
+		int stageDuration = Math.Max(1, _growStageDuration);
+
+		_currentStage = Math.Clamp(1 + (difference / stageDuration), 1, NumGrowPhases);
+
+		if (_currentStage > _previousStage)
 		{
-			var difference = TotalTime(day, hour, minute, _dayStart, _hourStart, _minuteStart);
-			if (difference / (_currentStage * _growStageDuration) >= 1)
-			{
-				_currentStage += difference / (_currentStage * _growStageDuration);
-			}
-
-			if (_currentStage > _previousStage)
-			{
-				_previousStage = _currentStage;
-			}
-
-			if (_currentStage >= NumGrowPhases)
-			{
-				_isGrowing = false;
-				/*Light.Visible = true;*/
-			}
-
-			if (_currentStage > 1)
-			{
-				ZIndex = 0;
-			}
-
-			_sprite.Frame = _currentStage - 1;
+			_previousStage = _currentStage;
 		}
+
+		if (_currentStage >= NumGrowPhases)
+		{
+			_isGrowing = false;
+		}
+
+		if (_currentStage > 1)
+		{
+			ZIndex = 0;
+		}
+
+		_sprite.Frame = _currentStage - 1;
 	}
 
 	private int TotalTime(int day1, int hour1, int minute1, int day2, int hour2, int minute2)
 	{
-		var dayDifference = day1 - day2;
-		var hourDifference = hour1 - hour2;
-		var minuteDifference = minute1 - minute2;
-		var timeDifference =
-			Math.Abs(dayDifference * 1440) + Math.Abs(hourDifference * 60) + Math.Abs(minuteDifference);
-		return timeDifference;
+		int total1 = (day1 * 1440) + (hour1 * 60) + minute1;
+		int total2 = (day2 * 1440) + (hour2 * 60) + minute2;
+		return Math.Max(0, total1 - total2);
 	}
+
 
 	public void OnInteract()
 	{

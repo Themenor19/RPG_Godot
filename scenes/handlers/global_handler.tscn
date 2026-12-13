@@ -3,11 +3,12 @@
 [ext_resource type="Script" uid="uid://0ittui3dv27" path="res://scripts/globals/GlobalHandler.cs" id="1_jrp8s"]
 [ext_resource type="Script" uid="uid://dog4h6itncs4y" path="res://scripts/globals/TileMapEditor.cs" id="2_dnacv"]
 [ext_resource type="Script" uid="uid://bew2k642imjsd" path="res://scripts/globals/SceneLoader.cs" id="2_ircps"]
+[ext_resource type="PackedScene" uid="uid://b1eqgbyldi0j5" path="res://scenes/handlers/save_manager.tscn" id="3_4jpnj"]
 [ext_resource type="Script" uid="uid://co1axhe5850kf" path="res://scripts/helper_classes/DayNightCycle.cs" id="3_ircps"]
 [ext_resource type="Script" uid="uid://bd8psv3cq3tl2" path="res://scripts/globals/LevelContainer.cs" id="3_j75f0"]
 [ext_resource type="PackedScene" uid="uid://5m8vw1xlsy7r" path="res://scenes/enemy_detection_manager.tscn" id="3_xbpex"]
 
-[node name="GlobalHandler" type="Node2D" unique_id=1233350784 node_paths=PackedStringArray("EnemyDetectionManager", "SceneLoader", "DayNightCycle", "TileMapEditor")]
+[node name="GlobalHandler" type="Node2D" unique_id=1233350784 node_paths=PackedStringArray("EnemyDetectionManager", "SceneLoader", "DayNightCycle", "TileMapEditor", "SaveManager")]
 y_sort_enabled = true
 script = ExtResource("1_jrp8s")
 EnemyDetectionManager = NodePath("EnemyDetectionManager")
@@ -15,10 +16,13 @@ SceneLoader = NodePath("SceneLoader")
 DayNightCycle = NodePath("DayNightCycle")
 StartingScene = "uid://bibtx3p5das13"
 TileMapEditor = NodePath("TileMapEditor")
+SaveManager = NodePath("SaveManager")
 
 [node name="TileMapEditor" type="Node2D" parent="." unique_id=2099093736]
 script = ExtResource("2_dnacv")
 metadata/_custom_type_script = "uid://dog4h6itncs4y"
+
+[node name="SaveManager" parent="." unique_id=367682065 instance=ExtResource("3_4jpnj")]
 
 [node name="EnemyDetectionManager" parent="." unique_id=1862765411 instance=ExtResource("3_xbpex")]
 DetectionScale = 1.0

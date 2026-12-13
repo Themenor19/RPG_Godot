@@ -79,9 +79,9 @@ public partial class Level : Node2D
 			{
 				_player = spawner.Spawn(player);
 				if (_player == null) return false;
-				if (_global is { SaveLoaded: true })
+				if (_global is { SaveManager.SaveLoaded: true })
 				{
-					_player.Position = _global.SavedPlayerPosition;
+					_player.Position = _global.SaveManager.SavedPlayerPosition;
 				}
 
 			}

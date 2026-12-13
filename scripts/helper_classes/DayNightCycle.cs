@@ -49,9 +49,9 @@ public partial class DayNightCycle : Control
 
 	public void Init()
 	{
-		if (_global.StartingTime >= 0f)
+		if (_global.SaveManager.StartingTime >= 0f)
 		{
-			_time =  _global.StartingTime;
+			_time =  _global.SaveManager.StartingTime;
 		}
 		else
 		{
