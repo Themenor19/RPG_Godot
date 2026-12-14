@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Godot.Collections;
@@ -13,7 +14,19 @@ public partial class SaveManager : Node2D
 {
 	private GlobalHandler _global;
 
-	public string SaveName = "save1";
+	private string _saveName = string.Empty;
+	public string SaveName
+	{
+		get
+		{
+			if (_saveName == string.Empty)
+			{
+				_saveName = GenerateSaveName();
+			}
+			return _saveName;
+		}
+		set => _saveName = value;
+	}
 	private const string BaseSavePath = "user://saves";
 
 	public string SavePath => $"{BaseSavePath}/{SaveName}";
@@ -43,6 +56,32 @@ public partial class SaveManager : Node2D
 		}
 		return saveNames;
 	}
+
+	public void NewSave()
+	{
+		SaveName = "";
+		SavedLevels = [];
+		StartingTime = -1f;
+		SaveLoaded = false;
+		SavedPlayerPosition = new Vector2();
+		_global.ResetSave();
+	}
+
+	private string GenerateSaveName()
+	{
+		var saves = GetSaves();
+
+		var regex = new Regex(@"save\s(\d+)");
+
+		int? highestNumber = saves
+			.Select(save => regex.Match(save))
+			.Where(match => match.Success)
+			.Select(match => int.Parse(match.Groups[1].Value))
+			.DefaultIfEmpty()
+			.Max();
+
+		return $"save{highestNumber + 1}";
+	}
 	
 	//Saves the Player Data using Godot's Binary system instead of JSON
 	public async Task<bool> BinarySaveAsync(Vector2 position)
@@ -56,6 +95,7 @@ public partial class SaveManager : Node2D
 
 		try
 		{
+			if (SaveName == "") return false;
 			// 1. MAIN THREAD: Gather all SceneTree & node data safely
 			PlayerSaveData playerSaveData = new()
 			{
@@ -124,13 +164,11 @@ public partial class SaveManager : Node2D
 	{
 		try
 		{
-
-
 			PlayerSaveData playerSave = new();
 
 			bool saveLoaded = playerSave.Load(savePath ?? PlayerSavePath);
 			if (!saveLoaded) throw new Exception("Failed to Load save");
-
+			
 			SavedPlayerPosition = playerSave.PlayerPosition;
 			_global.CoinAmount = playerSave.CurrentGold;
 			_global.PlayerNode ??= _global._playerNodeReference.Instantiate<Player>();

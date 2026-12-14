@@ -40,6 +40,7 @@ Load = NodePath("ButtonManager/VBoxContainer/HBoxContainer/Load")
 ExitButton = NodePath("ButtonManager/VBoxContainer/Exit")
 Control = NodePath("ButtonManager/VBoxContainer/Controls")
 ControlButtonScene = "uid://cf1juhnwuwx54"
+LoadMenuScene = "uid://boxmixupa53n5"
 StarterScene = "uid://cpn8qmhr8lpur"
 MainMenuScene = "uid://bibtx3p5das13"
 
@@ -120,5 +121,5 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Exit"
 
-[connection signal="pressed" from="ButtonManager/VBoxContainer/HBoxContainer/New" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="ButtonManager/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=190125315]
+position = Vector2(320, 180)

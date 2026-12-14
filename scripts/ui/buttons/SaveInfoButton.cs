@@ -9,8 +9,11 @@ namespace MagicFarmer.scripts.ui.buttons;
 [GlobalClass]
 public partial class SaveInfoButton : ButtonBase
 {
+	[Signal]
+	public delegate void SaveSelectedEventHandler(string saveName);
 	private string _saveName = "";
 	
+	//The save name/the folder name. Set this to also set the text of the button
 	[Export]
 	public string SaveName
 	{
@@ -21,13 +24,12 @@ public partial class SaveInfoButton : ButtonBase
 			Text = _saveName;
 		}
 	}
-	[Export] public string SavePath { get; set; }
 
 	private GlobalHandler _global;
 
 	private void OnButtonPressed()
 	{
-		_global?.SaveManager.BinaryLoadSave(SavePath);
+		EmitSignal(SignalName.SaveSelected, SaveName);
 	}
 	
 	public override void _EnterTree()

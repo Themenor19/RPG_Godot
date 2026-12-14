@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://boxmixupa53n5"]
 
+[ext_resource type="Script" uid="uid://ctwbfg2lpym3u" path="res://scripts/ui/LoadMenu.cs" id="1_0pex6"]
 [ext_resource type="Gradient" uid="uid://cjm44tbscksea" path="res://assets/sky-gradient.tres" id="1_saam5"]
 [ext_resource type="Texture2D" uid="uid://mr1cmwc7n636" path="res://assets/sprites/backgrounds/inventory/big_inventory_background.png" id="2_yl26x"]
+[ext_resource type="PackedScene" uid="uid://3rvteyg57h8s" path="res://scenes/ui/buttons/button_base.tscn" id="3_2pb76"]
+[ext_resource type="PackedScene" uid="uid://dwwao3og5u8w3" path="res://scenes/ui/buttons/save_info_button.tscn" id="4_0swg7"]
+[ext_resource type="Texture2D" uid="uid://cr0jfwfhktk0g" path="res://assets/sprites/buttons/x_button/base_button.png" id="4_6o3kk"]
+[ext_resource type="Texture2D" uid="uid://blx63kjncwr6n" path="res://assets/sprites/buttons/x_button/base_pressed.png" id="5_h8sv1"]
+[ext_resource type="Texture2D" uid="uid://bvfc5hpjb2e5s" path="res://assets/sprites/buttons/saveInfo/saveInfo.png" id="5_r8vow"]
+[ext_resource type="Texture2D" uid="uid://cuxmqyk6bdqvg" path="res://assets/sprites/buttons/saveInfo/saveInfo_pressed.png" id="6_2pb76"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_bybqv"]
 gradient = ExtResource("1_saam5")
@@ -10,13 +17,53 @@ height = 360
 fill_from = Vector2(0.51282054, 0.8888889)
 fill_to = Vector2(0.4957265, 0)
 
-[node name="LoadMenu" type="Control" unique_id=847532495]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2pb76"]
+texture = ExtResource("4_6o3kk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6o3kk"]
+texture = ExtResource("5_h8sv1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h8sv1"]
+texture = ExtResource("5_r8vow")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y0fkd"]
+texture = ExtResource("6_2pb76")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5xxow"]
+texture = ExtResource("5_r8vow")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2nied"]
+texture = ExtResource("6_2pb76")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_58p3u"]
+texture = ExtResource("5_r8vow")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h4eah"]
+texture = ExtResource("6_2pb76")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mvvid"]
+texture = ExtResource("5_r8vow")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2stbh"]
+texture = ExtResource("6_2pb76")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eaakp"]
+texture = ExtResource("5_r8vow")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xnws4"]
+texture = ExtResource("6_2pb76")
+
+[node name="LoadMenu" type="Control" unique_id=847532495 node_paths=PackedStringArray("SavesContainer", "ExitButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_0pex6")
+SaveInfoButton = "uid://dwwao3og5u8w3"
+SavesContainer = NodePath("TextureRect/TextureRect/ScrollContainer/CenterContainer/GridContainer")
+ExitButton = NodePath("Background/ExitButton")
 
 [node name="Background" type="TextureRect" parent="." unique_id=385227980]
 z_index = -1
@@ -27,6 +74,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_bybqv")
+
+[node name="ExitButton" parent="Background" unique_id=2090887263 instance=ExtResource("3_2pb76")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -225.0
+offset_top = 85.0
+offset_right = -193.0
+offset_bottom = 117.0
+grow_horizontal = 0
+grow_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_2pb76")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2pb76")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6o3kk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_2pb76")
+ButtonTexture = ExtResource("4_6o3kk")
+ButtonPressedTexture = ExtResource("5_h8sv1")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2506623]
 layout_mode = 1
@@ -76,3 +141,38 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
+
+[node name="SaveInfoButton" parent="TextureRect/TextureRect/ScrollContainer/CenterContainer/GridContainer" unique_id=1776723695 instance=ExtResource("4_0swg7")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_h8sv1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_h8sv1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_y0fkd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_h8sv1")
+
+[node name="SaveInfoButton2" parent="TextureRect/TextureRect/ScrollContainer/CenterContainer/GridContainer" unique_id=1954547297 instance=ExtResource("4_0swg7")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5xxow")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5xxow")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2nied")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_5xxow")
+
+[node name="SaveInfoButton3" parent="TextureRect/TextureRect/ScrollContainer/CenterContainer/GridContainer" unique_id=475108241 instance=ExtResource("4_0swg7")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_58p3u")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_58p3u")
+theme_override_styles/hover = SubResource("StyleBoxTexture_h4eah")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_58p3u")
+
+[node name="SaveInfoButton4" parent="TextureRect/TextureRect/ScrollContainer/CenterContainer/GridContainer" unique_id=12774903 instance=ExtResource("4_0swg7")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_mvvid")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_mvvid")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2stbh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_mvvid")
+
+[node name="SaveInfoButton5" parent="TextureRect/TextureRect/ScrollContainer/CenterContainer/GridContainer" unique_id=105148773 instance=ExtResource("4_0swg7")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_eaakp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_eaakp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xnws4")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_eaakp")

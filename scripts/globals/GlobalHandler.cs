@@ -82,7 +82,30 @@ public partial class GlobalHandler : Node2D
 	public delegate void CoinAmountChangedEventHandler(int coinAmount);
 
 
+	public void ResetSave()
+	{
+		_playerSpawnLocation = "";
+		CoinAmount = 0;
+		CurrentLevelUid = "";
+		CurrentLevel = null;
+		PreviousLevelUid = "";
+		SetUpPlayer();
+	}
 
+	public void SetUpPlayer()
+	{
+		PlayerNode?.QueueFree();
+		PlayerNode = null;
+		PlayerNode = _playerNodeReference.Instantiate<Player>();
+		PlayerNode?.Visible = false;
+		PlayerNode?.Camera.Enabled = false;
+		PlayerNode?.Hud.Visible = false;
+		if (PlayerNode != null && PlayerNode.GetParent() == null) AddChild(PlayerNode);
+		ReloadHotbar();
+		EmitSignalPlayerInventoryUpdated(HotbarInventory, PlayerInventory);
+		
+	}
+	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -102,12 +125,8 @@ public partial class GlobalHandler : Node2D
 		/*
 		SaveManager.BinaryLoadSave();
 		*/
-		PlayerNode ??= _playerNodeReference.Instantiate<Player>();
-		if (PlayerNode.GetParent() == null) AddChild(PlayerNode);
+		SetUpPlayer();
 		ProcessMode = ProcessModeEnum.Always;
-		ReloadHotbar();
-		EmitSignalPlayerInventoryUpdated(HotbarInventory, PlayerInventory);
-		PlayerNode?.Visible = false;
 		PlayerMoveScenes(StartingScene, transition: false);
 		DayNightCycle.TimeTick += _on_time_tick;
 	}
