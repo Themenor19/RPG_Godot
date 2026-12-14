@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1s6gtn43r07w"]
 
-[ext_resource type="Script" uid="uid://dsmuqk3q130kd" path="res://scripts/ui/Shop.cs" id="1_3q7l0"]
+[ext_resource type="Script" uid="uid://dsmuqk3q130kd" path="res://scripts/shops/Shop.cs" id="1_3q7l0"]
 [ext_resource type="Texture2D" uid="uid://cvhxw8gh3c5lx" path="res://assets/sprites/shopfronts/basic_shopfront.png" id="1_ka4uk"]
 [ext_resource type="Resource" uid="uid://crw06g6v3ju1a" path="res://custom_resources/inventory/default_shop_inventory.tres" id="2_3x8y2"]
 [ext_resource type="Texture2D" uid="uid://0ka6mo37hpaf" path="res://assets/sprites/buttons/arrow_button/base.png" id="2_6omok"]

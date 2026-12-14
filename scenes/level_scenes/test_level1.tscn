@@ -45,6 +45,7 @@ size = Vector2(32, 20)
 resource_local_to_scene = true
 script = ExtResource("17_jcg11")
 Enemy = ExtResource("16_gp1qe")
+NumberOfEnemies = 1
 metadata/_custom_type_script = "uid://ssf570i4bhtn"
 
 [node name="TestLevel1" type="Node2D" unique_id=1884903459 node_paths=PackedStringArray("PlantLayer", "GroundLayer", "ObstacleLayer", "PlayerSpawners", "EnemySpawners", "UiLayer", "Map", "EntityContainer")]
@@ -54,7 +55,7 @@ PlantLayer = NodePath("Layers/Plants")
 GroundLayer = NodePath("Layers/Grass")
 ObstacleLayer = NodePath("Layers/Obstacles")
 PlayerSpawners = [NodePath("SpawnLocations/EastSpawn"), NodePath("SpawnLocations/MainSpawn"), NodePath("SpawnLocations/WestSpawn"), NodePath("SpawnLocations/DungeonSpawn")]
-EnemySpawners = []
+EnemySpawners = [NodePath("EnemySpawner")]
 CanPlant = true
 UiLayer = NodePath("UiLayer")
 Map = NodePath("Map")

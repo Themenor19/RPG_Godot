@@ -191,7 +191,7 @@ public partial class Level : Node2D
 		
 		var tileCoords = _plotSelectorCoords;
 		Array<Vector2I> cellsToErase = [tileCoords];
-		_global.TileMapEditor?.SetTileRecord(cellsToErase, 0, -1, GroundLayer, _global.GetSceneUid(SceneFilePath), _global.GetSceneUid(GroundLayer.SceneFilePath));
+		_global.TileMapEditor?.SetTileRecord(cellsToErase, 0, -1, GroundLayer, _global.GetSceneUid(SceneFilePath), GroundLayer.Name);
 		return false;
 	}
 	
@@ -264,7 +264,7 @@ public partial class Level : Node2D
 				}
 			}
 
-			var recordError = _global.TileMapEditor?.ApplyRecord(_global.GetSceneUid(SceneFilePath), GroundLayer, _global.GetSceneUid(GroundLayer.SceneFilePath));
+			var recordError = _global.TileMapEditor?.ApplyRecord(_global.GetSceneUid(SceneFilePath), GroundLayer, GroundLayer.Name);
 			if (recordError != Error.Ok)
 			{
 				GD.PrintErr($"Error in applying record in level {Name}: {recordError}");

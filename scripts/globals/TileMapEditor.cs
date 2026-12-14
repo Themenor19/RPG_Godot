@@ -2,6 +2,8 @@ using System.Linq;
 using Godot;
 using Godot.Collections;
 using MagicFarmer.custom_resources;
+using MagicFarmer.scripts.helper_classes.save_data;
+using RPG.scripts.globals;
 
 namespace MagicFarmer.scripts.globals;
 
@@ -9,9 +11,15 @@ namespace MagicFarmer.scripts.globals;
 [Tool]
 public partial class TileMapEditor : Node2D
 {
-	private Dictionary<string, TileMapRecord> _tileRecords = new();
+	public Dictionary<string, Dictionary<string, Array<CellRecord>>> TileRecords = new();
+	private GlobalHandler _global;
 
-	public void SetTileRecord(Array<Vector2I> cellsToChange, int terrainSet, int terrain, TileMapLayer layer, string levelUid, string tileMapUid)
+	public override void _Ready()
+	{
+		_global = GetNode<GlobalHandler>("/root/GlobalHandler");
+	}
+	
+	public void SetTileRecord(Array<Vector2I> cellsToChange, int terrainSet, int terrain, TileMapLayer layer, string levelUid, string tileMapName)
 	{
 		try
 		{
@@ -29,7 +37,7 @@ public partial class TileMapEditor : Node2D
 				records.Add(temp);
 			}
 			
-			Record(records, levelUid, tileMapUid);
+			Record(records, levelUid, tileMapName);
 		}
 		catch
 		{
@@ -37,24 +45,23 @@ public partial class TileMapEditor : Node2D
 		}
 	}
 
-	private void Record(Array<CellRecord> newRecord, string levelUid, string tileMapUid)
+	private void Record(Array<CellRecord> newRecord, string levelUid, string tileMapName)
 	{
-		if (!_tileRecords.TryGetValue(levelUid, out TileMapRecord currentLevelsRecords))
+		if (!TileRecords.TryGetValue(levelUid, out Dictionary<string, Array<CellRecord>> currentLevelsRecords))
 		{
-			currentLevelsRecords = new TileMapRecord();
-			currentLevelsRecords.CellRecords = new Dictionary<string, Array<CellRecord>>
+			currentLevelsRecords = new Dictionary<string, Array<CellRecord>>
 			{
-				[tileMapUid] = newRecord
+				[tileMapName] = newRecord
 			};
-			_tileRecords[levelUid] = currentLevelsRecords;
+			TileRecords[levelUid] = currentLevelsRecords;
 			return;
 		}
 
-		if (!currentLevelsRecords.CellRecords.TryGetValue(tileMapUid, out Array<CellRecord> temp))
+		if (!currentLevelsRecords.TryGetValue(tileMapName, out Array<CellRecord> temp))
 		{
 			temp = newRecord;
-			currentLevelsRecords.CellRecords[tileMapUid] = temp;
-			_tileRecords[levelUid] = currentLevelsRecords;
+			currentLevelsRecords[tileMapName] = temp;
+			TileRecords[levelUid] = currentLevelsRecords;
 		}
 		
 		foreach (var record in newRecord)
@@ -66,28 +73,18 @@ public partial class TileMapEditor : Node2D
 			
 			temp.Add(record);
 		}
-		currentLevelsRecords.CellRecords[tileMapUid] = temp;
-		_tileRecords[levelUid] = currentLevelsRecords;
+		currentLevelsRecords[tileMapName] = temp;
+		TileRecords[levelUid] = currentLevelsRecords;
 	}
-
-	public void SaveRecord()
+	
+	public Error ApplyRecord(string uid, TileMapLayer layer, string tileMapName)
 	{
-		
-	}
-
-	public void LoadRecord()
-	{
-		
-	}
-
-	public Error ApplyRecord(string uid, TileMapLayer layer, string tileMapUid)
-	{
-		if (!_tileRecords.TryGetValue(uid, out TileMapRecord tileMapRecord))
+		if (!TileRecords.TryGetValue(uid, out Dictionary<string, Array<CellRecord>> tileMapRecord))
 		{
 			return Error.DoesNotExist;
 		}
 
-		if (!tileMapRecord.CellRecords.TryGetValue(tileMapUid, out Array<CellRecord> records))
+		if (!tileMapRecord.TryGetValue(tileMapName, out Array<CellRecord> records))
 		{
 			return Error.DoesNotExist;
 		}

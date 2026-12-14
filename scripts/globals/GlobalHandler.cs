@@ -27,7 +27,8 @@ public partial class GlobalHandler : Node2D
 	[Export] public EnemyDetectionManager EnemyDetectionManager;
 	[Export] public SceneLoader SceneLoader;
 	[Export] public DayNightCycle DayNightCycle;
-	[Export] public string StartingScene;
+	[Export(PropertyHint.File, "*.tscn")] public string StartingScene;
+	[Export(PropertyHint.File, "*.tscn")] public string FallbackStartingScene;
 	[Export] public TileMapEditor TileMapEditor;
 	[Export] public SaveManager SaveManager;
 
@@ -67,7 +68,7 @@ public partial class GlobalHandler : Node2D
 	public Inventory HotbarInventory;
 
 	private string _playerSpawnLocation = "";
-	private LevelQueue _levelQueue = new();
+	private LevelStack _levelStack = new();
 	private bool _playerDying;
 
 	
@@ -145,13 +146,13 @@ public partial class GlobalHandler : Node2D
 	public void QueueLevelAndMove(string sceneUid, string levelSceneOverride = null, string spawnLocation = "MainSpawn", Vector2 position = default, bool transition = true)
 	{
 		
-		LevelQueueNode levelQueueNode = new LevelQueueNode
+		LevelStackNode levelStackNode = new LevelStackNode
 		{
 			LevelUid = levelSceneOverride ?? CurrentLevelUid,
 			Position = PlayerNode?.GlobalPosition ?? Vector2.Zero,
 		};
 		
-		_levelQueue.QueueLevel(levelQueueNode); 
+		_levelStack.QueueLevel(levelStackNode); 
 		PlayerMoveScenes(sceneUid, spawnLocation, transition);
 	}
 
@@ -159,7 +160,7 @@ public partial class GlobalHandler : Node2D
 	public void PopLevelAndMove(string spawnLocation = "MainSpawn", bool usePosition = true,
 		bool transition = true)
 	{
-		var levelNode = _levelQueue.Pop();
+		var levelNode = _levelStack.Pop();
 		if (!usePosition) PlayerMoveScenes(levelNode.LevelUid, spawnLocation, transition);
 		else
 		{

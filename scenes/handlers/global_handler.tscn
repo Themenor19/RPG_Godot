@@ -15,6 +15,7 @@ EnemyDetectionManager = NodePath("EnemyDetectionManager")
 SceneLoader = NodePath("SceneLoader")
 DayNightCycle = NodePath("DayNightCycle")
 StartingScene = "uid://bibtx3p5das13"
+FallbackStartingScene = "uid://cpn8qmhr8lpur"
 TileMapEditor = NodePath("TileMapEditor")
 SaveManager = NodePath("SaveManager")
 

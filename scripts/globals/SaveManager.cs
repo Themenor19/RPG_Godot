@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Godot.Collections;
 using MagicFarmer.scripts;
+using MagicFarmer.scripts.helper_classes.save_data;
 using RPG.scripts.globals;
 using RPG.scripts.helper_classes;
 using RPG.scripts.helper_classes.save_data;
@@ -32,6 +33,7 @@ public partial class SaveManager : Node2D
 	public string SavePath => $"{BaseSavePath}/{SaveName}";
 	private string PlayerSavePath => $"{SavePath}/playerData.save";
 	private string LevelsSavePath => $"{SavePath}/levelsData.save";
+	private string TileMapSavePath => $"{SavePath}/tileMapData.save";
 
 	
 
@@ -120,26 +122,31 @@ public partial class SaveManager : Node2D
 				MaxHealth = _global.PlayerNode.HealthPool.GetBaseHealth(),
 				StartingTime = _global.DayNightCycle.GetCurrentTime(),
 			};
-
+			
 			SaveLevel(_global.CurrentLevel);
-
 			LevelSaveData levelSave = new()
 			{
 				// Duplicate(true) creates a deep copy so gameplay changes won't mutate data mid-write
 				Levels = SavedLevels.Duplicate(true),
 				CurrentLvl = _global.CurrentLevelUid ?? ""
 			};
+			
+			TileMapSaveData tileMapSaveData = new TileMapSaveData();
+			tileMapSaveData.Records = _global.TileMapEditor.TileRecords;
+			
 
 			// Capture paths locally in case SaveName changes during the background write
 			string playerPath = PlayerSavePath;
 			string levelsPath = LevelsSavePath;
+			string tileMapPath = TileMapSavePath;
 
 			// 2. BACKGROUND THREAD: Offload binary serialization and disk I/O
 			return await Task.Run(() =>
 			{
 				bool playerSaved = playerSaveData.Save(playerPath);
 				bool levelsSaved = levelSave.Save(levelsPath);
-				return playerSaved && levelsSaved;
+				bool tileMapSaved = tileMapSaveData.Save(tileMapPath);
+				return playerSaved && levelsSaved && tileMapSaved;
 			});
 		}
 		finally
@@ -197,14 +204,33 @@ public partial class SaveManager : Node2D
 
 			StartingTime = Math.Abs(playerSave.StartingTime - (-1f)) < .001 ? -1 : playerSave.StartingTime;
 
-
+			
+			TileMapSaveData tileMapSaveData = new TileMapSaveData();
+			
+			saveLoaded = tileMapSaveData.Load(TileMapSavePath);
+			if (!saveLoaded)
+			{
+				GD.PrintErr("Failed to TileMap");
+			}
+			else
+			{
+				_global.TileMapEditor.TileRecords = tileMapSaveData.Records;
+			}
+			
 			LevelSaveData levelSave = new();
 			saveLoaded = levelSave.Load(LevelsSavePath);
 
-			if (!saveLoaded) throw new Exception("Failed to Load save");
-
-			SavedLevels = levelSave.Levels;
-			_global.CurrentLevelUid = levelSave.CurrentLvl;
+			if (!saveLoaded)
+			{
+				GD.PrintErr("Failed to Load Levels");
+				_global.CurrentLevelUid = _global.FallbackStartingScene;
+			}
+			else
+			{
+				SavedLevels = levelSave.Levels;
+				_global.CurrentLevelUid = levelSave.CurrentLvl;
+			}
+			
 
 			_global.DayNightCycle.Init();
 
