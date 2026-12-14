@@ -71,16 +71,23 @@ public partial class SaveManager : Node2D
 	{
 		var saves = GetSaves();
 
-		var regex = new Regex(@"save\s(\d+)");
+		try
+		{
+			var regex = new Regex(@"save_\s*(\d+)");
 
-		int? highestNumber = saves
-			.Select(save => regex.Match(save))
-			.Where(match => match.Success)
-			.Select(match => int.Parse(match.Groups[1].Value))
-			.DefaultIfEmpty()
-			.Max();
+			int? highestNumber = saves
+				.Select(save => regex.Match(save))
+				.Where(match => match.Success)
+				.Select(match => int.Parse(match.Groups[1].Value))
+				.DefaultIfEmpty()
+				.Max();
 
-		return $"save{highestNumber + 1}";
+			return $"save_{highestNumber + 1}";
+		}
+		catch
+		{
+			return $"save_1";
+		}
 	}
 	
 	//Saves the Player Data using Godot's Binary system instead of JSON

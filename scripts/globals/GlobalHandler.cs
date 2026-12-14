@@ -217,6 +217,7 @@ public partial class GlobalHandler : Node2D
 			DayNightCycle.Paused = false;
 			PlayerNode.Visible = true;
 			PlayerNode.Camera.Enabled = true;
+			PlayerNode.Camera.MakeCurrent();
 			PlayerNode.IsControllable = true;
 			PlayerNode.Hud.Visible = true;
 			PlayerNode.SetHitboxDisabled(false);

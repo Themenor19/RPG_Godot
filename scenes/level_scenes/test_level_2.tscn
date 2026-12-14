@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://bf6vfl0ow82r5" path="res://scripts/Grass.cs" id="3_slk0g"]
 [ext_resource type="Texture2D" uid="uid://djsser5ok6bya" path="res://assets/sprites/terrain/plot_selection.png" id="4_0gxo2"]
 [ext_resource type="PackedScene" uid="uid://n2iwxysgscd8" path="res://scenes/spawners/player_spawner.tscn" id="5_gpf5q"]
-[ext_resource type="PackedScene" uid="uid://b1r0efofxyvu0" path="res://scenes/borders/characteristics/blocks_entities.tscn" id="5_jhep7"]
-[ext_resource type="PackedScene" uid="uid://dha3id0h4gcmq" path="res://scenes/borders/characteristics/destroys_projectiles.tscn" id="6_2urtb"]
+[ext_resource type="PackedScene" uid="uid://b1r0efofxyvu0" path="res://scenes/world_borders/characteristics/blocks_entities.tscn" id="5_jhep7"]
+[ext_resource type="PackedScene" uid="uid://dha3id0h4gcmq" path="res://scenes/world_borders/characteristics/destroys_projectiles.tscn" id="6_2urtb"]
 [ext_resource type="PackedScene" uid="uid://cxnk7v31j7bl6" path="res://scenes/enemies/fire_blob.tscn" id="9_1k0h4"]
 [ext_resource type="PackedScene" uid="uid://cga11captsu78" path="res://scenes/terrain_items/portals/level_transition_portal.tscn" id="9_jhep7"]
 

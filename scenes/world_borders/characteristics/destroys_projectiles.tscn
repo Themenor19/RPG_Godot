@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dha3id0h4gcmq"]
 
-[ext_resource type="Script" uid="uid://btu72hlurawtw" path="res://scenes/borders/characteristics/DestroysProjectiles.cs" id="1_yol00"]
+[ext_resource type="Script" uid="uid://btu72hlurawtw" path="res://scenes/world_borders/characteristics/DestroysProjectiles.cs" id="1_yol00"]
 
 [node name="DestroysProjectiles" type="Area2D" unique_id=1564362287 groups=["borders"]]
 collision_layer = 16
