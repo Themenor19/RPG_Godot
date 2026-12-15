@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://hick1fki6cfk" path="res://assets/sprites/buttons/arrow_button/base_reversed.png" id="3_1ofnv"]
 [ext_resource type="Texture2D" uid="uid://bw4c2gdi3peno" path="res://assets/sprites/buttons/arrow_button/pressed.png" id="3_v7p7g"]
 [ext_resource type="Texture2D" uid="uid://oh38dsr22jen" path="res://assets/sprites/buttons/arrow_button/pressed_reversed.png" id="4_qwdxi"]
-[ext_resource type="PackedScene" uid="uid://btnhxk3k60q6x" path="res://scenes/ui/Shop/shop_menu.tscn" id="5_5e1pc"]
+[ext_resource type="PackedScene" uid="uid://btnhxk3k60q6x" path="res://scenes/ui/shop/shop_menu.tscn" id="5_5e1pc"]
 [ext_resource type="Gradient" uid="uid://cjm44tbscksea" path="res://assets/sky-gradient.tres" id="11_0ykfg"]
 [ext_resource type="PackedScene" uid="uid://3rvteyg57h8s" path="res://scenes/ui/buttons/button_base.tscn" id="11_e6a0w"]
 [ext_resource type="Texture2D" uid="uid://cr0jfwfhktk0g" path="res://assets/sprites/buttons/x_button/base_button.png" id="12_0ykfg"]

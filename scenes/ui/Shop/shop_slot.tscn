@@ -78,9 +78,9 @@ texture = ExtResource("6_1v7mg")
 [node name="X" type="Label" parent="ItemPanel/PriceSection" unique_id=410277524]
 layout_mode = 0
 offset_left = 14.0
-offset_top = 31.0
+offset_top = 30.0
 offset_right = 54.0
-offset_bottom = 46.0
+offset_bottom = 45.0
 theme_override_font_sizes/font_size = 8
 text = "X"
 
@@ -88,9 +88,9 @@ text = "X"
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5625
-anchor_top = 0.6875
+anchor_top = 0.6625
 anchor_right = 0.5625
-anchor_bottom = 0.6875
+anchor_bottom = 0.6625
 offset_left = 0.5
 offset_top = 3.0
 offset_right = 9.5

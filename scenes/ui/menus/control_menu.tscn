@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cf1juhnwuwx54"]
 
-[ext_resource type="Script" uid="uid://c1yg1ojjqkp8i" path="res://scripts/ui/ControlMenu.cs" id="1_omqfh"]
+[ext_resource type="Script" uid="uid://c1yg1ojjqkp8i" path="res://scripts/ui/menus/ControlMenu.cs" id="1_omqfh"]
 [ext_resource type="Gradient" uid="uid://cjm44tbscksea" path="res://assets/sky-gradient.tres" id="1_vjggs"]
 [ext_resource type="Texture2D" uid="uid://mr1cmwc7n636" path="res://assets/sprites/backgrounds/inventory/big_inventory_background.png" id="2_f6750"]
 [ext_resource type="PackedScene" uid="uid://3rvteyg57h8s" path="res://scenes/ui/buttons/button_base.tscn" id="4_6u25x"]
@@ -14,10 +14,10 @@ height = 360
 fill_from = Vector2(0.51282054, 0.8888889)
 fill_to = Vector2(0.4957265, 0)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xf0ld"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2axmx"]
 texture = ExtResource("5_1uise")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lplin"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f4su5"]
 texture = ExtResource("6_44vec")
 
 [node name="ControlMenu" type="Control" unique_id=854015522 node_paths=PackedStringArray("ExitButton")]
@@ -60,6 +60,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -152.0
+offset_right = 152.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 8
@@ -79,17 +81,18 @@ clip_text = true
 
 [node name="ControlDescriptions" type="Label" parent="Background/TextureRect/MarginContainer/VBoxContainer" unique_id=1384107056]
 layout_mode = 2
+size_flags_horizontal = 4
 text = "F1: Save
 W: Move up
 A: Move left
 S: Move right
 D: Move down
-Tab: Open inventory
+Tab: Toggle inventory
 E: Interact
 Left Click: Shoot (Normal)
 Left Click: Move Item (Inventory)
 Left Click: Interact (Menu)
-Esc: Exit game (when not in a menu)"
+Esc: To Main Menu (when not in a menu)"
 
 [node name="ExitButton" parent="Background" unique_id=2090887263 instance=ExtResource("4_6u25x")]
 layout_mode = 1
@@ -101,9 +104,9 @@ offset_right = 0.0
 offset_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 1
-theme_override_styles/normal = SubResource("StyleBoxTexture_xf0ld")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_xf0ld")
-theme_override_styles/hover = SubResource("StyleBoxTexture_lplin")
-theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_xf0ld")
+theme_override_styles/normal = SubResource("StyleBoxTexture_2axmx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2axmx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_f4su5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_2axmx")
 ButtonTexture = ExtResource("5_1uise")
 ButtonPressedTexture = ExtResource("6_44vec")

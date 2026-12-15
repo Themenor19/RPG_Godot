@@ -28,7 +28,7 @@ public partial class SaveManager : Node2D
 		}
 		set => _saveName = value;
 	}
-	private const string BaseSavePath = "user://saves";
+	public const string BaseSavePath = "user://saves";
 
 	public string SavePath => $"{BaseSavePath}/{SaveName}";
 	private string PlayerSavePath => $"{SavePath}/playerData.save";

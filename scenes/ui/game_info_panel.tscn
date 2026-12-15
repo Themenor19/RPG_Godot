@@ -94,3 +94,4 @@ offset_right = 31.778107
 offset_bottom = 52.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 text = "x"
+scroll_active = false

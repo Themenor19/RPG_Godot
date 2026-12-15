@@ -224,7 +224,7 @@ public partial class Player : CharacterBody2D
 		//Quits the Game
 		if (Input.IsActionJustPressed("exit"))
 		{
-			GetTree().Quit();
+			_global.PlayerMoveScenes("uid://bibtx3p5das13");
 		}
 		
 		//Saves the Game

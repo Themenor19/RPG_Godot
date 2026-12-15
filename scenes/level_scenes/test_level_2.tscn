@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://n2iwxysgscd8" path="res://scenes/spawners/player_spawner.tscn" id="5_gpf5q"]
 [ext_resource type="PackedScene" uid="uid://b1r0efofxyvu0" path="res://scenes/world_borders/characteristics/blocks_entities.tscn" id="5_jhep7"]
 [ext_resource type="PackedScene" uid="uid://dha3id0h4gcmq" path="res://scenes/world_borders/characteristics/destroys_projectiles.tscn" id="6_2urtb"]
-[ext_resource type="PackedScene" uid="uid://cxnk7v31j7bl6" path="res://scenes/enemies/fire_blob.tscn" id="9_1k0h4"]
 [ext_resource type="PackedScene" uid="uid://cga11captsu78" path="res://scenes/terrain_items/portals/level_transition_portal.tscn" id="9_jhep7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_52hxo"]
@@ -467,11 +466,13 @@ custom_data_layer_0/name = "can_spawn"
 custom_data_layer_0/type = 1
 sources/1 = SubResource("TileSetAtlasSource_dtevo")
 
-[node name="TestLevel2" type="Node2D" unique_id=1525332142 node_paths=PackedStringArray("PlantLayer", "GroundLayer", "Spawners")]
+[node name="TestLevel2" type="Node2D" unique_id=1525332142 node_paths=PackedStringArray("PlantLayer", "GroundLayer", "PlayerSpawners", "EnemySpawners", "EntityContainer")]
 script = ExtResource("1_k5ri5")
 PlantLayer = NodePath("Layers/Plants")
 GroundLayer = NodePath("Layers/Grass")
-Spawners = [NodePath("Spawners/WestSpawn"), NodePath("Spawners/EastSpawn")]
+PlayerSpawners = [NodePath("Spawners/WestSpawn"), NodePath("Spawners/EastSpawn")]
+EnemySpawners = []
+EntityContainer = NodePath("Entities")
 
 [node name="Layers" type="Node2D" parent="." unique_id=1937902209]
 y_sort_enabled = true
@@ -532,10 +533,6 @@ ParentLevel = NodePath("../..")
 position = Vector2(589, 27)
 ParentLevel = NodePath("../..")
 
-[node name="FireBlob" parent="." unique_id=1414057313 instance=ExtResource("9_1k0h4")]
-position = Vector2(396, -18)
-_spellSpeed = 150.0
-
 [node name="LeftPortal" parent="." unique_id=638188253 instance=ExtResource("9_jhep7")]
 position = Vector2(-590, 0)
 LevelUid = "uid://cpn8qmhr8lpur"
@@ -545,3 +542,6 @@ ConnectingSpawnerName = "EastSpawn"
 position = Vector2(619, 0)
 LevelUid = "uid://cpn8qmhr8lpur"
 ConnectingSpawnerName = "WestSpawn"
+
+[node name="Entities" type="Node2D" parent="." unique_id=2097498959]
+y_sort_enabled = true
