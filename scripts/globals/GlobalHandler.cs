@@ -45,12 +45,16 @@ public partial class GlobalHandler : Node2D
 	public PackedScene InventorySlotScene;
 	public PackedScene HotbarSlotScene;
 	public PackedScene WorldInventoryItemScene;
-
-
+	
+	
 	public Player PlayerNode { get; set; }
 	public PackedScene _playerNodeReference;
 
+	private Inventory _defaultPlayerInventory;
+	private Inventory _defaultHotbarInventory;
 	public Inventory PlayerInventory;
+	public Inventory HotbarInventory;
+
 
 	private int _coinAmount;
 
@@ -65,7 +69,6 @@ public partial class GlobalHandler : Node2D
 	}
 
 	//Hotbar Items
-	public Inventory HotbarInventory;
 
 	private string _playerSpawnLocation = "";
 	private LevelStack _levelStack = new();
@@ -90,6 +93,11 @@ public partial class GlobalHandler : Node2D
 		CurrentLevelUid = "";
 		CurrentLevel = null;
 		PreviousLevelUid = "";
+		PlayerInventory = new Inventory();
+		HotbarInventory = new Inventory();
+		
+		PlayerInventory = (Inventory)_defaultPlayerInventory.Duplicate(true);
+		HotbarInventory = (Inventory)_defaultHotbarInventory.Duplicate(true);
 		SetUpPlayer();
 	}
 
@@ -117,12 +125,13 @@ public partial class GlobalHandler : Node2D
 		ItemDatabase.LoadItems();
 		InventorySlotScene = GD.Load<PackedScene>("res://scenes/ui/inventory/inventory_slot.tscn");
 		HotbarSlotScene = GD.Load<PackedScene>("res://scenes/ui/inventory/hotbar_slot.tscn");
-		PlayerInventory = GD.Load<Inventory>("res://custom_resources/inventory/player_inventory.tres");
-		HotbarInventory = GD.Load<Inventory>("res://custom_resources/inventory/hotbar_inventory.tres");
+		_defaultPlayerInventory = GD.Load<Inventory>("res://custom_resources/inventory/player_inventory.tres");
+		_defaultHotbarInventory = GD.Load<Inventory>("res://custom_resources/inventory/hotbar_inventory.tres");
+		PlayerInventory = (Inventory)_defaultPlayerInventory.Duplicate(true);
+		HotbarInventory = (Inventory)_defaultHotbarInventory.Duplicate(true);
 		WorldInventoryItemScene = GD.Load<PackedScene>("res://scenes/ui/inventory/world_inventory_item.tscn");
 		UpdateSize();
 		GetTree().GetRoot().SizeChanged += UpdateSize;
-		SaveManager.GetSaves();
 		/*
 		SaveManager.BinaryLoadSave();
 		*/
