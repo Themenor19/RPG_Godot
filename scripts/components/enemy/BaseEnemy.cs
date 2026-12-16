@@ -10,6 +10,10 @@ public partial class BaseEnemy : CharacterBody2D
 {
 	private RPG.scripts.character_components.HitBox _enemyHitbox;
 	private HealthPool _enemyHealthPool;
+	private int _startingHealth = 50;
+	private int _startingBaseHealth = 50;
+	
+	private bool _updateHealthBar = true;
 	
 	[Export]
 	public RPG.scripts.character_components.HitBox EnemyHitbox
@@ -33,9 +37,31 @@ public partial class BaseEnemy : CharacterBody2D
 		}
 	}
 
-	[Export] public int StartingHealth = 50;
-	[Export] public int TouchDamage;
+	 
+	[Export]
+	public int StartingHealth
+	{
+		get => _startingHealth;
+		set
+		{
+			_startingHealth = value;
+			EnemyHealthPool?.SetHealthBar(StartingHealth, StartingBaseHealth);
+		}
+	}
 
+	[Export]
+	public int StartingBaseHealth
+	{
+		get => _startingBaseHealth;
+		set
+		{
+			_startingBaseHealth = value;
+			EnemyHealthPool?.SetHealthBar(StartingHealth, StartingBaseHealth);
+		}
+	}
+	
+	[Export] public int TouchDamage;
+	
 	public override string[] _GetConfigurationWarnings()
 	{
 		var warnings = new List<string>();
@@ -61,7 +87,18 @@ public partial class BaseEnemy : CharacterBody2D
 
 	public override void _Ready()
 	{
+		EnemyHealthPool.HealthChanged += UpdateHealth;
+	}
+
+	public void Init()
+	{
 		EnemyHealthPool.SetHealthBar(StartingHealth);
+	}
+
+	private void UpdateHealth(int currentHealth, int baseHealth)
+	{
+		_startingBaseHealth = baseHealth;
+		_startingHealth = currentHealth;
 	}
 	
 	

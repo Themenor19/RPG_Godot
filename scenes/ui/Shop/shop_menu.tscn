@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btnhxk3k60q6x"]
 
-[ext_resource type="PackedScene" uid="uid://cxqn28neiowuy" path="res://scenes/ui/Shop/shop_slot.tscn" id="1_ercoo"]
-[ext_resource type="Script" uid="uid://bu1v4dct2qpjj" path="res://scripts/ui/ShopMenu.cs" id="1_vemjs"]
+[ext_resource type="PackedScene" uid="uid://cxqn28neiowuy" path="res://scenes/ui/shop/shop_slot.tscn" id="1_ercoo"]
+[ext_resource type="Script" uid="uid://bu1v4dct2qpjj" path="res://scripts/shops/ShopMenu.cs" id="1_vemjs"]
 
 [node name="ShopMenu" type="Control" unique_id=422865110 node_paths=PackedStringArray("GridContainer")]
 layout_mode = 3

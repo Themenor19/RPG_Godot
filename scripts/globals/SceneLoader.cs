@@ -132,15 +132,19 @@ public partial class SceneLoader : Node2D
 					LevelContainer.AddChild(newSceneInstance);
 					
 					if (newSceneInstance is MagicFarmer.scripts.Level newLevel)
-					{
-						_global.LoadLevelSave(newLevel);
+					{ 
+						var error = _global.SaveManager.LoadLevelSave(newLevel);
+						if (error == Error.DoesNotExist)
+						{
+							newLevel.Init();
+						}
 					}
 					
 					foreach (var child in levelChildren)
 					{
 						if (child is MagicFarmer.scripts.Level level)
 						{
-							_global.SaveLevel(level);
+							_global.SaveManager.SaveLevel(level);
 						}
 						child.QueueFree();
 					}

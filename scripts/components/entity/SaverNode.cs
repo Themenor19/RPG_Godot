@@ -12,12 +12,14 @@ public partial class SaverNode : Node2D
 	public const string SaverNodeGroup = "saver_node";
 
 	[Export] public Array<string> PropertiesToSave = [];
+	public Node Parent;
 	private Array<string> _suggestedProperties = [];
 
 	private GlobalHandler _global;
 
 	public override void _Ready()
 	{
+		Parent = GetParent();
 		AddToGroup(SaverNodeGroup);
 		if (Engine.IsEditorHint())
 		{

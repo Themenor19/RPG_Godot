@@ -11,10 +11,7 @@ public partial class InventorySlot : Control
 	private TextureRect _icon;
 	private TextureRect _itemPanel;
 	private Label _quantity;
-	public NinePatchRect DetailsPanel;
-	private Label _itemName;
-	private Label _itemType;
-	private Label _itemEffect;
+
 	public NinePatchRect UsagePanel;
 
 	public InventoryItemSlot Item => _item;
@@ -24,9 +21,17 @@ public partial class InventorySlot : Control
 	[Export] private Texture2D _emptyTexture;
 	[Export] private Texture2D _fullTexture;
 	[Export] private Texture2D _mousedOverTexture;
+	[Export] public NinePatchRect DetailsPanel;
+	[Export] public Label ItemName;
+	[Export] public Label ItemType;
+	[Export] public Label ItemEffect;
 	private TooltipLayer _tooltipLayer;
 	private InventoryItemSelectionLayer _inventoryItemSelectionLayer;
 	private InventoryUi _inventoryUi;
+
+	private string _baseNameText;
+	private string _baseTypeText;
+	private string _baseEffectText;
 	
 	private bool _isShowingDetails;
 	public bool UsagePanelOpen;
@@ -46,10 +51,11 @@ public partial class InventorySlot : Control
 		_itemPanel = GetNode<TextureRect>("ItemPanel");
 		_icon = _itemPanel.GetNode<TextureRect>("ItemIcon");
 		_quantity = _itemPanel.GetNode<Label>("ItemQuantity");
-		DetailsPanel = GetNode<NinePatchRect>("DetailsPanel");
-		_itemName = DetailsPanel.GetNode<Label>("Margins/ItemName");
-		_itemType = DetailsPanel.GetNode<Label>("Margins/ItemType");
-		_itemEffect = DetailsPanel.GetNode<Label>("Margins/ItemEffect");
+		
+		_baseNameText = ItemName.Text;
+		_baseTypeText = ItemType.Text;
+		_baseEffectText = ItemEffect.Text;
+		
 		UsagePanel = GetNode<NinePatchRect>("UsagePanel");
 
 		DetailsPanel.Visible = false;
@@ -123,9 +129,9 @@ public partial class InventorySlot : Control
 		_itemPanel.Texture = _emptyTexture;
 		_icon.Texture = null;
 		_quantity.Text = "";
-		_itemName.Text = "";
-		_itemType.Text = "";
-		_itemEffect.Text = "";
+		ItemName.Text = "";
+		ItemType.Text = "";
+		ItemEffect.Text = "";
 		_mouseInBox = false;
 		_itemSlotDragging = false;
 		UsagePanel.Visible = false;
@@ -139,9 +145,9 @@ public partial class InventorySlot : Control
 		_item = item;
 		_icon.Texture = _item.Item.Icon;
 		_quantity.Text = _item.Quantity.ToString();
-		_itemName.Text = _item.Item.Name;
-		_itemType.Text = $"{item.Item.Type}";
-		_itemEffect.Text = $"{item.Item.Effect}";
+		ItemName.Text = $"{_baseNameText} {_item.Item.Name}";
+		ItemType.Text = $"{_baseTypeText} {item.Item.Type}";
+		ItemEffect.Text = $"{_baseEffectText} {item.Item.Effect}";
 	}
 
 	private void _on_use_button_pressed()

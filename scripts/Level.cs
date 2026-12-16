@@ -22,7 +22,9 @@ public partial class Level : Node2D
 	[Export] 
 	public TileMapLayer ObstacleLayer { get; set; }
 	[Export]
-	public PlayerSpawner[] Spawners { get; set; }
+	public PlayerSpawner[] PlayerSpawners { get; set; }
+
+	[Export] public EnemySpawner[] EnemySpawners;
 	[Export] public bool CanPlant { get; set; }
 	[Export] public UiLayer UiLayer { get; set; }
 	
@@ -57,7 +59,8 @@ public partial class Level : Node2D
 		_plotSelectorNode.Visible = false;
 		AddChild(_plotSelectorNode);
 		
-		UiLayer?.RegisterArea(this, _plotSelectorNode);
+
+		ObstacleLayer?.Visible = false;
 	}
 
 	public bool AddPlayer(Player player, string spawnerName)
@@ -65,7 +68,7 @@ public partial class Level : Node2D
 		try
 		{
 			_global = GetTree().GetRoot().GetChildren().OfType<GlobalHandler>().FirstOrDefault();
-			var spawner = Spawners.FirstOrDefault(s => s.Name == spawnerName);
+			var spawner = PlayerSpawners.FirstOrDefault(s => s.Name == spawnerName);
 			if (spawner == null)
 			{
 				var added = AddPlayer(player, Position);
@@ -76,9 +79,9 @@ public partial class Level : Node2D
 			{
 				_player = spawner.Spawn(player);
 				if (_player == null) return false;
-				if (_global is { SaveLoaded: true })
+				if (_global is { SaveManager.SaveLoaded: true })
 				{
-					_player.Position = _global.SavedPlayerPosition;
+					_player.Position = _global.SaveManager.SavedPlayerPosition;
 				}
 
 			}
@@ -127,6 +130,15 @@ public partial class Level : Node2D
 			}
 		}
 		
+	}
+
+	private void SpawnEnemiesFromSpawners()
+	{
+		if (EnemySpawners.Length <= 0) return;
+		foreach (var spawner in EnemySpawners)
+		{
+			spawner.SpawnPreset();
+		}
 	}
 
 	public bool Plant(InventoryItem item)
@@ -179,7 +191,7 @@ public partial class Level : Node2D
 		
 		var tileCoords = _plotSelectorCoords;
 		Array<Vector2I> cellsToErase = [tileCoords];
-		GroundLayer.SetCellsTerrainConnect(cellsToErase, 0, -1);
+		_global.TileMapEditor?.SetTileRecord(cellsToErase, 0, -1, GroundLayer, _global.GetSceneUid(SceneFilePath), GroundLayer.Name);
 		return false;
 	}
 	
@@ -188,18 +200,17 @@ public partial class Level : Node2D
 	{
 		if (_plotSelectorNode != null && PlantLayer != null)
 		{
+			
 			Vector2 mouseLocal = GroundLayer.ToLocal(GetGlobalMousePosition());
 			_plotSelectorCoords = GroundLayer.LocalToMap(mouseLocal);
 			Vector2 snappedWorld = GroundLayer.ToGlobal(PlantLayer.MapToLocal(_plotSelectorCoords));
-			Vector2 screenPos = GetViewport().GetCanvasTransform() * snappedWorld;
-
-			_plotSelectorNode.GlobalPosition = screenPos;
+			_plotSelectorNode.GlobalPosition = snappedWorld;
 		}
 	}
 
 	private bool CheckSpawners()
 	{
-		foreach (var item in Spawners)
+		foreach (var item in PlayerSpawners)
 		{
 			if (item is null)
 			{
@@ -252,6 +263,12 @@ public partial class Level : Node2D
 					node.GetParent()?.QueueFree();
 				}
 			}
+
+			var recordError = _global.TileMapEditor?.ApplyRecord(_global.GetSceneUid(SceneFilePath), GroundLayer, GroundLayer.Name);
+			if (recordError != Error.Ok)
+			{
+				GD.PrintErr($"Error in applying record in level {Name}: {recordError}");
+			}
 			
 			var plantsData = (Array<Dictionary>)saveData[PlantsKey];
 			var children = PlantLayer?.GetChildren() ?? [];
@@ -289,6 +306,12 @@ public partial class Level : Node2D
 		{
 			return Error.ParseError;
 		}
+	}
+
+	public void Init()
+	{
+		LoadObjectsFromTileMapLayer(ObstacleLayer);
+		SpawnEnemiesFromSpawners();
 	}
 
 	private void LoadObjectsFromTileMapLayer(TileMapLayer tileMapLayer)
@@ -347,7 +370,7 @@ public partial class Level : Node2D
 		if (_global != null)
 		{
 			_global.CurrentLevel = this;
-			_global.CurrentLevelUid = ResourceUid.IdToText(ResourceLoader.GetResourceUid(SceneFilePath));
+			_global.CurrentLevelUid = _global.GetSceneUid(SceneFilePath);
 		}
 	}
 
@@ -360,8 +383,7 @@ public partial class Level : Node2D
 		}
 	
 		if (_plotSelectorNode != null && IsInstanceValid(_plotSelectorNode))
-		{
-			UiLayer?.UnregisterArea(this, _plotSelectorNode);
+		{ ;
 			_plotSelectorNode.QueueFree();
 			_plotSelectorNode = null;
 		}

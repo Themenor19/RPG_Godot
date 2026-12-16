@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://bibtx3p5das13"]
+
+[ext_resource type="Script" uid="uid://drbqfvnrw0p40" path="res://scripts/ui/menus/MainMenu.cs" id="1_oj1oe"]
+[ext_resource type="Gradient" uid="uid://cjm44tbscksea" path="res://assets/sky-gradient.tres" id="2_y4aia"]
+[ext_resource type="PackedScene" uid="uid://dnyoc6x7uu3dq" path="res://scenes/ui/buttons/menu_button.tscn" id="3_jk7nv"]
+[ext_resource type="PackedScene" uid="uid://3rvteyg57h8s" path="res://scenes/ui/buttons/button_base.tscn" id="4_dhmlp"]
+[ext_resource type="Texture2D" uid="uid://b1ax20r7m3qd3" path="res://assets/sprites/buttons/button1.png" id="5_ykpw6"]
+[ext_resource type="Texture2D" uid="uid://ciexd8thhbnpa" path="res://assets/sprites/buttons/button1_pressed.png" id="6_h4dpu"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pakj4"]
+gradient = ExtResource("2_y4aia")
+width = 640
+height = 360
+fill_from = Vector2(0.51282054, 0.8888889)
+fill_to = Vector2(0.4957265, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nmbxx"]
+texture = ExtResource("5_ykpw6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bl8wb"]
+texture = ExtResource("6_h4dpu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c8e1o"]
+texture = ExtResource("5_ykpw6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e7y46"]
+texture = ExtResource("6_h4dpu")
+
+[node name="MainMenu" type="Control" unique_id=950287627 node_paths=PackedStringArray("NewButton", "Load", "ExitButton", "Control", "MenuCamera")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oj1oe")
+NewButton = NodePath("ButtonManager/VBoxContainer/HBoxContainer/New")
+Load = NodePath("ButtonManager/VBoxContainer/HBoxContainer/Load")
+ExitButton = NodePath("ButtonManager/VBoxContainer/Exit")
+Control = NodePath("ButtonManager/VBoxContainer/Controls")
+ControlButtonScene = "uid://cf1juhnwuwx54"
+LoadMenuScene = "uid://boxmixupa53n5"
+StarterScene = "uid://cpn8qmhr8lpur"
+MainMenuScene = "uid://bibtx3p5das13"
+MenuCamera = NodePath("Camera2D")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1172909573]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_pakj4")
+
+[node name="ButtonManager" type="Control" parent="." unique_id=424490939]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ButtonManager" unique_id=1818008251]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -52.0
+offset_right = 32.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ButtonManager/VBoxContainer" unique_id=1155127123]
+layout_mode = 2
+
+[node name="New" parent="ButtonManager/VBoxContainer/HBoxContainer" unique_id=1947754797 instance=ExtResource("3_jk7nv")]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "New"
+
+[node name="Load" parent="ButtonManager/VBoxContainer/HBoxContainer" unique_id=2090887263 instance=ExtResource("4_dhmlp")]
+custom_minimum_size = Vector2(64, 32)
+custom_maximum_size = Vector2(63, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_nmbxx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_nmbxx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bl8wb")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_nmbxx")
+text = "Load
+"
+ButtonTexture = ExtResource("5_ykpw6")
+ButtonPressedTexture = ExtResource("6_h4dpu")
+
+[node name="Controls" parent="ButtonManager/VBoxContainer" unique_id=346014883 instance=ExtResource("4_dhmlp")]
+custom_minimum_size = Vector2(64, 32)
+custom_maximum_size = Vector2(63, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_c8e1o")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_c8e1o")
+theme_override_styles/hover = SubResource("StyleBoxTexture_e7y46")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_c8e1o")
+text = "Control
+"
+ButtonTexture = ExtResource("5_ykpw6")
+ButtonPressedTexture = ExtResource("6_h4dpu")
+
+[node name="Exit" parent="ButtonManager/VBoxContainer" unique_id=1420057549 instance=ExtResource("3_jk7nv")]
+custom_minimum_size = Vector2(64, 32)
+custom_maximum_size = Vector2(64, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Exit"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=190125315]
+position = Vector2(320, 180)

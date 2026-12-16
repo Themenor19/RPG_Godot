@@ -2,13 +2,18 @@ using System.Linq;
 using Godot;
 using Godot.Collections;
 using MagicFarmer.scripts.helper_classes.save_data;
+using RPG.scripts.globals;
 
 namespace MagicFarmer.scripts.globals;
 
 [GlobalClass]
 public partial class Map : Node2D
 {
-	private const string MapSavesFolder = "user://saves/save1/map_saves/";
+	private const string MapSavesFolderBase = $"map_saves/";
+	private string _savePath;
+	private string MapSavesFolder => $"{_savePath}/{MapSavesFolderBase}";
+	
+	private GlobalHandler _global;
 	public enum MapIds
 	{
 		None = 0,
@@ -23,6 +28,8 @@ public partial class Map : Node2D
 	public Array<SaverNode> SaverNodes = [];
 	public override void _Ready()
 	{
+		_global = GetTree().GetRoot().GetChildren().OfType<GlobalHandler>().FirstOrDefault();
+		_savePath = _global.SaveManager.SavePath;
 		DirAccess.MakeDirAbsolute(MapSavesFolder);
 	}
 

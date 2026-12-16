@@ -46,6 +46,7 @@ walls=""
 [gui]
 
 theme/custom="uid://bq4bml3sxrybm"
+theme/custom_font="uid://cybjowthwkn2o"
 
 [input]
 

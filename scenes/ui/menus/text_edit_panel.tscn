@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://gcg165nreqb4"]
+
+[ext_resource type="Texture2D" uid="uid://mr1cmwc7n636" path="res://assets/sprites/backgrounds/inventory/big_inventory_background.png" id="1_vaw32"]
+[ext_resource type="Script" uid="uid://1g8amppbpu80" path="res://scripts/ui/menus/TextEditPanel.cs" id="2_nuis1"]
+[ext_resource type="PackedScene" uid="uid://3rvteyg57h8s" path="res://scenes/ui/buttons/button_base.tscn" id="3_5lfpq"]
+[ext_resource type="Texture2D" uid="uid://cr0jfwfhktk0g" path="res://assets/sprites/buttons/x_button/base_button.png" id="4_svoq4"]
+[ext_resource type="Texture2D" uid="uid://blx63kjncwr6n" path="res://assets/sprites/buttons/x_button/base_pressed.png" id="5_8kaja"]
+[ext_resource type="PackedScene" uid="uid://dnyoc6x7uu3dq" path="res://scenes/ui/buttons/menu_button.tscn" id="6_1a3u6"]
+[ext_resource type="Texture2D" uid="uid://b1ax20r7m3qd3" path="res://assets/sprites/buttons/button1.png" id="7_hdcuc"]
+[ext_resource type="Texture2D" uid="uid://ciexd8thhbnpa" path="res://assets/sprites/buttons/button1_pressed.png" id="8_xx8ri"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vaw32"]
+texture = ExtResource("4_svoq4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nuis1"]
+texture = ExtResource("5_8kaja")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5lfpq"]
+texture = ExtResource("7_hdcuc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_svoq4"]
+texture = ExtResource("8_xx8ri")
+
+[node name="TextEditPanel" type="NinePatchRect" unique_id=735725108 node_paths=PackedStringArray("SaveButton", "ExitButton", "TextEdit")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 128.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vaw32")
+script = ExtResource("2_nuis1")
+SaveButton = NodePath("MarginContainer/VBoxContainer/SaveButton")
+ExitButton = NodePath("MarginContainer/VBoxContainer/Exit")
+TextEdit = NodePath("MarginContainer/VBoxContainer/TextEdit")
+metadata/_edit_vertical_guides_ = [324.0]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=122098840]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=948253085]
+layout_mode = 2
+
+[node name="Exit" parent="MarginContainer/VBoxContainer" unique_id=2090887263 instance=ExtResource("3_5lfpq")]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_vaw32")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vaw32")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nuis1")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_vaw32")
+ButtonTexture = ExtResource("4_svoq4")
+ButtonPressedTexture = ExtResource("5_8kaja")
+
+[node name="TextEdit" type="TextEdit" parent="MarginContainer/VBoxContainer" unique_id=421955692]
+custom_minimum_size = Vector2(112, 16)
+custom_maximum_size = Vector2(112, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 8
+
+[node name="SaveButton" parent="MarginContainer/VBoxContainer" unique_id=1947754797 instance=ExtResource("6_1a3u6")]
+custom_minimum_size = Vector2(32, 16)
+custom_maximum_size = Vector2(32, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_5lfpq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5lfpq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_svoq4")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_5lfpq")
+text = "Save"

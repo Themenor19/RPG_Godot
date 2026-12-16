@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://d0rdltk0d56b" path="res://scripts/building/decoration/Torch.cs" id="1_qanej"]
 [ext_resource type="Shader" uid="uid://38treggld0ht" path="res://assets/shaders/torch.gdshader" id="1_uio2h"]
-[ext_resource type="Texture2D" uid="uid://cebwy4n55lj8j" path="res://assets/sprites/terrain/building/torch.png" id="2_uio2h"]
 [ext_resource type="PackedScene" uid="uid://bu1xt0qpxrade" path="res://scenes/components/building_components/grid_snappable.tscn" id="3_o6kxx"]
+[ext_resource type="Texture2D" uid="uid://753bpqyaamnv" path="res://assets/sprites/terrain/building/torch-Sheet.png" id="3_qypim"]
 [ext_resource type="Texture2D" uid="uid://b7g1v7qwguri8" path="res://scenes/plants/flower_light_gradient.tres" id="5_o6kxx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8bhrv"]
@@ -11,6 +11,56 @@ shader = ExtResource("1_uio2h")
 shader_parameter/color_to_glow = Color(1, 1, 1, 1)
 shader_parameter/color_multiply = Color(1, 0.51483333, 0.29000002, 1)
 shader_parameter/threshold = 0.1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u40cg"]
+atlas = ExtResource("3_qypim")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u2ki"]
+atlas = ExtResource("3_qypim")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocpo4"]
+atlas = ExtResource("3_qypim")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lj8xy"]
+atlas = ExtResource("3_qypim")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nva0a"]
+atlas = ExtResource("3_qypim")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w06ql"]
+atlas = ExtResource("3_qypim")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pakj4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u40cg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1u2ki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ocpo4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lj8xy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nva0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w06ql")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fntx3"]
 
@@ -24,12 +74,14 @@ collision_mask = 0
 script = ExtResource("1_qanej")
 SnapNodeToGrid = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=488682472]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1929515173]
 texture_repeat = 2
 material = SubResource("ShaderMaterial_8bhrv")
-texture = ExtResource("2_uio2h")
+sprite_frames = SubResource("SpriteFrames_pakj4")
+autoplay = "default"
+frame_progress = 0.7686288
 
-[node name="PointLight2D" type="PointLight2D" parent="Sprite2D" unique_id=2059036462]
+[node name="PointLight2D" type="PointLight2D" parent="AnimatedSprite2D" unique_id=2059036462]
 color = Color(1, 0.31149995, 0.19, 1)
 texture = ExtResource("5_o6kxx")
 texture_scale = 2.0

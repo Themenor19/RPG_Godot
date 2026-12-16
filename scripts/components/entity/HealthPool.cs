@@ -15,7 +15,28 @@ public partial class HealthPool : Control
 	private GlobalHandler _global;
 
 	private int _baseHealth;
+	[Export]
+	public int BaseHealth
+	{
+		get => _baseHealth;
+		set
+		{
+			_baseHealth = value;
+			SetHealthBar(CurrentHealth, BaseHealth);
+		}
+	}
+
 	private int _currentHealth;
+	[Export]
+	public int CurrentHealth
+	{
+		get => _currentHealth;
+		set
+		{
+			_currentHealth = value;
+			SetHealthBar(CurrentHealth, BaseHealth);
+		}
+	}
 	
 	
 	// Called when the node enters the scene tree for the first time.
@@ -36,53 +57,53 @@ public partial class HealthPool : Control
 			_baseHealth = baseHealth;
 		}
 		_currentHealth = currentHealth;
-		EmitSignal(SignalName.HealthChanged, _currentHealth, _baseHealth);
+		EmitSignal(SignalName.HealthChanged, CurrentHealth, BaseHealth);
 	}
 
 	public void AddBaseHealth(int baseHealthAddition)
 	{
 		if (baseHealthAddition >= 0)
 		{
-			_currentHealth += baseHealthAddition;
+			CurrentHealth += baseHealthAddition;
 		}
-		_baseHealth += baseHealthAddition;
-		if (_baseHealth < 0)
+		BaseHealth += baseHealthAddition;
+		if (BaseHealth < 0)
 		{
-			_baseHealth = 0;
+			BaseHealth = 0;
 			CallDeferred(nameof(EmitDead));
 		}
-		if (_currentHealth > _baseHealth)
+		if (CurrentHealth > BaseHealth)
 		{
-			_currentHealth = _baseHealth;
+			CurrentHealth = BaseHealth;
 		}
 
-		SetHealthBar(_currentHealth, _baseHealth);
+		SetHealthBar(CurrentHealth, BaseHealth);
 	}
 
 	public void AddCurrentHealth(int currentHealth)
 	{
-		if (currentHealth < 0 && _currentHealth <= 0) return;
-		_currentHealth += currentHealth;
-		if (_currentHealth > _baseHealth)
+		if (currentHealth < 0 && CurrentHealth <= 0) return;
+		CurrentHealth += currentHealth;
+		if (CurrentHealth > BaseHealth)
 		{
-			_currentHealth = _baseHealth;
+			CurrentHealth = BaseHealth;
 		}
 
-		if (_currentHealth <= 0)
+		if (CurrentHealth <= 0)
 		{
-			_currentHealth = 0;
+			CurrentHealth = 0;
 			CallDeferred(nameof(EmitDead));
 		}
-		SetHealthBar(_currentHealth, _baseHealth);
+		SetHealthBar(CurrentHealth, BaseHealth);
 	}
 	
 	public int GetBaseHealth()
 	{
-		return _baseHealth;
+		return BaseHealth;
 	}
 	public int GetCurrentHealth()
 	{
-		return _currentHealth;
+		return CurrentHealth;
 	}
 	
 	public void EmitDead()

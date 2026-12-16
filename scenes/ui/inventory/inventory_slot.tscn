@@ -21,7 +21,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ep2tk"]
 
-[node name="Inventory_Slot" type="Control" unique_id=323164390]
+[node name="Inventory_Slot" type="Control" unique_id=323164390 node_paths=PackedStringArray("DetailsPanel", "ItemName", "ItemType", "ItemEffect")]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 3
 anchors_preset = 0
@@ -31,6 +31,10 @@ script = ExtResource("1_wle7a")
 _emptyTexture = ExtResource("2_lejsy")
 _fullTexture = ExtResource("2_y1k2y")
 _mousedOverTexture = ExtResource("4_i5rf5")
+DetailsPanel = NodePath("DetailsPanel")
+ItemName = NodePath("DetailsPanel/Margins/VBoxContainer/ItemName")
+ItemType = NodePath("DetailsPanel/Margins/VBoxContainer/ItemType")
+ItemEffect = NodePath("DetailsPanel/Margins/VBoxContainer/ItemEffect")
 
 [node name="ItemPanel" type="TextureRect" parent="." unique_id=1049933986]
 layout_mode = 1
@@ -94,16 +98,13 @@ metadata/_edit_group_ = true
 [node name="DetailsPanel" type="NinePatchRect" parent="." unique_id=899506213]
 visible = false
 z_index = 10
+custom_maximum_size = Vector2(128, 48)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -48.0
-offset_top = -24.0
-offset_right = 48.0
-offset_bottom = 24.0
+anchors_preset = -1
+anchor_left = -1.0
+anchor_top = -0.25
+anchor_right = 3.0
+anchor_bottom = 1.25
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_diivx")
@@ -111,50 +112,58 @@ patch_margin_left = 3
 patch_margin_top = 3
 patch_margin_right = 3
 patch_margin_bottom = 3
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[node name="Margins" type="TextureRect" parent="DetailsPanel" unique_id=221096744]
+[node name="Margins" type="MarginContainer" parent="DetailsPanel" unique_id=1587452964]
+custom_minimum_size = Vector2(128, 48)
+custom_maximum_size = Vector2(128, 48)
+clip_contents = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -46.0
-offset_top = -22.0
-offset_right = 46.0
-offset_bottom = 22.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
 
-[node name="ItemName" type="Label" parent="DetailsPanel/Margins" unique_id=1452502285]
-layout_mode = 1
-offset_right = 61.0
-offset_bottom = 13.0
-theme_override_font_sizes/font_size = 12
+[node name="VBoxContainer" type="VBoxContainer" parent="DetailsPanel/Margins" unique_id=61464310]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ItemName" type="Label" parent="DetailsPanel/Margins/VBoxContainer" unique_id=1452502285]
+custom_minimum_size = Vector2(112, 8)
+custom_maximum_size = Vector2(128, 8)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 8
 text = "Name:"
+text_overrun_behavior = 3
 
-[node name="ItemType" type="Label" parent="DetailsPanel/Margins" unique_id=935684671]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -6.5
-offset_right = 62.0
-offset_bottom = 6.5
-grow_vertical = 2
-theme_override_font_sizes/font_size = 12
+[node name="ItemType" type="Label" parent="DetailsPanel/Margins/VBoxContainer" unique_id=935684671]
+custom_minimum_size = Vector2(112, 8)
+custom_maximum_size = Vector2(128, 8)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 8
 text = "Type:"
+clip_text = true
+text_overrun_behavior = 3
 
-[node name="ItemEffect" type="Label" parent="DetailsPanel/Margins" unique_id=1803742182]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -13.0
-offset_right = 81.0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 12
+[node name="ItemEffect" type="Label" parent="DetailsPanel/Margins/VBoxContainer" unique_id=1803742182]
+custom_minimum_size = Vector2(112, 8)
+custom_maximum_size = Vector2(128, 8)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 8
 text = "Effect:"
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="UsagePanel" type="NinePatchRect" parent="." unique_id=1093839120]
 visible = false

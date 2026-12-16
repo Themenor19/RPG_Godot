@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dwwao3og5u8w3"]
+
+[ext_resource type="Script" uid="uid://b15cja2baqmnv" path="res://scripts/ui/buttons/SaveInfoButton.cs" id="1_2dfkc"]
+[ext_resource type="Texture2D" uid="uid://bvfc5hpjb2e5s" path="res://assets/sprites/buttons/saveInfo/saveInfo.png" id="1_b5s3y"]
+[ext_resource type="Texture2D" uid="uid://cuxmqyk6bdqvg" path="res://assets/sprites/buttons/saveInfo/saveInfo_pressed.png" id="2_nrrhh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b5s3y"]
+texture = ExtResource("1_b5s3y")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nrrhh"]
+texture = ExtResource("2_nrrhh")
+
+[node name="SaveInfoButton" type="Button" unique_id=1776723695]
+custom_minimum_size = Vector2(128, 32)
+theme_override_styles/normal = SubResource("StyleBoxTexture_b5s3y")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_b5s3y")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nrrhh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_b5s3y")
+text = "Save 1"
+script = ExtResource("1_2dfkc")
+SaveName = "Save 1"
+ButtonTexture = ExtResource("1_b5s3y")
+ButtonPressedTexture = ExtResource("2_nrrhh")

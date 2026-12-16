@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://boxmixupa53n5"]
+
+[ext_resource type="Script" uid="uid://ctwbfg2lpym3u" path="res://scripts/ui/menus/LoadMenu.cs" id="1_ca8dt"]
+[ext_resource type="Gradient" uid="uid://cjm44tbscksea" path="res://assets/sky-gradient.tres" id="2_kn46g"]
+[ext_resource type="PackedScene" uid="uid://3rvteyg57h8s" path="res://scenes/ui/buttons/button_base.tscn" id="3_5a2lo"]
+[ext_resource type="Texture2D" uid="uid://cr0jfwfhktk0g" path="res://assets/sprites/buttons/x_button/base_button.png" id="4_65d7x"]
+[ext_resource type="Texture2D" uid="uid://blx63kjncwr6n" path="res://assets/sprites/buttons/x_button/base_pressed.png" id="5_4f5wb"]
+[ext_resource type="Texture2D" uid="uid://mr1cmwc7n636" path="res://assets/sprites/backgrounds/inventory/big_inventory_background.png" id="6_7daep"]
+[ext_resource type="PackedScene" uid="uid://dwwao3og5u8w3" path="res://scenes/ui/buttons/save_info_button.tscn" id="7_o10c5"]
+[ext_resource type="Texture2D" uid="uid://bvfc5hpjb2e5s" path="res://assets/sprites/buttons/saveInfo/saveInfo.png" id="8_ucw50"]
+[ext_resource type="Texture2D" uid="uid://cuxmqyk6bdqvg" path="res://assets/sprites/buttons/saveInfo/saveInfo_pressed.png" id="9_ycusn"]
+[ext_resource type="PackedScene" uid="uid://dnyoc6x7uu3dq" path="res://scenes/ui/buttons/menu_button.tscn" id="10_70h71"]
+[ext_resource type="Texture2D" uid="uid://b1ax20r7m3qd3" path="res://assets/sprites/buttons/button1.png" id="11_65d7x"]
+[ext_resource type="PackedScene" uid="uid://m4yifo8lm3ao" path="res://scenes/ui/menus/confirmation_panel.tscn" id="11_kn46g"]
+[ext_resource type="Texture2D" uid="uid://ciexd8thhbnpa" path="res://assets/sprites/buttons/button1_pressed.png" id="12_4f5wb"]
+[ext_resource type="PackedScene" uid="uid://gcg165nreqb4" path="res://scenes/ui/menus/text_edit_panel.tscn" id="14_4f5wb"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bybqv"]
+gradient = ExtResource("2_kn46g")
+width = 640
+height = 360
+fill_from = Vector2(0.51282054, 0.8888889)
+fill_to = Vector2(0.4957265, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4f5wb"]
+texture = ExtResource("4_65d7x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7daep"]
+texture = ExtResource("5_4f5wb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o10c5"]
+texture = ExtResource("8_ucw50")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ucw50"]
+texture = ExtResource("9_ycusn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycusn"]
+texture = ExtResource("8_ucw50")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_70h71"]
+texture = ExtResource("9_ycusn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rvihp"]
+texture = ExtResource("8_ucw50")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vw2fy"]
+texture = ExtResource("9_ycusn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bnqrs"]
+texture = ExtResource("8_ucw50")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k3ygj"]
+texture = ExtResource("9_ycusn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1g6r"]
+texture = ExtResource("8_ucw50")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n2uuo"]
+texture = ExtResource("9_ycusn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hesaf"]
+texture = ExtResource("11_65d7x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_afh0k"]
+texture = ExtResource("12_4f5wb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3r1sw"]
+texture = ExtResource("11_65d7x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ve2li"]
+texture = ExtResource("12_4f5wb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u2tp6"]
+texture = ExtResource("11_65d7x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_se3de"]
+texture = ExtResource("12_4f5wb")
+
+[node name="LoadMenu" type="Control" unique_id=847532495 node_paths=PackedStringArray("SavesContainer", "ConfirmationPanel", "RenamePanel", "ActionButtonContainer", "LoadButton", "EditButton", "DeleteButton", "ExitButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ca8dt")
+SaveInfoButton = "uid://dwwao3og5u8w3"
+SavesContainer = NodePath("OptionContainer/SelectionContainer/TextureRect/ScrollContainer/CenterContainer/GridContainer")
+ConfirmationPanel = NodePath("ConfirmationPanel")
+RenamePanel = NodePath("RenamePanel")
+ActionButtonContainer = NodePath("OptionContainer/ActionButtonContainer")
+LoadButton = NodePath("OptionContainer/ActionButtonContainer/LoadButton")
+EditButton = NodePath("OptionContainer/ActionButtonContainer/EditButton")
+DeleteButton = NodePath("OptionContainer/ActionButtonContainer/DeleteButton")
+ExitButton = NodePath("Background/ExitButton")
+
+[node name="Background" type="TextureRect" parent="." unique_id=385227980]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_bybqv")
+
+[node name="ExitButton" parent="Background" unique_id=2090887263 instance=ExtResource("3_5a2lo")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -222.0
+offset_top = 68.0
+offset_right = -190.0
+offset_bottom = 100.0
+grow_horizontal = 0
+grow_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_4f5wb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4f5wb")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7daep")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_4f5wb")
+ButtonTexture = ExtResource("4_65d7x")
+ButtonPressedTexture = ExtResource("5_4f5wb")
+
+[node name="OptionContainer" type="VBoxContainer" parent="." unique_id=39527635]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -82.0
+offset_right = 100.0
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SelectionContainer" type="TextureRect" parent="OptionContainer" unique_id=2506623]
+layout_mode = 2
+texture = ExtResource("6_7daep")
+
+[node name="TextureRect" type="TextureRect" parent="OptionContainer/SelectionContainer" unique_id=875530886]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -56.0
+offset_right = 88.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="OptionContainer/SelectionContainer/TextureRect" unique_id=260600642]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="OptionContainer/SelectionContainer/TextureRect/ScrollContainer" unique_id=660829151]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="GridContainer" type="GridContainer" parent="OptionContainer/SelectionContainer/TextureRect/ScrollContainer/CenterContainer" unique_id=2114660043]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+
+[node name="SaveInfoButton" parent="OptionContainer/SelectionContainer/TextureRect/ScrollContainer/CenterContainer/GridContainer" unique_id=1776723695 instance=ExtResource("7_o10c5")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_o10c5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o10c5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ucw50")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_o10c5")
+
+[node name="SaveInfoButton2" parent="OptionContainer/SelectionContainer/TextureRect/ScrollContainer/CenterContainer/GridContainer" unique_id=1954547297 instance=ExtResource("7_o10c5")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_ycusn")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ycusn")
+theme_override_styles/hover = SubResource("StyleBoxTexture_70h71")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_ycusn")
+
+[node name="SaveInfoButton3" parent="OptionContainer/SelectionContainer/TextureRect/ScrollContainer/CenterContainer/GridContainer" unique_id=475108241 instance=ExtResource("7_o10c5")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_rvihp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rvihp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vw2fy")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_rvihp")
+
+[node name="SaveInfoButton4" parent="OptionContainer/SelectionContainer/TextureRect/ScrollContainer/CenterContainer/GridContainer" unique_id=12774903 instance=ExtResource("7_o10c5")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_bnqrs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bnqrs")
+theme_override_styles/hover = SubResource("StyleBoxTexture_k3ygj")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_bnqrs")
+
+[node name="SaveInfoButton5" parent="OptionContainer/SelectionContainer/TextureRect/ScrollContainer/CenterContainer/GridContainer" unique_id=105148773 instance=ExtResource("7_o10c5")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_t1g6r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_t1g6r")
+theme_override_styles/hover = SubResource("StyleBoxTexture_n2uuo")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_t1g6r")
+
+[node name="ActionButtonContainer" type="HBoxContainer" parent="OptionContainer" unique_id=2118902128]
+layout_mode = 2
+
+[node name="LoadButton" parent="OptionContainer/ActionButtonContainer" unique_id=1947754797 instance=ExtResource("10_70h71")]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_hesaf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hesaf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_afh0k")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_hesaf")
+text = "Load"
+
+[node name="EditButton" parent="OptionContainer/ActionButtonContainer" unique_id=1529578324 instance=ExtResource("10_70h71")]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_styles/normal = SubResource("StyleBoxTexture_3r1sw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3r1sw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ve2li")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_3r1sw")
+text = "Edit"
+
+[node name="DeleteButton" parent="OptionContainer/ActionButtonContainer" unique_id=1448732033 instance=ExtResource("10_70h71")]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_u2tp6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u2tp6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_se3de")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_u2tp6")
+text = "Delete"
+
+[node name="ConfirmationPanel" parent="." unique_id=2140536780 instance=ExtResource("11_kn46g")]
+layout_mode = 1
+offset_left = -64.0
+offset_top = -32.0
+offset_right = 64.0
+offset_bottom = 32.0
+
+[node name="RenamePanel" parent="." unique_id=735725108 instance=ExtResource("14_4f5wb")]
+layout_mode = 1
+offset_left = -64.0
+offset_top = -32.0
+offset_right = 64.0
+offset_bottom = 32.0
