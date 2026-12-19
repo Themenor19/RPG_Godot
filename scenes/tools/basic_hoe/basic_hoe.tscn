@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://wn3fxeiir8n5"]
 
-[ext_resource type="Texture2D" uid="uid://dq1eq6sttxmjc" path="res://assets/sprites/items/hoe.png" id="1_kk0e1"]
+[ext_resource type="Texture2D" uid="uid://dq1eq6sttxmjc" path="res://assets/sprites/items/hoe.png" id="1_tmvgk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_boq4n"]
-atlas = ExtResource("1_kk0e1")
+atlas = ExtResource("1_tmvgk")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vw2oa"]
@@ -12,7 +12,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_boq4n")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]

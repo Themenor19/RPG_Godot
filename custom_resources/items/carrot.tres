@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_gyuk6")
-Id = 5
+Id = 8
 Name = "Carrot"
 Effect = 1
 Icon = ExtResource("1_13we7")

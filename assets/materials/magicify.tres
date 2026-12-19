@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b42eoaf856ot6"]
+
+[ext_resource type="Shader" uid="uid://bjbnyghdpicit" path="res://assets/shaders/magicify.gdshader" id="1_5ijr0"]
+
+[resource]
+shader = ExtResource("1_5ijr0")
+shader_parameter/magicify_color = Color(0.1804, 0.8235, 1, 0.651)

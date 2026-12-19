@@ -17,14 +17,11 @@ public partial class InventoryItem : Resource
 	[Export]
 	public int Id
 	{
-		get
-		{
-			if (_id == 0 && Engine.IsEditorHint())
-				Callable.From(AssignNextId).CallDeferred();
-			return _id;
-		}
+		get => _id;
 		set => _id = value;
 	}
+	[ExportToolButton("Generate Next Id", Icon = "Reload")]
+	private Callable GenerateNextId => Callable.From(AssignNextId);
 	
 	[Export] public int Value;
 	[Export] public string Name = "";
@@ -54,7 +51,7 @@ public partial class InventoryItem : Resource
 	}
 
 	//Either the spell scene or flower scene
-	[Export] public PackedScene ItemScene;
+	[Export(PropertyHint.File, "*.tscn")] public string ItemUid;
 	
 	[Export] public Texture2D Icon;
 	[Export] public ToolTypes ToolType { get; set; } = ToolTypes.Default;
@@ -62,9 +59,25 @@ public partial class InventoryItem : Resource
 	[Export] public int Damage {get; set;}
 	[Export] public string Description { get; set; }
 
+	private PackedScene _itemScene;
+	public PackedScene ItemScene
+	{
+		get
+		{
+			if (_itemScene == null && !string.IsNullOrEmpty(ItemUid))
+			{
+				_itemScene = GD.Load<PackedScene>(ItemUid);
+			}
+			return _itemScene;
+		}
+		private set => _itemScene = value;
+	}
+
 	// 1. Keep the constructor completely empty. No logic runs here during asset loading!
 	public InventoryItem()
 	{
+		if (string.IsNullOrEmpty(ItemUid)) return;
+		ItemScene = GD.Load<PackedScene>(ItemUid);
 	}
 
 	private void AssignNextId()
@@ -134,7 +147,7 @@ public partial class InventoryItem : Resource
 		  }
 	   }
 
-	   if (propertyName == PropertyName.ItemScene)
+	   if (propertyName == PropertyName.ItemUid)
 	   {
 		  if (Type is not ItemTypes.Spell and not ItemTypes.Seed)
 		  {
