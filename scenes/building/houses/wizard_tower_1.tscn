@@ -1,15 +1,57 @@
 [gd_scene format=3 uid="uid://b2quson7x5ola"]
 
 [ext_resource type="Texture2D" uid="uid://dnr4wfm0xwyt2" path="res://assets/sprites/terrain/building/persistent_buildings/houses/tower_1.png" id="1_iq3pp"]
+[ext_resource type="Texture2D" uid="uid://cn48adk2f2mmo" path="res://assets/sprites/terrain/building/persistent_buildings/houses/tower_1_top.png" id="1_wi3gu"]
+[ext_resource type="Texture2D" uid="uid://dhml2jpmx1hpv" path="res://assets/sprites/terrain/building/persistent_buildings/houses/tower_1_middle.png" id="2_il3bo"]
+[ext_resource type="Texture2D" uid="uid://cuxfae7xl2ha0" path="res://assets/sprites/terrain/building/persistent_buildings/houses/tower_1_bottom.png" id="3_lyj8b"]
+[ext_resource type="PackedScene" uid="uid://c0hbal2y7abk6" path="res://scenes/components/building/see_behind.tscn" id="5_lyj8b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iq3pp"]
-size = Vector2(52, 58)
+size = Vector2(60, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pakj4"]
+size = Vector2(54, 128)
 
 [node name="WizardTower1" type="StaticBody2D" unique_id=142531436]
+y_sort_enabled = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=679814312]
+[node name="SpriteChunks" type="Node2D" parent="." unique_id=846244542]
+y_sort_enabled = true
+position = Vector2(0, 79)
+
+[node name="Top" type="Sprite2D" parent="SpriteChunks" unique_id=679814312]
+visible = false
+position = Vector2(0, -64)
+texture = ExtResource("1_wi3gu")
+
+[node name="Middle" type="Sprite2D" parent="SpriteChunks" unique_id=1513670919]
+visible = false
+texture = ExtResource("2_il3bo")
+
+[node name="Bottom" type="Sprite2D" parent="SpriteChunks" unique_id=1856973435]
+visible = false
+position = Vector2(0, 64)
+texture = ExtResource("3_lyj8b")
+
+[node name="Sprite2D" type="Sprite2D" parent="SpriteChunks" unique_id=1629969224]
+position = Vector2(0, -63)
 texture = ExtResource("1_iq3pp")
+offset = Vector2(0, -64)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1806929779]
-position = Vector2(0, 38)
+z_index = 1
+position = Vector2(0, 10)
 shape = SubResource("RectangleShape2D_iq3pp")
+
+[node name="SeeBehind" parent="." unique_id=1130033680 node_paths=PackedStringArray("Node", "Area") instance=ExtResource("5_lyj8b")]
+z_index = 1
+Node = NodePath("..")
+Area = NodePath("Area2D")
+TargetAlpha = 0.75
+
+[node name="Area2D" type="Area2D" parent="SeeBehind" unique_id=320663903]
+collision_layer = 33
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeBehind/Area2D" unique_id=2012014478]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_pakj4")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c0hbal2y7abk6"]
+
+[ext_resource type="Script" uid="uid://c0jl8dc6qtj88" path="res://scripts/components/building/SeeBehind.cs" id="1_2csoq"]
+
+[node name="SeeBehind" type="Node2D" unique_id=1130033680]
+script = ExtResource("1_2csoq")

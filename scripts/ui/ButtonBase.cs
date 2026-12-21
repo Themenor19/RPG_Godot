@@ -16,7 +16,7 @@ public partial class ButtonBase : Button
 		set
 		{
 			_buttonTexture = value;
-			SetButtonTexture();
+			SetButtonTexture(_buttonTexture, _buttonPressedTexture);
 		}
 	}
 
@@ -27,16 +27,16 @@ public partial class ButtonBase : Button
 		set
 		{
 			_buttonPressedTexture = value;
-			SetButtonTexture();
+			SetButtonTexture(_buttonTexture, _buttonPressedTexture);
 		}
 	}
-	private void SetButtonTexture()
+	private void SetButtonTexture(Texture2D textureNormal, Texture2D texturePressed)
 	{
-		StyleBox styleBoxPressed = IsInstanceValid(ButtonPressedTexture) 
-			? new StyleBoxTexture { Texture = ButtonPressedTexture } 
+		StyleBox styleBoxPressed = IsInstanceValid(texturePressed) 
+			? new StyleBoxTexture { Texture = texturePressed } 
 			: new StyleBoxEmpty();
-		StyleBox styleBox = IsInstanceValid(ButtonTexture)
-			? new StyleBoxTexture { Texture = ButtonTexture }
+		StyleBox styleBox = IsInstanceValid(textureNormal)
+			? new StyleBoxTexture { Texture = textureNormal }
 			: new StyleBoxEmpty();
 		
 		AddThemeStyleboxOverride("normal", styleBox);
@@ -46,5 +46,10 @@ public partial class ButtonBase : Button
 
 		GD.Print(styleBox);
 		GD.Print(this.GetThemeStylebox("normal"));
+	}
+
+	public void SetSelected(bool selected)
+	{
+		SetButtonTexture(selected? ButtonPressedTexture : ButtonTexture, _buttonPressedTexture);
 	}
 }

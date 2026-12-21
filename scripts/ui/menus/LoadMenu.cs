@@ -28,6 +28,7 @@ public partial class LoadMenu : Control
 	private GlobalHandler _global;
 
 	private string _saveSelected;
+	private SaveInfoButton _saveInfoButtonSelected;
 	private bool _editing;
 
 	public override void _Ready()
@@ -37,9 +38,7 @@ public partial class LoadMenu : Control
 
 	private void ReloadSaves()
 	{
-		ConfirmationPanel.Visible = false;
-		ActionButtonContainer.Visible = false;
-		RenamePanel.Visible = false;
+		ResetMenuUi();
 		
 		GridContainerManagement.ClearGrid(SavesContainer);
 		_global = GetNode<GlobalHandler>("/root/GlobalHandler");
@@ -69,16 +68,42 @@ public partial class LoadMenu : Control
 			Console.WriteLine(e);
 		}
 	}
+
+	private void ResetMenuUi()
+	{
+		ConfirmationPanel.Visible = false;
+		ActionButtonContainer.Visible = false;
+		RenamePanel.Visible = false;
+		_saveSelected = "";
+		_saveInfoButtonSelected?.SetSelected(false);
+		_saveInfoButtonSelected = null;
+	}
 	
 	private void _on_exit_pressed()
 	{
 		_global.PopLevelAndMove(transition: false, usePosition: false);
 	}
 
-	private void _save_button_pressed(string saveName)
+	private void _save_button_pressed(string saveName, SaveInfoButton saveInfoButton)
 	{
-		ActionButtonContainer.Visible = true;
-		_saveSelected = saveName;
+		try
+		{
+			if (saveName == _saveSelected)
+			{
+				ResetMenuUi();
+				return;
+			}
+			ActionButtonContainer.Visible = true;
+			_saveSelected = saveName;
+			_saveInfoButtonSelected?.SetSelected(false);
+			_saveInfoButtonSelected = saveInfoButton;
+			_saveInfoButtonSelected?.SetSelected(true);
+		}
+		catch (Exception e)
+		{
+			Console.WriteLine(e);
+			ResetMenuUi();
+		}
 	}
 
 	private void _on_edit_button_pressed()
@@ -86,6 +111,7 @@ public partial class LoadMenu : Control
 		if (_editing) return;
 		_editing = true;
 		RenamePanel.Visible = true;
+		RenamePanel.TextEdit.Text = _saveSelected;
 		RenamePanel.SavePressed += _on_rename_save_button_pressed;
 		RenamePanel.ExitPressed += _on_rename_exit_button_pressed;
 	}
