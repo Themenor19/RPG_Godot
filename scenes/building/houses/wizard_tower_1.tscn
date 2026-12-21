@@ -40,7 +40,7 @@ offset = Vector2(0, -64)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1806929779]
 z_index = 1
-position = Vector2(0, 10)
+position = Vector2(0, 27)
 shape = SubResource("RectangleShape2D_iq3pp")
 
 [node name="SeeBehind" parent="." unique_id=1130033680 node_paths=PackedStringArray("Node", "Area") instance=ExtResource("5_lyj8b")]
@@ -53,5 +53,5 @@ TargetAlpha = 0.75
 collision_layer = 33
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SeeBehind/Area2D" unique_id=2012014478]
-position = Vector2(0, -64)
+position = Vector2(0, -48)
 shape = SubResource("RectangleShape2D_pakj4")

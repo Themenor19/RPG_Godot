@@ -20,14 +20,14 @@ public partial class SeeBehind : Node2D
 		if (body is not Player) return;
 		var tween = Node.CreateTween();
 		
-		tween.TweenProperty(Node, "modulate", new Color(Node.Modulate, TargetAlpha), 0.5f);
+		tween.TweenProperty(Node, "modulate", new Color(Node.Modulate, TargetAlpha), 0.25f);
 	}
 
 	private void _on_Area2D_body_exited(Node2D body)
 	{
 		if (body is not Player) return;
 		var tween = Node.CreateTween();
-		tween.TweenProperty(Node, "modulate", new Color(Node.Modulate, _startingAlpha), 0.5f);
+		tween.TweenProperty(Node, "modulate", new Color(Node.Modulate, _startingAlpha), 0.25f);
 	}
 	
 	public override void _EnterTree()
