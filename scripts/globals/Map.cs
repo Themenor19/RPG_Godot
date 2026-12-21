@@ -1,10 +1,22 @@
+using System.IO;
 using System.Linq;
 using Godot;
 using Godot.Collections;
 using MagicFarmer.scripts.helper_classes.save_data;
 using RPG.scripts.globals;
+using FileAccess = Godot.FileAccess;
 
 namespace MagicFarmer.scripts.globals;
+
+public enum MapIds
+{
+	None = 0,
+	TestLevel1 = 1,
+	TestLevel2 = 2,
+	TestLevel3 = 3,
+	DungeonTest1 = 4,
+	DungeonMain1 = 5
+}
 
 [GlobalClass]
 public partial class Map : Node2D
@@ -14,15 +26,7 @@ public partial class Map : Node2D
 	private string MapSavesFolder => $"{_savePath}/{MapSavesFolderBase}";
 	
 	private GlobalHandler _global;
-	public enum MapIds
-	{
-		None = 0,
-		TestLevel1 = 1,
-		TestLevel2 = 2,
-		TestLevel3 = 3,
-		DungeonTest1 = 4,
-		DungeonMain1 = 5
-	}
+
 	
 	[Export] public MapIds MapId = MapIds.None;
 	public Array<SaverNode> SaverNodes = [];
@@ -33,9 +37,9 @@ public partial class Map : Node2D
 		DirAccess.MakeDirAbsolute(MapSavesFolder);
 	}
 
-	public string GetMapSaveFilePath()
+	static public string GetMapSaveFilePath(string mapSavesFolder, MapIds mapId)
 	{
-		return $"{MapSavesFolder}map_save_{MapId}.res";
+		return $"{mapSavesFolder}map_save_{mapId}.res";
 	}
 	
 	public void RegisterSaverNode(SaverNode saverNode)
@@ -68,18 +72,18 @@ public partial class Map : Node2D
 			[MapId.ToString()] = objects
 		};
 		
-		newSave.Save(GetMapSaveFilePath());
+		newSave.Save(GetMapSaveFilePath(MapSavesFolder, MapId));
 	}
 
 	public bool LoadMapData()
 	{
-		if (!FileAccess.FileExists(GetMapSaveFilePath()))
+		if (!FileAccess.FileExists(GetMapSaveFilePath(MapSavesFolder, MapId)))
 		{
 			return false;
 		}
 
 		var loadedSave = new MapSaveData();
-		loadedSave.Load(GetMapSaveFilePath());
+		loadedSave.Load(GetMapSaveFilePath(MapSavesFolder, MapId));
 		var objects = (Array<Dictionary>)loadedSave.Map[MapId.ToString()];
 		foreach (var data in objects)
 		{
@@ -101,5 +105,12 @@ public partial class Map : Node2D
 			}
 		}
 		return true;
+	}
+
+	static public void DeleteMap(string mapSavePath, MapIds mapId)
+	{
+		var path = GetMapSaveFilePath($"{mapSavePath}/{MapSavesFolderBase}", mapId);
+		var pathGlobalized = ProjectSettings.GlobalizePath(path); 
+		File.Delete(pathGlobalized);
 	}
 }

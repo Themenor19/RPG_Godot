@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cjxvmtffkhgss"]
+
+[ext_resource type="Texture2D" uid="uid://dp2nx4rci0vt7" path="res://assets/sprites/terrain/building/persistent_buildings/buttons/basic_button/animations-Sheet.png" id="1_yryw5"]
+[ext_resource type="Script" uid="uid://cpo6hr0aykklb" path="res://scripts/building/interactables/InteractableBuilding.cs" id="2_0siwh"]
+[ext_resource type="PackedScene" uid="uid://bg8jocm8yutsc" path="res://scenes/components/interaction/interaction_area/interaction_area.tscn" id="3_8kthp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pakj4"]
+radius = 28.01785
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yryw5"]
+atlas = ExtResource("1_yryw5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0siwh"]
+atlas = ExtResource("1_yryw5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kthp"]
+atlas = ExtResource("1_yryw5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7vpa"]
+atlas = ExtResource("1_yryw5")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fyvb2"]
+atlas = ExtResource("1_yryw5")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8stkq"]
+atlas = ExtResource("1_yryw5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sxlej"]
+animations = [{
+"frames": [{
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_yryw5")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_0siwh")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_8kthp")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_u7vpa")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_fyvb2")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_8stkq")
+}],
+"loop": 0,
+"name": &"interact",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pakj4"]
+size = Vector2(36, 11)
+
+[node name="WorldButton" type="StaticBody2D" unique_id=1640776673 node_paths=PackedStringArray("Sprite", "InteractionArea", "InteractableActions")]
+y_sort_enabled = true
+collision_layer = 32
+script = ExtResource("2_0siwh")
+Sprite = NodePath("AnimatedSprite2D")
+InteractionArea = NodePath("InteractionArea")
+InteractableActions = []
+SnapNodeToGrid = true
+
+[node name="InteractionArea" parent="." unique_id=1979363367 instance=ExtResource("3_8kthp")]
+ActionName = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1437070656]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_pakj4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1010113269]
+y_sort_enabled = true
+sprite_frames = SubResource("SpriteFrames_sxlej")
+animation = &"interact"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=748255484]
+position = Vector2(0, 12.5)
+shape = SubResource("RectangleShape2D_pakj4")

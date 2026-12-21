@@ -12,7 +12,7 @@ namespace MagicFarmer.scripts;
 
 public partial class Level : Node2D
 {
-	private const string NameKey = "Name";
+	public const string NameKey = "Name";
 	private const string PlantsKey = "Plants";
 		
 	[Export]

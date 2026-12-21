@@ -1,10 +1,11 @@
 using Godot;
 using Godot.Collections;
+using RPG.scripts.globals;
 
 namespace RPG.scripts.building;
 
 [Tool]
-public abstract partial class Building : StaticBody2D
+public abstract partial class Building : Node2D
 {
 	private bool _snapNodeToGrid;
 
@@ -57,7 +58,7 @@ public abstract partial class Building : StaticBody2D
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
-	{
+	{ 
 		SetNotifyTransform(true);
 		if (!Engine.IsEditorHint())
 		{

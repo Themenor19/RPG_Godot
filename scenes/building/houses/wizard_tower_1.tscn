@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b2quson7x5ola"]
+
+[ext_resource type="Texture2D" uid="uid://dnr4wfm0xwyt2" path="res://assets/sprites/terrain/building/persistent_buildings/houses/tower_1.png" id="1_iq3pp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iq3pp"]
+size = Vector2(52, 58)
+
+[node name="WizardTower1" type="StaticBody2D" unique_id=142531436]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=679814312]
+texture = ExtResource("1_iq3pp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1806929779]
+position = Vector2(0, 38)
+shape = SubResource("RectangleShape2D_iq3pp")
