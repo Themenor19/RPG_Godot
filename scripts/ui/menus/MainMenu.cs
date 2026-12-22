@@ -1,5 +1,6 @@
 using System.Linq;
 using Godot;
+using MagicFarmer.scripts.ui.menus;
 using RPG.scripts.globals;
 
 namespace RPG.scripts.ui;
@@ -16,11 +17,13 @@ public partial class MainMenu : Control
 	[Export] public string StarterScene;
 	[Export] public string MainMenuScene;
 	[Export] public Camera2D MenuCamera;
+	[Export] public TextEditPanel NewNamePanel;
 
 	private GlobalHandler _global;
 
 	public override void _Ready()
 	{
+		NewNamePanel?.Visible = false;
 		_global = GetNode<GlobalHandler>("/root/GlobalHandler");
 		if (_global == null) return;
 		var parent = _global.PlayerNode?.GetParent();
@@ -30,10 +33,19 @@ public partial class MainMenu : Control
 
 	private void _on_new_pressed()
 	{
-		_global.SaveManager.NewSave();
-		_global.PlayerMoveScenes(string.IsNullOrEmpty(_global.CurrentLevelUid) ? StarterScene : _global.CurrentLevelUid);
+		NewNamePanel.Visible = true;
+		NewNamePanel.SavePressed += _on_new_name_chose;
 	}
 
+	private void _on_new_name_chose(string newName)
+	{
+		NewNamePanel.Visible = false;
+		NewNamePanel.SavePressed -= _on_new_name_chose;
+		_global.SaveManager.NewSave();
+		_global.SaveManager.SaveName = newName;
+		_global.PlayerMoveScenes(string.IsNullOrEmpty(_global.CurrentLevelUid) ? StarterScene : _global.CurrentLevelUid);
+	}
+	
 	private void _on_load_pressed()
 	{
 		/*GD.Print("Load pressed");

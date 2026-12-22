@@ -57,15 +57,18 @@ script = ExtResource("1_dqh88")
 PlantLayer = NodePath("Layers/Plants")
 GroundLayer = NodePath("Layers/Grass")
 ObstacleLayer = NodePath("Layers/Obstacles")
-PlayerSpawners = [NodePath("SpawnLocations/EastSpawn"), NodePath("SpawnLocations/MainSpawn"), NodePath("SpawnLocations/WestSpawn"), NodePath("SpawnLocations/DungeonSpawn")]
-EnemySpawners = [NodePath("EnemySpawner")]
+PlayerSpawners = [NodePath("Spawners/SpawnLocations/EastSpawn"), NodePath("Spawners/SpawnLocations/MainSpawn"), NodePath("Spawners/SpawnLocations/WestSpawn"), NodePath("Spawners/SpawnLocations/DungeonSpawn")]
+EnemySpawners = [NodePath("Spawners/EnemySpawner")]
 CanPlant = true
 UiLayer = NodePath("UiLayer")
 Map = NodePath("Map")
 EntityContainer = NodePath("Entities")
 
+[node name="UiLayer" parent="." unique_id=202909262 instance=ExtResource("19_jcg11")]
+
 [node name="DayNightCycleOverlay" type="Control" parent="." unique_id=2102327992 node_paths=PackedStringArray("_overlay")]
 z_index = 99
+y_sort_enabled = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -74,6 +77,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_20unl")
 _overlay = NodePath("CanvasModulate")
+metadata/_edit_use_anchors_ = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="DayNightCycleOverlay" unique_id=1016097538]
 top_level = true
@@ -120,9 +124,6 @@ visible = false
 tile_map_data = PackedByteArray("AAAJAAUAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAUAAAAAAAAAAAA=")
 tile_set = ExtResource("7_dqh88")
 
-[node name="Borders" type="Node2D" parent="." unique_id=1329997084]
-position = Vector2(-548, 246)
-
 [node name="EnvironmentalObjects" type="Node2D" parent="." unique_id=583315804]
 y_sort_enabled = true
 
@@ -130,30 +131,8 @@ y_sort_enabled = true
 position = Vector2(272, 144)
 GridLayer = NodePath("../../Layers/TerrainBuildings")
 
-[node name="Item_Spawner" parent="." unique_id=1236935876 node_paths=PackedStringArray("_spawningLocationLayer") instance=ExtResource("10_8llt1")]
-_spawningLocationLayer = NodePath("../Layers/ItemSpawnAreas")
-_drops = ExtResource("11_dufnd")
-
-[node name="SpawnLocations" type="Node2D" parent="." unique_id=937256269]
-visible = false
-
-[node name="EastSpawn" parent="SpawnLocations" unique_id=1399335189 node_paths=PackedStringArray("ParentLevel") instance=ExtResource("12_006cu")]
-position = Vector2(602, 173)
-ParentLevel = NodePath("../..")
-
-[node name="MainSpawn" parent="SpawnLocations" unique_id=825859019 node_paths=PackedStringArray("ParentLevel") instance=ExtResource("12_006cu")]
-position = Vector2(294, 193)
-ParentLevel = NodePath("../..")
-
-[node name="WestSpawn" parent="SpawnLocations" unique_id=1357540892 node_paths=PackedStringArray("ParentLevel") instance=ExtResource("12_006cu")]
-position = Vector2(10, 176)
-ParentLevel = NodePath("../..")
-
-[node name="DungeonSpawn" parent="SpawnLocations" unique_id=1053397602 node_paths=PackedStringArray("ParentLevel") instance=ExtResource("12_006cu")]
-position = Vector2(304, 80)
-ParentLevel = NodePath("../..")
-
 [node name="LevelTransitions" type="Node2D" parent="." unique_id=440927540]
+y_sort_enabled = true
 
 [node name="DungeonTransition" parent="LevelTransitions" unique_id=1418421839 instance=ExtResource("13_1fdhx")]
 LevelReference = "uid://dwikx6i1vhn5n"
@@ -176,39 +155,69 @@ ConnectingSpawnerName = "WestSpawn"
 [node name="Entities" type="Node2D" parent="." unique_id=980959208]
 y_sort_enabled = true
 
-[node name="NPCs" type="Node2D" parent="." unique_id=1328590114]
+[node name="NPCs" type="Node2D" parent="Entities" unique_id=1328590114]
 y_sort_enabled = true
 
-[node name="npc" parent="NPCs" unique_id=288034773 instance=ExtResource("14_jl8xh")]
+[node name="npc" parent="Entities/NPCs" unique_id=288034773 instance=ExtResource("14_jl8xh")]
 position = Vector2(131, 96)
 Speed = 30.0
 
-[node name="EnemySpawner" parent="." unique_id=2082593738 node_paths=PackedStringArray("Container") instance=ExtResource("16_diyl3")]
-position = Vector2(49, 279)
-Preset = SubResource("Resource_3gy0t")
-Container = NodePath("../Entities")
+[node name="Buildings" type="Node2D" parent="Entities" unique_id=35877195]
+y_sort_enabled = true
 
-[node name="ShopfrontChibi" parent="." unique_id=1259142508 instance=ExtResource("18_8iq3y")]
+[node name="WizardTower1" parent="Entities/Buildings" unique_id=142531436 node_paths=PackedStringArray("GridLayer") instance=ExtResource("22_3gy0t")]
+position = Vector2(16, 16)
+SnapNodeToGrid = true
+GridLayer = NodePath("../../../Layers/Grass")
+
+[node name="ShopfrontChibi" parent="Entities/Buildings" unique_id=1259142508 instance=ExtResource("18_8iq3y")]
 position = Vector2(465, 23)
 
-[node name="UiLayer" parent="." unique_id=202909262 instance=ExtResource("19_jcg11")]
-
-[node name="Map" type="Node2D" parent="." unique_id=1497777445]
-script = ExtResource("20_8iq3y")
-MapId = 1
-metadata/_custom_type_script = "uid://ck5vpyx645ykw"
-
-[node name="WorldButton" parent="." unique_id=1575941130 node_paths=PackedStringArray("InteractableActions", "GridLayer") instance=ExtResource("20_5svql")]
+[node name="WorldButton" parent="Entities/Buildings" unique_id=1575941130 node_paths=PackedStringArray("InteractableActions", "GridLayer") instance=ExtResource("20_5svql")]
 position = Vector2(336, 80)
 InteractionName = "Reset Dungeon"
 InteractableActions = [NodePath("ResetMap")]
-GridLayer = NodePath("../Layers/Grass")
+GridLayer = NodePath("../../../Layers/Grass")
 
-[node name="ResetMap" type="Node2D" parent="WorldButton" unique_id=581968678]
+[node name="ResetMap" type="Node2D" parent="Entities/Buildings/WorldButton" unique_id=581968678]
 script = ExtResource("21_5svql")
 MapId = 5
 MapName = &"DungeonFloor1"
 metadata/_custom_type_script = "uid://b2ldmpoliec3x"
 
-[node name="WizardTower1" parent="." unique_id=142531436 instance=ExtResource("22_3gy0t")]
-position = Vector2(413, 224)
+[node name="Map" type="Node2D" parent="." unique_id=1497777445]
+y_sort_enabled = true
+script = ExtResource("20_8iq3y")
+MapId = 1
+metadata/_custom_type_script = "uid://ck5vpyx645ykw"
+
+[node name="Spawners" type="Node2D" parent="." unique_id=2034300413]
+y_sort_enabled = true
+
+[node name="SpawnLocations" type="Node2D" parent="Spawners" unique_id=937256269]
+visible = false
+
+[node name="EastSpawn" parent="Spawners/SpawnLocations" unique_id=1399335189 node_paths=PackedStringArray("ParentLevel") instance=ExtResource("12_006cu")]
+position = Vector2(602, 173)
+ParentLevel = NodePath("../../..")
+
+[node name="MainSpawn" parent="Spawners/SpawnLocations" unique_id=825859019 node_paths=PackedStringArray("ParentLevel") instance=ExtResource("12_006cu")]
+position = Vector2(294, 193)
+ParentLevel = NodePath("../../..")
+
+[node name="WestSpawn" parent="Spawners/SpawnLocations" unique_id=1357540892 node_paths=PackedStringArray("ParentLevel") instance=ExtResource("12_006cu")]
+position = Vector2(10, 176)
+ParentLevel = NodePath("../../..")
+
+[node name="DungeonSpawn" parent="Spawners/SpawnLocations" unique_id=1053397602 node_paths=PackedStringArray("ParentLevel") instance=ExtResource("12_006cu")]
+position = Vector2(304, 80)
+ParentLevel = NodePath("../../..")
+
+[node name="Item_Spawner" parent="Spawners" unique_id=1236935876 node_paths=PackedStringArray("_spawningLocationLayer") instance=ExtResource("10_8llt1")]
+_spawningLocationLayer = NodePath("../../Layers/ItemSpawnAreas")
+_drops = ExtResource("11_dufnd")
+
+[node name="EnemySpawner" parent="Spawners" unique_id=2082593738 node_paths=PackedStringArray("Container") instance=ExtResource("16_diyl3")]
+position = Vector2(49, 279)
+Preset = SubResource("Resource_3gy0t")
+Container = NodePath("../../Entities")

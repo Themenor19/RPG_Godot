@@ -1,0 +1,13 @@
+{"DialogueItems":
+	[
+	
+	{"Name": "Tutorial Guy", "Text": "Hello stranger!"},
+	{"Name": "Tutorial Guy", "Text": "I'm sure you're wondering what you should probably do right now."},
+	{"Name": "Tutorial Guy", "Text": "I know, I know, it's kinda barren. God is kinda busy at the moment"},
+	{"Name": "Tutorial Guy", "Text": "*Cough Cough* He's picking up steam, I promise...ANYWAYS. In the meantime, feel free to stop by the store to buy some seeds from the shop over there."},
+	{"Name": "Tutorial Guy", "Text": "*He points to the shop in the top right of the map*"},
+	{"Name": "Tutorial Guy", "Text": "You can also buy potions, tools, and food from there. In order to buy stuff, though, you of course need money"},
+	{"Name": "Tutorial Guy", "Text": "You can get money for now by destroying barrels and chests."},
+	{"Name": "Tutorial Guy", "Text": "You can also clear the dungeon of slimes too, that would be nice. I won't give you anything just yet though..."}
+	]
+}

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://3rvteyg57h8s" path="res://scenes/ui/buttons/button_base.tscn" id="4_dhmlp"]
 [ext_resource type="Texture2D" uid="uid://b1ax20r7m3qd3" path="res://assets/sprites/buttons/button1.png" id="5_ykpw6"]
 [ext_resource type="Texture2D" uid="uid://ciexd8thhbnpa" path="res://assets/sprites/buttons/button1_pressed.png" id="6_h4dpu"]
+[ext_resource type="PackedScene" uid="uid://gcg165nreqb4" path="res://scenes/ui/menus/text_edit_panel.tscn" id="7_y4aia"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_pakj4"]
 gradient = ExtResource("2_y4aia")
@@ -14,19 +15,31 @@ height = 360
 fill_from = Vector2(0.51282054, 0.8888889)
 fill_to = Vector2(0.4957265, 0)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nmbxx"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y4aia"]
 texture = ExtResource("5_ykpw6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jk7nv"]
+texture = ExtResource("6_h4dpu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dhmlp"]
+texture = ExtResource("5_ykpw6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ykpw6"]
+texture = ExtResource("6_h4dpu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h4dpu"]
+texture = ExtResource("5_ykpw6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nmbxx"]
+texture = ExtResource("6_h4dpu")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bl8wb"]
-texture = ExtResource("6_h4dpu")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c8e1o"]
 texture = ExtResource("5_ykpw6")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e7y46"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c8e1o"]
 texture = ExtResource("6_h4dpu")
 
-[node name="MainMenu" type="Control" unique_id=950287627 node_paths=PackedStringArray("NewButton", "Load", "ExitButton", "Control", "MenuCamera")]
+[node name="MainMenu" type="Control" unique_id=950287627 node_paths=PackedStringArray("NewButton", "Load", "ExitButton", "Control", "MenuCamera", "NewNamePanel")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -44,6 +57,7 @@ LoadMenuScene = "uid://boxmixupa53n5"
 StarterScene = "uid://cpn8qmhr8lpur"
 MainMenuScene = "uid://bibtx3p5das13"
 MenuCamera = NodePath("Camera2D")
+NewNamePanel = NodePath("TextEditPanel")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1172909573]
 z_index = -1
@@ -82,9 +96,12 @@ theme_override_constants/separation = 10
 layout_mode = 2
 
 [node name="New" parent="ButtonManager/VBoxContainer/HBoxContainer" unique_id=1947754797 instance=ExtResource("3_jk7nv")]
-custom_minimum_size = Vector2(64, 32)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_y4aia")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y4aia")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jk7nv")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_y4aia")
 text = "New"
 
 [node name="Load" parent="ButtonManager/VBoxContainer/HBoxContainer" unique_id=2090887263 instance=ExtResource("4_dhmlp")]
@@ -92,10 +109,10 @@ custom_minimum_size = Vector2(64, 32)
 custom_maximum_size = Vector2(63, 32)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxTexture_nmbxx")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_nmbxx")
-theme_override_styles/hover = SubResource("StyleBoxTexture_bl8wb")
-theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_nmbxx")
+theme_override_styles/normal = SubResource("StyleBoxTexture_dhmlp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dhmlp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ykpw6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_dhmlp")
 text = "Load
 "
 ButtonTexture = ExtResource("5_ykpw6")
@@ -106,21 +123,31 @@ custom_minimum_size = Vector2(64, 32)
 custom_maximum_size = Vector2(63, 32)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxTexture_c8e1o")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_c8e1o")
-theme_override_styles/hover = SubResource("StyleBoxTexture_e7y46")
-theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_c8e1o")
+theme_override_styles/normal = SubResource("StyleBoxTexture_h4dpu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_h4dpu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nmbxx")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_h4dpu")
 text = "Control
 "
 ButtonTexture = ExtResource("5_ykpw6")
 ButtonPressedTexture = ExtResource("6_h4dpu")
 
 [node name="Exit" parent="ButtonManager/VBoxContainer" unique_id=1420057549 instance=ExtResource("3_jk7nv")]
-custom_minimum_size = Vector2(64, 32)
 custom_maximum_size = Vector2(64, 32)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_bl8wb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bl8wb")
+theme_override_styles/hover = SubResource("StyleBoxTexture_c8e1o")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_bl8wb")
 text = "Exit"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=190125315]
 position = Vector2(320, 180)
+
+[node name="TextEditPanel" parent="." unique_id=735725108 instance=ExtResource("7_y4aia")]
+layout_mode = 1
+offset_left = -64.0
+offset_top = -32.0
+offset_right = 64.0
+offset_bottom = 32.0
