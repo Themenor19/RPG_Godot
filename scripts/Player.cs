@@ -6,6 +6,7 @@ using RPG.custom_resources.inventory;
 using RPG.scripts.character_components;
 using RPG.scripts.globals;
 using RPG.scripts.ui;
+using Inventory = MagicFarmer.custom_resources.inventory.Inventory;
 
 namespace MagicFarmer.scripts;
 
@@ -224,7 +225,7 @@ public partial class Player : CharacterBody2D
 		//Quits the Game
 		if (Input.IsActionJustPressed("exit"))
 		{
-			_global.PlayerMoveScenes("uid://bibtx3p5das13");
+			_global.PlayerMoveScenes("uid://bibtx3p5das13", saveLevels: false);
 		}
 		
 		//Saves the Game

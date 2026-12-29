@@ -19,7 +19,10 @@ public partial class WizardTower : Building
 	public override void _Ready()
 	{
 		base._Ready();
-		_global = GetNode<GlobalHandler>("/root/GlobalHandler");
+		if (!Engine.IsEditorHint())
+		{
+			_global = GetNode<GlobalHandler>("/root/GlobalHandler");
+		}
 	}
 
 	private void _on_Area2D_body_entered(Node2D body)

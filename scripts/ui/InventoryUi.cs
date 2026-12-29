@@ -3,6 +3,7 @@ using Godot;
 using RPG.custom_resources.inventory;
 using RPG.scenes.ui.inventory;
 using RPG.scripts.globals;
+using Inventory = MagicFarmer.custom_resources.inventory.Inventory;
 
 namespace RPG.scripts.ui;
 

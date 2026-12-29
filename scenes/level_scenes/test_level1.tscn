@@ -166,7 +166,7 @@ Speed = 30.0
 y_sort_enabled = true
 
 [node name="WizardTower1" parent="Entities/Buildings" unique_id=142531436 node_paths=PackedStringArray("GridLayer") instance=ExtResource("22_3gy0t")]
-position = Vector2(16, 16)
+position = Vector2(16, -16)
 SnapNodeToGrid = true
 GridLayer = NodePath("../../../Layers/Grass")
 

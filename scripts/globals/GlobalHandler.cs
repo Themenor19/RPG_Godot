@@ -11,6 +11,7 @@ using RPG.custom_resources.inventory;
 using RPG.scripts.helper_classes;
 using RPG.scripts.helper_classes.save_data;
 using RPG.scripts.ui;
+using Inventory = MagicFarmer.custom_resources.inventory.Inventory;
 
 namespace RPG.scripts.globals;
 
@@ -84,6 +85,9 @@ public partial class GlobalHandler : Node2D
 
 	[Signal]
 	public delegate void CoinAmountChangedEventHandler(int coinAmount);
+	
+	[Signal]
+	public delegate void PlayerSpawnedEventHandler(Vector2 spawnLocation);
 
 
 	public void ResetSave()
@@ -141,7 +145,7 @@ public partial class GlobalHandler : Node2D
 		DayNightCycle.TimeTick += _on_time_tick;
 	}
 
-	public void PlayerMoveScenes(string sceneUid, string spawnLocation = "MainSpawn", bool transition = true, Vector2 position = default)
+	public void PlayerMoveScenes(string sceneUid, string spawnLocation = "MainSpawn", bool transition = true, Vector2 position = default, bool saveLevels = true)
 	{
 
 		DayNightCycle.Paused = true;
@@ -149,10 +153,10 @@ public partial class GlobalHandler : Node2D
 		PlayerNode?.Visible = false;
 		PlayerNode?.CallDeferred("reparent", this);
 		SceneLoader.LoadFinished += SceneLoaded;
-		SceneLoader.LoadScene(sceneUid, transition, position);
+		SceneLoader.LoadScene(sceneUid, transition, saveLevels, position);
 	}
 
-	public void QueueLevelAndMove(string sceneUid, string levelSceneOverride = null, string spawnLocation = "MainSpawn", Vector2 position = default, bool transition = true)
+	public void QueueLevelAndMove(string sceneUid, string levelSceneOverride = null, string spawnLocation = "MainSpawn", Vector2 position = default, bool transition = true, bool saveLevels = true)
 	{
 		
 		LevelStackNode levelStackNode = new LevelStackNode
@@ -162,7 +166,7 @@ public partial class GlobalHandler : Node2D
 		};
 		
 		_levelStack.QueueLevel(levelStackNode); 
-		PlayerMoveScenes(sceneUid, spawnLocation, transition);
+		PlayerMoveScenes(sceneUid, spawnLocation, transition, saveLevels: saveLevels);
 	}
 
 
@@ -175,7 +179,7 @@ public partial class GlobalHandler : Node2D
 		{
 			DayNightCycle.Paused = false;
 			SceneLoader.LoadFinished += SceneLoaded;
-			SceneLoader.LoadScene(levelNode.LevelUid, transition, levelNode.Position);
+			SceneLoader.LoadScene(levelNode.LevelUid, transition, spawnLocation:levelNode.Position);
 		}
 	}
 	
@@ -249,6 +253,7 @@ public partial class GlobalHandler : Node2D
 			PlayerNode?.Visible = false;
 		}
 		SceneLoader.LoadFinished -= SceneLoaded;
+		EmitSignal(SignalName.PlayerSpawned, position);
 	}
 
 	public void UpdateSize()
