@@ -44,13 +44,11 @@ public partial class Map : Node2D
 	
 	public void RegisterSaverNode(SaverNode saverNode)
 	{
-		GD.Print($"Register SaverNode {saverNode}");
 		SaverNodes.Add(saverNode);
 	}
 
 	public void UnregisterSaverNode(SaverNode saverNode)
 	{
-		GD.Print($"Unregister SaverNode {saverNode}");
 		SaverNodes.Remove(saverNode);
 	}
 	

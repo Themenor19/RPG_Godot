@@ -228,12 +228,15 @@ public partial class GlobalHandler : Node2D
 			{
 				level.AddPlayer(PlayerNode, position);
 			}
+			GetTree().Paused = false;
 			DayNightCycle.Paused = false;
 			PlayerNode.Visible = true;
 			PlayerNode.Camera.Enabled = true;
 			PlayerNode.Camera.MakeCurrent();
 			PlayerNode.IsControllable = true;
 			PlayerNode.Hud.Visible = true;
+			PlayerNode.Inventory.Visible = false;
+			PlayerNode.InventoryHotbar.Visible = true;
 			PlayerNode.SetHitboxDisabled(false);
 		}
 		else
@@ -269,9 +272,10 @@ public partial class GlobalHandler : Node2D
 
 	public void RebuildInventory(List<InventoryItemSaveData> inventory)
 	{
+		int playerInventorySize = PlayerInventory.Items.Count;
 		for (int i = 0;
 			 i < inventory.Count &&
-			 i < PlayerInventory.Items.Count;
+			 i < playerInventorySize;
 			 i++)
 		{
 			InventoryItemSaveData savedItem =
@@ -295,7 +299,18 @@ public partial class GlobalHandler : Node2D
 				Quantity = savedItem.Quantity
 			};
 
-			PlayerInventory.Items[i] = slot;
+			try
+			{
+				if (savedItem.Index == -1) throw new Exception($"Could not find index of item {savedItem}");
+				if (savedItem.Index >= playerInventorySize) throw new Exception($"Item {savedItem.ItemId} has an index that is out of range ({savedItem.Index})");
+				if (PlayerInventory.Items[savedItem.Index] != null) throw new Exception($"Player inventory at index {savedItem.Index} has already been added to, and cannot be replaced by {savedItem}");
+				PlayerInventory.Items[savedItem.Index] = slot;
+			}
+			catch (Exception e)
+			{
+				Console.WriteLine(e);
+				PlayerInventory.Items[i] = slot;
+			}
 		}
 
 		ReloadHotbar();

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://dbb0unbikhgyb"]
+
+[ext_resource type="Texture2D" uid="uid://bs8v5bbullyft" path="res://assets/sprites/plants/essences/flame_essence.png" id="1_2ajd3"]
+[ext_resource type="Script" uid="uid://bdcj1vr2y75m0" path="res://custom_resources/items/InventoryItem.cs" id="2_wrdlg"]
+
+[resource]
+script = ExtResource("2_wrdlg")
+Id = 12
+Name = "Fire Essence"
+Type = 7
+Icon = ExtResource("1_2ajd3")
+Description = "Hot to the touch...and taste"
+metadata/_custom_type_script = "uid://bdcj1vr2y75m0"

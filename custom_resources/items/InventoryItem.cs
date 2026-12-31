@@ -2,7 +2,7 @@ using System.IO;
 using Godot;
 using Godot.Collections;
 
-public enum ItemTypes { Consumable, Weapon, Armor, Spell, Seed, Tool, Coin}
+public enum ItemTypes { Consumable, Weapon, Armor, Spell, Seed, Tool, Coin, Material}
 public enum ItemEffects { None, Heal, Damage, Hoes, Cast}
 public enum ToolTypes {Default, Hoe, WateringCan, Pickaxe}
 
@@ -82,41 +82,68 @@ public partial class InventoryItem : Resource
 
 	private void AssignNextId()
 	{
-		if (_id != 0)
-		{
-			GD.Print("This Id: " +_id);
-		} // Guard clause: already has an ID assigned, bypass completely!
-
-	   var dir = DirAccess.Open(ItemsPath);
-	   if (dir == null)
-	   {
-		  GD.Print($"Directory {ItemsPath} not found.");
-		  return;
-	   }
-
-	   int maxId = 0;
-	   dir.ListDirBegin();
-	   string fileName = dir.GetNext();
-
-	   while (!string.IsNullOrEmpty(fileName))
-	   {
-		  if (fileName.EndsWith(".tres"))
-		  {
-			 // 3. Optimization: Use Godot's built-in loader instead of raw string parsing lines.
-			 // This uses the engine's internal cached memory, which is lightning fast.
-			 var item = GD.Load<InventoryItem>(ItemsPath + fileName);
-			 if (item != null && item.Id > maxId && item.Name != Name)
-			 {
-				 GD.Print($"Found item {item.Name} in {dir} with Id {item.Id}");
-				maxId = item.Id;
-			 }
-		  }
-		  fileName = dir.GetNext();
-	   }
-
-	   _id = maxId + 1;
-	   EmitChanged(); // Tells the Inspector window to draw the new ID number automatically
+		int maxId = FindMaxIdInDirectory(ItemsPath);
+		Id = maxId + 1;
+		EmitChanged();
 	}
+
+	private int FindMaxIdInDirectory(string currentPath)
+	{
+		using var dir = DirAccess.Open(currentPath);
+		if (dir == null)
+		{
+			GD.PrintErr($"Directory {currentPath} not found.");
+			return 0;
+		}
+
+		int maxId = 0;
+		dir.ListDirBegin();
+		string fileName = dir.GetNext();
+
+		while (!string.IsNullOrEmpty(fileName))
+		{
+			// Ignore special navigation folders and hidden folders (like .godot)
+			if (fileName == "." || fileName == ".." || fileName.StartsWith("."))
+			{
+				fileName = dir.GetNext();
+				continue;
+			}
+
+			string fullPath = currentPath.PathJoin(fileName);
+
+			if (dir.CurrentIsDir())
+			{
+				// Recursively scan the subdirectory
+				int subDirMaxId = FindMaxIdInDirectory(fullPath);
+				if (subDirMaxId > maxId)
+				{
+					maxId = subDirMaxId;
+				}
+			}
+			else if (fileName.EndsWith(".tres") && fullPath != ResourcePath)
+			{
+				var res = GD.Load<Resource>(fullPath);
+				if (res is InventoryItem item)
+				{
+					if (item.Id > maxId)
+					{
+						GD.Print($"Found item {item.Name} ({fullPath}) with Id {item.Id}");
+						maxId = item.Id;
+					}
+				}
+				else
+				{
+					GD.PushWarning($"Skipped '{fullPath}': loaded as {res?.GetType().Name ?? "null"}, not InventoryItem.");
+				}
+			}
+
+			fileName = dir.GetNext();
+		}
+
+		dir.ListDirEnd();
+		return maxId;
+	}
+
 
 	public override void _ValidateProperty(Dictionary property)
 	{

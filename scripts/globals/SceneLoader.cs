@@ -125,7 +125,6 @@ public partial class SceneLoader : Node2D
 				GD.Print("Scene loaded");
 				SetProcess(false);
 				LoadedResource = ResourceLoader.LoadThreadedGet(ScenePath) as PackedScene;
-				GD.Print(LoadedResource);
 
 				if (LoadedResource != null)
 				{

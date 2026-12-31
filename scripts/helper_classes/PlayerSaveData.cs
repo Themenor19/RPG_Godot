@@ -103,7 +103,8 @@ public class PlayerSaveData
             Dictionary temp = new Dictionary
             {
                 { "ItemId", item.ItemId },
-                { "Quantity", item.Quantity }
+                { "Quantity", item.Quantity },
+                {"Index", item.Index }
             };
             inventory.Add(temp);
         }
@@ -116,10 +117,12 @@ public class PlayerSaveData
         Inventory.Clear();
         foreach (var item in data)
         {
+            
             var temp = new InventoryItemSaveData
             {
                 ItemId = (int)item["ItemId"],
-                Quantity = (int)item["Quantity"]
+                Quantity = (int)item["Quantity"],
+                Index = item.TryGetValue("Index", out var value) ? (int)value : -1
             };
             Inventory.Add(temp);
         }
@@ -141,4 +144,5 @@ public class InventoryItemSaveData
 {
     public int ItemId { get; set; }
     public int Quantity { get; set; }
+    public int Index { get; set; } = -1;
 }

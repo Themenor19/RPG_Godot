@@ -294,14 +294,14 @@ _data = {
 &"hoe_reversed": SubResource("Animation_jyyqi")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=916255334 node_paths=PackedStringArray("_spellCaster", "_inventory", "_inventoryHotbar", "_hitBox", "HealthPool", "Camera", "ToolSprite", "ToolAnimations", "Hud") groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=916255334 node_paths=PackedStringArray("_spellCaster", "Inventory", "InventoryHotbar", "_hitBox", "HealthPool", "Camera", "ToolSprite", "ToolAnimations", "Hud") groups=["player"]]
 process_mode = 3
 y_sort_enabled = true
 collision_mask = 63
 script = ExtResource("1_35iv7")
 _spellCaster = NodePath("CharacterComponents/SpellCasterComponent")
-_inventory = NodePath("Hud/Inventory_Ui")
-_inventoryHotbar = NodePath("Hud/Inventory_Hotbar")
+Inventory = NodePath("Hud/Inventory_Ui")
+InventoryHotbar = NodePath("Hud/Inventory_Hotbar")
 _hitBox = NodePath("HitBox")
 HealthPool = NodePath("CharacterComponents/HealthPool")
 Camera = NodePath("Camera")

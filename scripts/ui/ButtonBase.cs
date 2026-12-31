@@ -43,9 +43,7 @@ public partial class ButtonBase : Button
 		AddThemeStyleboxOverride("pressed", styleBox);
 		AddThemeStyleboxOverride("hover", styleBoxPressed);
 		AddThemeStyleboxOverride("hover_pressed", styleBox);
-
-		GD.Print(styleBox);
-		GD.Print(this.GetThemeStylebox("normal"));
+		
 	}
 
 	public void SetSelected(bool selected)

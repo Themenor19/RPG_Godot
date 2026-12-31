@@ -126,6 +126,7 @@ public partial class SaveManager : Node2D
 					{
 						ItemId = i.Item.Id,
 						Quantity = i.Quantity,
+						Index = _global.PlayerInventory.Items.IndexOf(i)
 					})
 					.ToList(),
 				CurrentHealth = _global.PlayerNode.HealthPool.GetCurrentHealth(),
