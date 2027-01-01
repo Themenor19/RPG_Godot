@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://2ew6x21cg44l"]
+
+[ext_resource type="Script" uid="uid://cxdvlqnk1q7at" path="res://scripts/components/building/HasEntrance.cs" id="1_ljoui"]
+[ext_resource type="Texture2D" uid="uid://dh56vpothbtek" path="res://assets/sprites/terrain/spawners/player_spawner.png" id="2_lx771"]
+
+[node name="HasEntrance" type="Node2D" unique_id=850212440 node_paths=PackedStringArray("SpawnerSprite")]
+script = ExtResource("1_ljoui")
+SpawnerSprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1658589544]
+texture = ExtResource("2_lx771")

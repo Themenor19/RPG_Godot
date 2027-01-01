@@ -5,9 +5,10 @@ using RPG.scripts.globals;
 namespace RPG.scripts.level_scripts;
 
 [Tool]
+[GlobalClass]
 public partial class LevelTransition : Area2D
 {
-	[Export] public string LevelReference;
+	[Export(PropertyHint.File, "*.tscn")] public string LevelReference;
 	[Export] public string SpawnerName;
 
 	private CollisionShape2D _body;

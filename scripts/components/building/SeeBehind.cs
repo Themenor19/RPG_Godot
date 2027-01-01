@@ -7,6 +7,7 @@ public partial class SeeBehind : Node2D
 	[Export] public Node2D Node {get; set;}
 	[Export] public Area2D Area {get; set;}
 	[Export(PropertyHint.Range, "0,1")] public float TargetAlpha { get; set; } = 0.5f;
+	[Export] public float TimeToChangeAlpha { get; set; } = 0.25f;
 	
 	private float _startingAlpha;
 
@@ -20,14 +21,14 @@ public partial class SeeBehind : Node2D
 		if (body is not Player) return;
 		var tween = Node.CreateTween();
 		
-		tween.TweenProperty(Node, "modulate", new Color(Node.Modulate, TargetAlpha), 0.25f);
+		tween.TweenProperty(Node, "modulate", new Color(Node.Modulate, TargetAlpha), TimeToChangeAlpha);
 	}
 
 	private void _on_Area2D_body_exited(Node2D body)
 	{
 		if (body is not Player) return;
 		var tween = Node.CreateTween();
-		tween.TweenProperty(Node, "modulate", new Color(Node.Modulate, _startingAlpha), 0.25f);
+		tween.TweenProperty(Node, "modulate", new Color(Node.Modulate, _startingAlpha), TimeToChangeAlpha);
 	}
 	
 	public override void _EnterTree()

@@ -115,6 +115,7 @@ public partial class SceneLoader : Node2D
 		switch (loadStatus)
 		{
 			case ResourceLoader.ThreadLoadStatus.InvalidResource:
+				
 			case ResourceLoader.ThreadLoadStatus.Failed:
 				GD.Print("Loading scene failed");
 				SetProcess(false);

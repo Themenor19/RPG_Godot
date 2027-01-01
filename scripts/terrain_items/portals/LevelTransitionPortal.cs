@@ -9,7 +9,7 @@ public partial class LevelTransitionPortal : Node2D
 	
 	[Export] public LevelTransition Transition;
 
-	[Export] public string LevelUid;
+	[Export (PropertyHint.File,"*.tscn")] public string LevelUid;
 
 	[Export] public string ConnectingSpawnerName;
 

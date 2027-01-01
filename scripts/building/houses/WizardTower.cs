@@ -2,13 +2,14 @@ using System;
 using Godot;
 using RPG.scripts.building;
 using RPG.scripts.globals;
+using RPG.scripts.level_scripts;
 
 namespace MagicFarmer.scripts.building.houses;
 
 [Tool]
 public partial class WizardTower : Building
 {
-	[Export] public Area2D EntranceArea;
+	[Export] public LevelTransition EntranceArea;
 
 	private GlobalHandler _global;
 	public override void HandleRotation()

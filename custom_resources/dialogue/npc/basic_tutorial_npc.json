@@ -8,6 +8,8 @@
 	{"Name": "Tutorial Guy", "Text": "*He points to the shop in the top right of the map*"},
 	{"Name": "Tutorial Guy", "Text": "You can also buy potions, tools, and food from there. In order to buy stuff, though, you of course need money"},
 	{"Name": "Tutorial Guy", "Text": "You can get money for now by destroying barrels and chests."},
-	{"Name": "Tutorial Guy", "Text": "You can also clear the dungeon of slimes too, that would be nice. I won't give you anything just yet though..."}
+	{"Name": "Tutorial Guy", "Text": "You can also clear the dungeon of slimes too, that would be nice. I won't give you anything just yet though..."},
+	{"Name": "Tutorial Guy", "Text": "If for whatever reason, whether that's boredom or need for more money, you can press that big red button. It'll reset the dungeon for ya."},
+	{"Name": "Tutorial Guy", "Text": "Have fun!"}
 	]
 }
