@@ -1150,6 +1150,7 @@ GroundLayer = NodePath("Layers/Floor")
 ObstacleLayer = NodePath("Layers/Obstacles")
 PlayerSpawners = [NodePath("PlayerSpawners/MainSpawn")]
 EnemySpawners = [NodePath("EnemySpawners/Spawner1"), NodePath("EnemySpawners/Spawner2"), NodePath("EnemySpawners/Spawner3")]
+CanPlant = true
 Map = NodePath("Map")
 EntityContainer = NodePath("Entities")
 
