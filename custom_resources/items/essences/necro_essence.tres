@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://c1pw1dsd7rjke"]
+
+[ext_resource type="Texture2D" uid="uid://b7ewjwia16vw5" path="res://assets/sprites/plants/essences/necro_essence.png" id="1_sd0d5"]
+[ext_resource type="Script" uid="uid://bdcj1vr2y75m0" path="res://custom_resources/items/InventoryItem.cs" id="2_qsvev"]
+
+[resource]
+script = ExtResource("2_qsvev")
+Id = 14
+Name = "Necro Essence"
+Type = 7
+Icon = ExtResource("1_sd0d5")
+Description = "I wouldn't eat that..."
+metadata/_custom_type_script = "uid://bdcj1vr2y75m0"

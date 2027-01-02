@@ -27,7 +27,9 @@ public partial class SceneLoader : Node2D
 	private LoadingScreen _currentLoadingScreen; // Store a reference to clean it up
 	private GlobalHandler _global;
 	private Vector2? _spawnLocation;
-	
+	private bool _saveLevels = true;
+
+
 	public override void _Ready()
 	{
 		_global = GetTree().GetRoot().GetChildren().OfType<GlobalHandler>().FirstOrDefault();
@@ -35,15 +37,17 @@ public partial class SceneLoader : Node2D
 		SetProcess(false);
 	}
 
-	public void LoadScene(string scenePath, bool transition = true, Vector2? spawnLocation = null)
+	public void LoadScene(string scenePath, bool transition = true, bool saveLevels = true,
+		Vector2? spawnLocation = null)
 	{
 		if (_isCurrentlyLoading)
 		{
 			GD.Print("Bypassing duplicate LoadScene request. Already loading a scene!");
 			return;
 		}
-		
+
 		_spawnLocation = spawnLocation;
+		_saveLevels = saveLevels;
 
 		_isCurrentlyLoading = true;
 		ScenePath = scenePath;
@@ -70,6 +74,7 @@ public partial class SceneLoader : Node2D
 					GD.Print(e.ToString());
 				}
 			}
+
 			_currentLoadingScreen = null;
 			StartLoad();
 		}
@@ -110,6 +115,7 @@ public partial class SceneLoader : Node2D
 		switch (loadStatus)
 		{
 			case ResourceLoader.ThreadLoadStatus.InvalidResource:
+				
 			case ResourceLoader.ThreadLoadStatus.Failed:
 				GD.Print("Loading scene failed");
 				SetProcess(false);
@@ -120,7 +126,6 @@ public partial class SceneLoader : Node2D
 				GD.Print("Scene loaded");
 				SetProcess(false);
 				LoadedResource = ResourceLoader.LoadThreadedGet(ScenePath) as PackedScene;
-				GD.Print(LoadedResource);
 
 				if (LoadedResource != null)
 				{
@@ -128,11 +133,11 @@ public partial class SceneLoader : Node2D
 					var levelChildren = LevelContainer.GetChildren();
 					var newSceneInstance = LoadedResource.Instantiate();
 
-					
+
 					LevelContainer.AddChild(newSceneInstance);
-					
+
 					if (newSceneInstance is MagicFarmer.scripts.Level newLevel)
-					{ 
+					{
 						var error = _global.SaveManager.LoadLevelSave(newLevel);
 						if (error == Error.DoesNotExist)
 						{
@@ -144,11 +149,11 @@ public partial class SceneLoader : Node2D
 					{
 						if (child is MagicFarmer.scripts.Level level)
 						{
-							_global.SaveManager.SaveLevel(level);
+							if (_saveLevels) _global.SaveManager.SaveLevel(level);
 						}
 						child.QueueFree();
 					}
-
+					
 					if (_currentLoadingScreen != null)
 					{
 						ProgressChanged -= _currentLoadingScreen.OnProgressChanged;

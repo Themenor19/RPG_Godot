@@ -59,7 +59,7 @@ public partial class SaveManager : Node2D
 		return saveNames;
 	}
 
-	public void NewSave()
+	public void NewSave(bool saveGameUponLoad = true)
 	{
 		SaveName = "";
 		SavedLevels = [];
@@ -67,6 +67,16 @@ public partial class SaveManager : Node2D
 		SaveLoaded = false;
 		SavedPlayerPosition = new Vector2();
 		_global.ResetSave();
+		if (saveGameUponLoad)
+		{
+			_global.PlayerSpawned += SaveNewGame;
+		}
+	}
+
+	private void SaveNewGame(Vector2 position)
+	{
+		_global.PlayerSpawned -= SaveNewGame;
+		_ = BinarySaveAsync(position);
 	}
 
 	private string GenerateSaveName()
@@ -116,6 +126,7 @@ public partial class SaveManager : Node2D
 					{
 						ItemId = i.Item.Id,
 						Quantity = i.Quantity,
+						Index = _global.PlayerInventory.Items.IndexOf(i)
 					})
 					.ToList(),
 				CurrentHealth = _global.PlayerNode.HealthPool.GetCurrentHealth(),
@@ -124,6 +135,7 @@ public partial class SaveManager : Node2D
 			};
 			
 			SaveLevel(_global.CurrentLevel);
+			
 			LevelSaveData levelSave = new()
 			{
 				// Duplicate(true) creates a deep copy so gameplay changes won't mutate data mid-write

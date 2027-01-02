@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cgpr8xhy01nkw"]
+
+[ext_resource type="Script" uid="uid://cpo6hr0aykklb" path="res://scripts/building/interactables/InteractableBuilding.cs" id="1_8233h"]
+
+[node name="Lever" type="Node2D" unique_id=1837138901 node_paths=PackedStringArray("InteractableActions")]
+script = ExtResource("1_8233h")
+InteractableActions = []

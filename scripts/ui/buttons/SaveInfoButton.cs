@@ -10,7 +10,7 @@ namespace MagicFarmer.scripts.ui.buttons;
 public partial class SaveInfoButton : ButtonBase
 {
 	[Signal]
-	public delegate void SaveSelectedEventHandler(string saveName);
+	public delegate void SaveSelectedEventHandler(string saveName, SaveInfoButton saveInfo);
 	private string _saveName = "";
 	
 	//The save name/the folder name. Set this to also set the text of the button
@@ -24,12 +24,12 @@ public partial class SaveInfoButton : ButtonBase
 			Text = _saveName;
 		}
 	}
-
+	
 	private GlobalHandler _global;
 
 	private void OnButtonPressed()
 	{
-		EmitSignal(SignalName.SaveSelected, SaveName);
+		EmitSignal(SignalName.SaveSelected, SaveName, this);
 	}
 	
 	public override void _EnterTree()

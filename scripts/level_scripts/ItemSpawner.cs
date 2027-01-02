@@ -4,6 +4,7 @@ using Godot;
 using RPG.custom_resources.inventory;
 using RPG.scripts.globals;
 using RPG.scripts.ui;
+using Inventory = MagicFarmer.custom_resources.inventory.Inventory;
 
 public partial class ItemSpawner : Node2D
 {

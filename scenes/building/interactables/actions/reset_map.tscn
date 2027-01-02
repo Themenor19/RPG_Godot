@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://borw47l28avb4"]
+
+[ext_resource type="Script" uid="uid://b2ldmpoliec3x" path="res://scripts/building/interactables/actions/ResetMap.cs" id="1_p42gw"]
+
+[node name="ResetMap" type="Node2D" unique_id=2093977751]
+script = ExtResource("1_p42gw")

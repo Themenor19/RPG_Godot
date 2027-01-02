@@ -152,7 +152,6 @@ public partial class InventorySlot : Control
 
 	private void _on_use_button_pressed()
 	{
-		GD.Print("Use Button pressed");
 		UsagePanelOpen = false;
 		_global.UseItem(_item, SlotIndex);
 		_tooltipLayer.ClearTooltip();

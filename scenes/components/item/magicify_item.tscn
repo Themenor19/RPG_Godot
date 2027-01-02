@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bwesb8xu06530"]
+
+[ext_resource type="Script" uid="uid://du4peyk7li4s1" path="res://scripts/components/item/MagicifyItem.cs" id="1_u5og1"]
+
+[node name="MagicifyItem" type="Node2D" unique_id=1137282738]
+script = ExtResource("1_u5og1")
+MagicifyColor = Color(0.17455515, 0.7633142, 0.97652704, 0)

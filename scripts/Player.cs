@@ -6,6 +6,7 @@ using RPG.custom_resources.inventory;
 using RPG.scripts.character_components;
 using RPG.scripts.globals;
 using RPG.scripts.ui;
+using Inventory = MagicFarmer.custom_resources.inventory.Inventory;
 
 namespace MagicFarmer.scripts;
 
@@ -24,8 +25,8 @@ public partial class Player : CharacterBody2D
 	public delegate void IsPlantingEventHandler(bool isPlanting);
 	
 	[Export] private SpellCaster _spellCaster;
-	[Export] private InventoryUi _inventory;
-	[Export] private InventoryHotbar _inventoryHotbar;
+	[Export] public InventoryUi Inventory;
+	[Export] public InventoryHotbar InventoryHotbar;
 	[Export] private HitBox _hitBox;
 	[Export] public HealthPool HealthPool;
 	[Export] public Camera2D Camera;
@@ -53,7 +54,7 @@ public partial class Player : CharacterBody2D
 		Sprite = GetNode<AnimatedSprite2D>("PlayerSprite");
 		Sprite.Play("front_standing_idle");
 		_global.PlayerNode = this;
-		_inventory.Visible = false;
+		Inventory.Visible = false;
 		HealthPool.SetHealthBar(StartingHealth, BaseHealth);
 		_originalToolPosition = ToolSprite.Position;
 	}
@@ -129,7 +130,7 @@ public partial class Player : CharacterBody2D
 
 	private void HotbarUpdated(Inventory hotbar, Inventory playerInventory)
 	{
-		var selectedSlot = _inventoryHotbar.SlotSelected;
+		var selectedSlot = InventoryHotbar.SlotSelected;
 		if (selectedSlot > -1 && hotbar.Items[selectedSlot] == null)
 		{
 			_isPlanting = false;
@@ -143,7 +144,7 @@ public partial class Player : CharacterBody2D
 		var hotbarSlotNum = IsHotbarPressed(@event);
 		if (hotbarSlotNum != -1)
 		{
-			_inventoryHotbar.CheckHotbarSelected(hotbarSlotNum);
+			InventoryHotbar.CheckHotbarSelected(hotbarSlotNum);
 			var item = _global.PlayerInventory.Items[hotbarSlotNum]?.Item;
 			if (item == null) return;
 			
@@ -193,8 +194,8 @@ public partial class Player : CharacterBody2D
 
 		if (@event.IsActionPressed("ui_inventory"))
 		{
-			_inventory.Visible = !_inventory.Visible;
-			_inventoryHotbar.Visible = !_inventoryHotbar.Visible;
+			Inventory.Visible = !Inventory.Visible;
+			InventoryHotbar.Visible = !InventoryHotbar.Visible;
 			GetTree().Paused = !GetTree().Paused;
 		}
 
@@ -224,7 +225,7 @@ public partial class Player : CharacterBody2D
 		//Quits the Game
 		if (Input.IsActionJustPressed("exit"))
 		{
-			_global.PlayerMoveScenes("uid://bibtx3p5das13");
+			_global.PlayerMoveScenes("uid://bibtx3p5das13", saveLevels: false);
 		}
 		
 		//Saves the Game
@@ -250,7 +251,7 @@ public partial class Player : CharacterBody2D
 
 	private void Fire(Vector2 target)
 	{
-		var itemIndex = _inventoryHotbar.GetSelectedItemIndex();
+		var itemIndex = InventoryHotbar.GetSelectedItemIndex();
 		if (itemIndex == -1) return;
 		var item = _global.PlayerInventory.Items[itemIndex];
 		if (item == null) return;

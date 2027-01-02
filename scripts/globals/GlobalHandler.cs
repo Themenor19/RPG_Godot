@@ -11,6 +11,7 @@ using RPG.custom_resources.inventory;
 using RPG.scripts.helper_classes;
 using RPG.scripts.helper_classes.save_data;
 using RPG.scripts.ui;
+using Inventory = MagicFarmer.custom_resources.inventory.Inventory;
 
 namespace RPG.scripts.globals;
 
@@ -45,12 +46,16 @@ public partial class GlobalHandler : Node2D
 	public PackedScene InventorySlotScene;
 	public PackedScene HotbarSlotScene;
 	public PackedScene WorldInventoryItemScene;
-
-
+	
+	
 	public Player PlayerNode { get; set; }
 	public PackedScene _playerNodeReference;
 
+	private Inventory _defaultPlayerInventory;
+	private Inventory _defaultHotbarInventory;
 	public Inventory PlayerInventory;
+	public Inventory HotbarInventory;
+
 
 	private int _coinAmount;
 
@@ -65,7 +70,6 @@ public partial class GlobalHandler : Node2D
 	}
 
 	//Hotbar Items
-	public Inventory HotbarInventory;
 
 	private string _playerSpawnLocation = "";
 	private LevelStack _levelStack = new();
@@ -81,6 +85,9 @@ public partial class GlobalHandler : Node2D
 
 	[Signal]
 	public delegate void CoinAmountChangedEventHandler(int coinAmount);
+	
+	[Signal]
+	public delegate void PlayerSpawnedEventHandler(Vector2 spawnLocation);
 
 
 	public void ResetSave()
@@ -90,6 +97,11 @@ public partial class GlobalHandler : Node2D
 		CurrentLevelUid = "";
 		CurrentLevel = null;
 		PreviousLevelUid = "";
+		PlayerInventory = new Inventory();
+		HotbarInventory = new Inventory();
+		
+		PlayerInventory = (Inventory)_defaultPlayerInventory.Duplicate(true);
+		HotbarInventory = (Inventory)_defaultHotbarInventory.Duplicate(true);
 		SetUpPlayer();
 	}
 
@@ -117,12 +129,13 @@ public partial class GlobalHandler : Node2D
 		ItemDatabase.LoadItems();
 		InventorySlotScene = GD.Load<PackedScene>("res://scenes/ui/inventory/inventory_slot.tscn");
 		HotbarSlotScene = GD.Load<PackedScene>("res://scenes/ui/inventory/hotbar_slot.tscn");
-		PlayerInventory = GD.Load<Inventory>("res://custom_resources/inventory/player_inventory.tres");
-		HotbarInventory = GD.Load<Inventory>("res://custom_resources/inventory/hotbar_inventory.tres");
+		_defaultPlayerInventory = GD.Load<Inventory>("res://custom_resources/inventory/player_inventory.tres");
+		_defaultHotbarInventory = GD.Load<Inventory>("res://custom_resources/inventory/hotbar_inventory.tres");
+		PlayerInventory = (Inventory)_defaultPlayerInventory.Duplicate(true);
+		HotbarInventory = (Inventory)_defaultHotbarInventory.Duplicate(true);
 		WorldInventoryItemScene = GD.Load<PackedScene>("res://scenes/ui/inventory/world_inventory_item.tscn");
 		UpdateSize();
 		GetTree().GetRoot().SizeChanged += UpdateSize;
-		SaveManager.GetSaves();
 		/*
 		SaveManager.BinaryLoadSave();
 		*/
@@ -132,7 +145,7 @@ public partial class GlobalHandler : Node2D
 		DayNightCycle.TimeTick += _on_time_tick;
 	}
 
-	public void PlayerMoveScenes(string sceneUid, string spawnLocation = "MainSpawn", bool transition = true, Vector2 position = default)
+	public void PlayerMoveScenes(string sceneUid, string spawnLocation = "MainSpawn", bool transition = true, Vector2 position = default, bool saveLevels = true)
 	{
 
 		DayNightCycle.Paused = true;
@@ -140,10 +153,10 @@ public partial class GlobalHandler : Node2D
 		PlayerNode?.Visible = false;
 		PlayerNode?.CallDeferred("reparent", this);
 		SceneLoader.LoadFinished += SceneLoaded;
-		SceneLoader.LoadScene(sceneUid, transition, position);
+		SceneLoader.LoadScene(sceneUid, transition, saveLevels, position);
 	}
 
-	public void QueueLevelAndMove(string sceneUid, string levelSceneOverride = null, string spawnLocation = "MainSpawn", Vector2 position = default, bool transition = true)
+	public void QueueLevelAndMove(string sceneUid, string levelSceneOverride = null, string spawnLocation = "MainSpawn", Vector2 position = default, bool transition = true, bool saveLevels = true)
 	{
 		
 		LevelStackNode levelStackNode = new LevelStackNode
@@ -153,7 +166,7 @@ public partial class GlobalHandler : Node2D
 		};
 		
 		_levelStack.QueueLevel(levelStackNode); 
-		PlayerMoveScenes(sceneUid, spawnLocation, transition);
+		PlayerMoveScenes(sceneUid, spawnLocation, transition, saveLevels: saveLevels);
 	}
 
 
@@ -166,7 +179,7 @@ public partial class GlobalHandler : Node2D
 		{
 			DayNightCycle.Paused = false;
 			SceneLoader.LoadFinished += SceneLoaded;
-			SceneLoader.LoadScene(levelNode.LevelUid, transition, levelNode.Position);
+			SceneLoader.LoadScene(levelNode.LevelUid, transition, spawnLocation:levelNode.Position);
 		}
 	}
 	
@@ -215,12 +228,15 @@ public partial class GlobalHandler : Node2D
 			{
 				level.AddPlayer(PlayerNode, position);
 			}
+			GetTree().Paused = false;
 			DayNightCycle.Paused = false;
 			PlayerNode.Visible = true;
 			PlayerNode.Camera.Enabled = true;
 			PlayerNode.Camera.MakeCurrent();
 			PlayerNode.IsControllable = true;
 			PlayerNode.Hud.Visible = true;
+			PlayerNode.Inventory.Visible = false;
+			PlayerNode.InventoryHotbar.Visible = true;
 			PlayerNode.SetHitboxDisabled(false);
 		}
 		else
@@ -240,6 +256,7 @@ public partial class GlobalHandler : Node2D
 			PlayerNode?.Visible = false;
 		}
 		SceneLoader.LoadFinished -= SceneLoaded;
+		EmitSignal(SignalName.PlayerSpawned, position);
 	}
 
 	public void UpdateSize()
@@ -255,9 +272,10 @@ public partial class GlobalHandler : Node2D
 
 	public void RebuildInventory(List<InventoryItemSaveData> inventory)
 	{
+		int playerInventorySize = PlayerInventory.Items.Count;
 		for (int i = 0;
 			 i < inventory.Count &&
-			 i < PlayerInventory.Items.Count;
+			 i < playerInventorySize;
 			 i++)
 		{
 			InventoryItemSaveData savedItem =
@@ -281,7 +299,18 @@ public partial class GlobalHandler : Node2D
 				Quantity = savedItem.Quantity
 			};
 
-			PlayerInventory.Items[i] = slot;
+			try
+			{
+				if (savedItem.Index == -1) throw new Exception($"Could not find index of item {savedItem}");
+				if (savedItem.Index >= playerInventorySize) throw new Exception($"Item {savedItem.ItemId} has an index that is out of range ({savedItem.Index})");
+				if (PlayerInventory.Items[savedItem.Index] != null) throw new Exception($"Player inventory at index {savedItem.Index} has already been added to, and cannot be replaced by {savedItem}");
+				PlayerInventory.Items[savedItem.Index] = slot;
+			}
+			catch (Exception e)
+			{
+				Console.WriteLine(e);
+				PlayerInventory.Items[i] = slot;
+			}
 		}
 
 		ReloadHotbar();

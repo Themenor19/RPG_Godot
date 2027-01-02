@@ -47,7 +47,6 @@ public partial class SaverNode : Node2D
 	
 	public override void _ValidateProperty(Dictionary property)
 	{
-		GD.Print("validating property");
 		base._ValidateProperty(property);
 		var propertyName = property["name"].AsStringName();
 

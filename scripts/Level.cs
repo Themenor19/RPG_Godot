@@ -7,12 +7,13 @@ using MagicFarmer.scripts.globals;
 using MagicFarmer.scripts.ui;
 using RPG.scripts.globals;
 using RPG.scripts.spawners;
+using PlayerSpawner = MagicFarmer.scripts.spawners.PlayerSpawner;
 
 namespace MagicFarmer.scripts;
 
 public partial class Level : Node2D
 {
-	private const string NameKey = "Name";
+	public const string NameKey = "Name";
 	private const string PlantsKey = "Plants";
 		
 	[Export]
@@ -22,7 +23,7 @@ public partial class Level : Node2D
 	[Export] 
 	public TileMapLayer ObstacleLayer { get; set; }
 	[Export]
-	public PlayerSpawner[] PlayerSpawners { get; set; }
+	public Array<PlayerSpawner> PlayerSpawners { get; set; }
 
 	[Export] public EnemySpawner[] EnemySpawners;
 	[Export] public bool CanPlant { get; set; }
@@ -316,6 +317,8 @@ public partial class Level : Node2D
 
 	private void LoadObjectsFromTileMapLayer(TileMapLayer tileMapLayer)
 	{
+		if (tileMapLayer == null) return;
+		
 		List<String> uidsToLoad = [];
 		List<TilemapObject> objects = [];
 		var usedTiles = tileMapLayer.GetUsedCells();

@@ -1,10 +1,10 @@
 using Godot;
 using RPG.scripts.level_scripts;
-using Breakable = RPG.scripts.components.building.Breakable;
+using Breakable = MagicFarmer.scripts.components.building.Breakable;
 
 namespace RPG.scripts;
 
-public partial class Chest : Breakable
+public partial class Chest : MagicFarmer.scripts.components.building.Breakable
 {
 	[Signal] public delegate void ChestOpenedEventHandler();
 	[Signal] public delegate void ChestClosedEventHandler();

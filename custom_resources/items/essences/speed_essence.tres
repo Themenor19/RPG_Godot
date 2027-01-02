@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://cjsgrwj5tt1vx"]
+
+[ext_resource type="Texture2D" uid="uid://j3l4e72af16t" path="res://assets/sprites/plants/essences/speed_essence.png" id="1_uo5n8"]
+[ext_resource type="Script" uid="uid://bdcj1vr2y75m0" path="res://custom_resources/items/InventoryItem.cs" id="2_u114v"]
+
+[resource]
+script = ExtResource("2_u114v")
+Id = 13
+Name = "Speed Essence"
+Type = 7
+Icon = ExtResource("1_uo5n8")
+Description = "Hop, Hop...Hop"
+metadata/_custom_type_script = "uid://bdcj1vr2y75m0"

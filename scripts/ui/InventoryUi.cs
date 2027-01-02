@@ -3,6 +3,7 @@ using Godot;
 using RPG.custom_resources.inventory;
 using RPG.scenes.ui.inventory;
 using RPG.scripts.globals;
+using Inventory = MagicFarmer.custom_resources.inventory.Inventory;
 
 namespace RPG.scripts.ui;
 
@@ -62,7 +63,8 @@ public partial class InventoryUi : Control
 
 	public override void _Input(InputEvent @event)
 	{
-		if (@event is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } && _selectedSlot != null)
+		if (!Visible ) return;
+		if (Input.IsActionJustReleased("use") && _selectedSlot != null)
 		{
 			ShowUsagePanel();
 		}
@@ -146,6 +148,8 @@ public partial class InventoryUi : Control
 		_selectedSlot = null;
 		_activeDetailsPanel = null;
 		_tooltipLayer.ClearTooltip();
+		_usagePanelShown = false;
+		_activeUsagePanel = null;
 	}
 
 	public void ShowUsagePanel()

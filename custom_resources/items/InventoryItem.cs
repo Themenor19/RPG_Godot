@@ -2,7 +2,7 @@ using System.IO;
 using Godot;
 using Godot.Collections;
 
-public enum ItemTypes { Consumable, Weapon, Armor, Spell, Seed, Tool, Coin}
+public enum ItemTypes { Consumable, Weapon, Armor, Spell, Seed, Tool, Coin, Material}
 public enum ItemEffects { None, Heal, Damage, Hoes, Cast}
 public enum ToolTypes {Default, Hoe, WateringCan, Pickaxe}
 
@@ -17,14 +17,11 @@ public partial class InventoryItem : Resource
 	[Export]
 	public int Id
 	{
-		get
-		{
-			if (_id == 0 && Engine.IsEditorHint())
-				Callable.From(AssignNextId).CallDeferred();
-			return _id;
-		}
+		get => _id;
 		set => _id = value;
 	}
+	[ExportToolButton("Generate Next Id", Icon = "Reload")]
+	private Callable GenerateNextId => Callable.From(AssignNextId);
 	
 	[Export] public int Value;
 	[Export] public string Name = "";
@@ -54,7 +51,7 @@ public partial class InventoryItem : Resource
 	}
 
 	//Either the spell scene or flower scene
-	[Export] public PackedScene ItemScene;
+	[Export(PropertyHint.File, "*.tscn")] public string ItemUid;
 	
 	[Export] public Texture2D Icon;
 	[Export] public ToolTypes ToolType { get; set; } = ToolTypes.Default;
@@ -62,48 +59,91 @@ public partial class InventoryItem : Resource
 	[Export] public int Damage {get; set;}
 	[Export] public string Description { get; set; }
 
+	private PackedScene _itemScene;
+	public PackedScene ItemScene
+	{
+		get
+		{
+			if (_itemScene == null && !string.IsNullOrEmpty(ItemUid))
+			{
+				_itemScene = GD.Load<PackedScene>(ItemUid);
+			}
+			return _itemScene;
+		}
+		private set => _itemScene = value;
+	}
+
 	// 1. Keep the constructor completely empty. No logic runs here during asset loading!
 	public InventoryItem()
 	{
+		if (string.IsNullOrEmpty(ItemUid)) return;
+		ItemScene = GD.Load<PackedScene>(ItemUid);
 	}
 
 	private void AssignNextId()
 	{
-		if (_id != 0)
-		{
-			GD.Print("This Id: " +_id);
-		} // Guard clause: already has an ID assigned, bypass completely!
-
-	   var dir = DirAccess.Open(ItemsPath);
-	   if (dir == null)
-	   {
-		  GD.Print($"Directory {ItemsPath} not found.");
-		  return;
-	   }
-
-	   int maxId = 0;
-	   dir.ListDirBegin();
-	   string fileName = dir.GetNext();
-
-	   while (!string.IsNullOrEmpty(fileName))
-	   {
-		  if (fileName.EndsWith(".tres"))
-		  {
-			 // 3. Optimization: Use Godot's built-in loader instead of raw string parsing lines.
-			 // This uses the engine's internal cached memory, which is lightning fast.
-			 var item = GD.Load<InventoryItem>(ItemsPath + fileName);
-			 if (item != null && item.Id > maxId && item.Name != Name)
-			 {
-				 GD.Print($"Found item {item.Name} in {dir} with Id {item.Id}");
-				maxId = item.Id;
-			 }
-		  }
-		  fileName = dir.GetNext();
-	   }
-
-	   _id = maxId + 1;
-	   EmitChanged(); // Tells the Inspector window to draw the new ID number automatically
+		int maxId = FindMaxIdInDirectory(ItemsPath);
+		Id = maxId + 1;
+		EmitChanged();
 	}
+
+	private int FindMaxIdInDirectory(string currentPath)
+	{
+		using var dir = DirAccess.Open(currentPath);
+		if (dir == null)
+		{
+			GD.PrintErr($"Directory {currentPath} not found.");
+			return 0;
+		}
+
+		int maxId = 0;
+		dir.ListDirBegin();
+		string fileName = dir.GetNext();
+
+		while (!string.IsNullOrEmpty(fileName))
+		{
+			// Ignore special navigation folders and hidden folders (like .godot)
+			if (fileName == "." || fileName == ".." || fileName.StartsWith("."))
+			{
+				fileName = dir.GetNext();
+				continue;
+			}
+
+			string fullPath = currentPath.PathJoin(fileName);
+
+			if (dir.CurrentIsDir())
+			{
+				// Recursively scan the subdirectory
+				int subDirMaxId = FindMaxIdInDirectory(fullPath);
+				if (subDirMaxId > maxId)
+				{
+					maxId = subDirMaxId;
+				}
+			}
+			else if (fileName.EndsWith(".tres") && fullPath != ResourcePath)
+			{
+				var res = GD.Load<Resource>(fullPath);
+				if (res is InventoryItem item)
+				{
+					if (item.Id > maxId)
+					{
+						GD.Print($"Found item {item.Name} ({fullPath}) with Id {item.Id}");
+						maxId = item.Id;
+					}
+				}
+				else
+				{
+					GD.PushWarning($"Skipped '{fullPath}': loaded as {res?.GetType().Name ?? "null"}, not InventoryItem.");
+				}
+			}
+
+			fileName = dir.GetNext();
+		}
+
+		dir.ListDirEnd();
+		return maxId;
+	}
+
 
 	public override void _ValidateProperty(Dictionary property)
 	{
@@ -134,7 +174,7 @@ public partial class InventoryItem : Resource
 		  }
 	   }
 
-	   if (propertyName == PropertyName.ItemScene)
+	   if (propertyName == PropertyName.ItemUid)
 	   {
 		  if (Type is not ItemTypes.Spell and not ItemTypes.Seed)
 		  {

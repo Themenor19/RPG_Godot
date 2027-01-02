@@ -1,13 +1,14 @@
 using Godot;
 
-namespace RPG.scripts.spawners;
+namespace MagicFarmer.scripts.spawners;
 
+[GlobalClass]
 public partial class PlayerSpawner : Node2D
 {
 	[Export] public Sprite2D SpawnerSprite;
-	[Export] public MagicFarmer.scripts.Level ParentLevel;
+	[Export] public Level ParentLevel;
 
-	public MagicFarmer.scripts.Player Spawn(MagicFarmer.scripts.Player player)
+	public virtual Player Spawn(Player player)
 	{
 		var parent = player.GetParent();
 		if (parent == null)
@@ -25,5 +26,10 @@ public partial class PlayerSpawner : Node2D
 		}
 	   
 		return player;
+	}
+
+	public override void _Ready()
+	{
+		Visible = false;
 	}
 }

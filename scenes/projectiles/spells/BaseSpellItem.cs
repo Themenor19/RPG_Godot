@@ -2,7 +2,7 @@ using System;
 using System.Threading.Tasks;
 using Godot;
 using RPG.scripts.level_scripts;
-using Breakable = RPG.scripts.components.building.Breakable;
+using Breakable = MagicFarmer.scripts.components.building.Breakable;
 
 namespace RPG.scenes.projectiles.spells;
 

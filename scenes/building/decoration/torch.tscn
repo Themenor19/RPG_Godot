@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0rdltk0d56b" path="res://scripts/building/decoration/Torch.cs" id="1_qanej"]
 [ext_resource type="Shader" uid="uid://38treggld0ht" path="res://assets/shaders/torch.gdshader" id="1_uio2h"]
-[ext_resource type="PackedScene" uid="uid://bu1xt0qpxrade" path="res://scenes/components/building_components/grid_snappable.tscn" id="3_o6kxx"]
+[ext_resource type="PackedScene" uid="uid://bu1xt0qpxrade" path="res://scenes/components/building/grid_snappable.tscn" id="3_o6kxx"]
 [ext_resource type="Texture2D" uid="uid://753bpqyaamnv" path="res://assets/sprites/terrain/building/torch-Sheet.png" id="3_qypim"]
 [ext_resource type="Texture2D" uid="uid://b7g1v7qwguri8" path="res://scenes/plants/flower_light_gradient.tres" id="5_o6kxx"]
 

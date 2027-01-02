@@ -84,6 +84,7 @@ collision_layer = 2
 collision_mask = 77
 Drops = ExtResource("5_7arxj")
 NodeToBreak = NodePath("..")
+MinDrops = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Breakable" unique_id=1667706849]
 visible = false

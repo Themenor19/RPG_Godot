@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_hnimt")
-Id = 6
+Id = 10
 Value = 1
 Name = "Gold Coin"
 Type = 6
